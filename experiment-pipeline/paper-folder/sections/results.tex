@@ -1,0 +1,44 @@
+\section{Results}
+\label{sec:results}
+% 数値はすべて \Res{...}（tables/numbers.tex のマクロ）。手で書かない。
+% マクロ名は make_tables.py の規則: \Res{<Dataset><Method><Key>}
+%   Key = Ink, Dist, Amb, VccEx, Ratio, RatioPct, PStraight
+%   対比較: \Res{<Dataset>VsPHolm<Method>}, \Res{<Dataset>VsBetterPct<Method>}
+% 勝ち負けの書き方は結果を見てから決める。主指標で負けたデータセットも必ず書く（PLAN 7 節）。
+% Bulge control に勝てなかった手法は「クラスタを避けた」ではなく「膨らんだだけ」と書く（PLAN 2 節）。
+
+\Cref{tab:res-eurosis,tab:res-airlines} summarize all metrics.
+
+\paragraph{Excess crossings.}
+On the test dataset airlines, the mean $\VCCex$ of our method is \Res{AirlinesFermatVccEx}
+(\Res{AirlinesFermatRatio} times straight lines), compared with \Res{AirlinesFdebVccEx}
+for FDEB and \Res{AirlinesKdeebVccEx} for KDEEB.
+Our method has fewer excess crossings than FDEB on \Res{AirlinesVsBetterPctFdeb}\% of the
+edges (Holm-corrected $p=\Res{AirlinesVsPHolmFdeb}$) and than KDEEB on
+\Res{AirlinesVsBetterPctKdeeb}\% ($p=\Res{AirlinesVsPHolmKdeeb}$).
+On the development dataset eurosis the values are \Res{EurosisFermatVccEx},
+\Res{EurosisFdebVccEx} and \Res{EurosisKdeebVccEx}, respectively.
+\TODO{結果に応じて書き直す：有意か／どのデータセットで負けたか}
+
+\paragraph{Validity checks.}
+\TODO{Bulge control との比較（表の $<$Bulge 列）、下界違反が 0 か、$\delta$ を半分にしたときの変化が 1\% 未満か。満たさない場合は主張を弱める}
+
+\paragraph{Trade-off with ink.}
+Ink reduction of our method is \Res{AirlinesFermatInk} on airlines, against
+\Res{AirlinesFdebInk} for FDEB and \Res{AirlinesKdeebInk} for KDEEB.
+\TODO{Ink が下がった場合、意図したトレードオフとして説明する（主張の範囲内で）}
+
+\begin{table}[tb]
+  \caption{Results on eurosis (development). $<$Bulge: $\VCCex$ is lower than that of the
+    bulging control with the same distortion.}
+  \label{tab:res-eurosis}
+  \scriptsize\centering
+  \ResultTable{eurosis}
+\end{table}
+
+\begin{table}[tb]
+  \caption{Results on airlines (test).}
+  \label{tab:res-airlines}
+  \scriptsize\centering
+  \ResultTable{airlines}
+\end{table}

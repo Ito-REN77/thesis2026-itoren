@@ -1,0 +1,30 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Edge bundling.}
+Lhuillier et al.~\cite{lhuillier2017star} survey the field.
+Hierarchical edge bundling~\cite{holten2006heb} routes edges along a given hierarchy,
+and geometry-based edge clustering~\cite{cui2008gbec} along a control mesh.
+Force-directed edge bundling (FDEB)~\cite{holten2009fdeb} subdivides edges and lets
+compatible edges attract each other.
+MINGLE~\cite{gansner2011mingle} merges edges agglomeratively to save ink.
+Image-based methods move edges toward a density or a skeleton computed from the edges
+themselves~\cite{telea2010sbeb,ersoy2011skeleton,hurter2012kdeeb}; CUBu~\cite{vanderzwan2016cubu}
+makes this real-time on the GPU.
+In all of these, bundles are shaped by the edges, and nodes enter only as endpoints.
+Edge-path bundling~\cite{wallinger2022epb,wallinger2023sepb} instead routes an edge along a
+path in the graph itself to reduce independent-edge ambiguity; it also proposed the
+ink, distortion and ambiguity measures we report as secondary metrics.
+
+\paragraph{Edge routing around nodes.}
+Edge routing draws edges as curves that avoid node obstacles.
+Dwyer and Nachmanson~\cite{dwyer2010routing} route edges around node boundaries quickly,
+Pupyrev et al.~\cite{pupyrev2016ordered} combine routing with ordered bundles, and
+Bouts and Speckmann~\cite{bouts2015clustered} build a sparse routing graph so that edges
+are bundled while avoiding obstacles.
+Winding Roads~\cite{lambert2010winding} routes edges through a grid built from the node
+layout and bundles them by updating edge weights along shared routes.
+Like these methods we use the nodes to decide routes, but we neither build a discrete
+routing graph nor treat nodes as hard obstacles: the nodes define a smooth cost field
+and each edge is its continuous least-time path.
+\TODO{物理アナロジー（重力・屈折・光線）を使った先行研究があれば DOI で確認して追加する}

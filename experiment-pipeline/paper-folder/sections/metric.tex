@@ -1,0 +1,48 @@
+\section{Measuring Intrusion into Unrelated Nodes}
+\label{sec:metric}
+% 実装: evaluate.py（delaunay_hop_bound, voronoi_crossing_counts, make_bulge_edges,
+% match_bulge_distortion, voronoi_metrics）。証明の詳細は voronoi_metric_pros_cons.md 定理 4。
+
+We want to count how often a drawn edge enters the territory of a node it is not
+incident to.
+We define the territory of node $v$ as its Voronoi cell~\cite{aurenhammer1991voronoi}.
+Because Voronoi cells tile the plane, a curve cannot slip between nodes unpenalized as it
+could with, e.g., fixed-radius discs around nodes.
+
+\paragraph{Crossing count.}
+For an edge $e=(s,t)$ drawn as curve $\gamma_e$, let $C(e)$ be the set of nodes
+$v\notin\{s,t\}$ whose Voronoi cell $\gamma_e$ intersects.
+We evaluate it by sampling $\gamma_e$ in arc length at spacing $\delta$ and assigning every
+sample to its nearest node.
+
+\paragraph{Lower bound and excess.}
+Two Voronoi cells share a boundary exactly when their nodes are adjacent in the Delaunay
+triangulation.
+The cells visited by a continuous curve from $q_s$ to $q_t$ therefore form a connected
+set in the Delaunay graph containing $s$ and $t$, so
+$|C(e)| \ge d_\mathrm{Del}(s,t) - 1$, where $d_\mathrm{Del}$ is the hop distance in the
+Delaunay graph.
+No drawing can do better.
+We therefore report the \emph{excess crossing count}
+\begin{equation}
+  \VCCex(e) = |C(e)| - \bigl(d_\mathrm{Del}(s,t) - 1\bigr) \;\ge 0,
+  \label{eq:vccex}
+\end{equation}
+averaged over edges; $0$ means every edge crosses as few cells as possible.
+
+\paragraph{Bulging control.}
+The cells of nodes on the convex hull are unbounded, so a curve that leaves the hull
+crosses few cells.
+A low $\VCCex$ could thus come from pushing edges outward rather than from avoiding nodes.
+For each method we build a control drawing that ignores the nodes entirely: every edge
+is bent by $a\lVert q_t-q_s\rVert\sin(\pi u)$ ($u\in[0,1]$) perpendicular to itself, away
+from the layout centroid, with $a$ found by bisection so that the control has the same
+distortion as the method.
+A method is credited with avoiding nodes only if its $\VCCex$ is lower than its
+control's.
+We also report the fraction of curve length outside the convex hull.
+
+\paragraph{Numerical checks.}
+The sampling spacing $\delta$ is one eighth of the median nearest-neighbour distance.
+For each drawing we verify that no edge violates the lower bound and that halving
+$\delta$ changes the mean crossing count by less than 1\%.

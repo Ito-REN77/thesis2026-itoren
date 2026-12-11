@@ -1,0 +1,32 @@
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\paragraph{Fewer intrusions, possibly less ink saved.}
+Our method decides routes from the nodes and has no term that pulls edges together.
+Edges merge only where they share a cheap corridor, so we expect weaker ink reduction
+than methods that attract edges explicitly; we regard this as an intended trade-off,
+not as a defect to be compensated by adding edge attraction.
+\TODO{結果と合っているか確認して書き直す}
+
+\paragraph{Metric.}
+$\VCCex$ counts cells of unrelated nodes but not how deep a curve enters them or how close
+it passes to a node.
+It is also lower for curves that leave the convex hull, which is why we only credit
+improvements that beat the bulging control.
+
+\paragraph{Limitations.}
+We did not run a user study, so we cannot claim that fewer crossings make edges easier
+to read.
+Paths are global minima only up to the grid resolution, and every edge requires one fast
+marching solve in its window.
+\TODO{計算時間（run.log から、マクロ化するなら make\_tables に追加）}
+\TODO{PLAN 6 節「やらないこと」の【要決定】を反映}
+
+\section{Conclusion}
+\label{sec:conclusion}
+We routed edges as least-time light paths through a refractive field induced by the
+nodes alone, and measured intrusion into unrelated nodes with a Voronoi crossing count
+normalized by a Delaunay lower bound and checked against a bulging control.
+\TODO{結果の要約を一文}
+Future work includes a user study on edge--node ambiguity and comparison with further
+bundling and routing methods.

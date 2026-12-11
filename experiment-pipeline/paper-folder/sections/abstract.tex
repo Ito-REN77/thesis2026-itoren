@@ -1,0 +1,16 @@
+% 要旨（150〜200 語）。結果の数値は \Res{...} で入れる。勝敗の書き方は結果が出てから決める
+Edge bundling reduces clutter in node-link diagrams, but bundles frequently run across
+dense groups of nodes they are not connected to, which makes it hard to tell whether an
+edge ends at a node or merely passes it.
+We propose an edge routing method based on Fermat's principle.
+The nodes induce a refractive-index field, and each edge is drawn as the least-time
+light path between its endpoints in that field.
+The field is built from the nodes alone, without any edge--edge attraction, and the
+path is the global minimum on a grid computed by the fast marching method, so it
+needs no initial curve and no iterative relaxation.
+To measure how much a drawing intrudes on unrelated nodes, we count the Voronoi cells
+of non-incident nodes that each edge crosses and subtract a lower bound given by
+Delaunay hop distance, yielding the excess crossing count $\VCCex$.
+We compare against a control that only bulges edges outward by the same distortion.
+\TODO{結果の一文：eurosis（開発）と airlines（テスト）での $\VCCex$ の直線比と、FDEB/KDEEB との
+比較（Holm 補正後の Wilcoxon）、Ink Reduction とのトレードオフ。数値は \textbackslash Res で}

@@ -1,0 +1,70 @@
+\section{Method}
+\label{sec:method}
+% 実装: fermat_grid_eb.py（kernel, build_n_grid, solve_edge, run_bundling）。
+% 説明を変えるときは必ず実装と突き合わせる（CLAUDE.md のルール）。
+
+Let $G=(V,E)$ be a graph with node positions $q_i\in\mathbb{R}^2$, and let $\dnn$ be the
+typical node spacing of the layout, which sets the unit of every length parameter.
+\TODO{$\dnn$ の定義（schwarzschild\_eb.layout\_scale の中身。例: 最近傍距離の中央値）を確認して書く}
+
+\paragraph{Refractive field.}
+Every node is a lens of equal strength $m$. The refractive index at a point $p$ is
+\begin{equation}
+  n(p) = 1 + \sum_{i\in V} m\,K(\lVert p-q_i\rVert), \qquad
+  K(r) = \frac{e^{-r/R}}{\sqrt{r^2+\varepsilon^2}} .
+  \label{eq:field}
+\end{equation}
+The softening radius $\varepsilon$ keeps $n$ finite at the nodes and is set
+independently of $m$, so that the width and the height of a node's peak can be tuned
+separately.
+The screening length $R$ cuts off the long $1/r$ tail.
+Without it, the tails of all nodes add up to a broad smooth bowl over the whole layout
+in which the relative gradient $\nabla n/n$ is small, and paths hardly bend no matter
+how large $m$ is.
+The field depends on the nodes only: there is no term that attracts edges to each other.
+
+\paragraph{Per-edge field.}
+For an edge $(s,t)$ the endpoints must not repel their own edge, so we subtract their
+contributions,
+$n_{st}(p) = n(p) - m\,K(\lVert p-q_s\rVert) - m\,K(\lVert p-q_t\rVert)$.
+Otherwise each endpoint would sit at the top of its own peak of $n$.
+
+\paragraph{Least-time path.}
+The edge is drawn as the curve $\gamma$ from $q_s$ to $q_t$ that minimizes the optical
+path length
+\begin{equation}
+  L(\gamma) = \int_\gamma n_{st}(p)\,\mathrm{d}s .
+  \label{eq:optical}
+\end{equation}
+We compute its global minimum on a grid rather than relaxing an initial curve, so the
+solution does not depend on initialization and may pass a cluster on either side.
+\begin{enumerate}
+  \item The field $n$ of \cref{eq:field} is rasterized once on a global grid of cell
+    width $h$ by depositing node masses with cloud-in-cell and convolving with $K$ via FFT.
+  \item For each edge we cut out an axis-aligned window around the segment
+    $\overline{q_sq_t}$, enlarged on every side by
+    $\max(\mu\lVert q_t-q_s\rVert,\ \mu_0\dnn)$ so that detours fit, and subtract the
+    endpoint terms analytically to obtain $n_{st}$.
+    Cells where $n_{st}<1$ remains due to the mismatch between the gridded and analytic
+    kernels are reset to $1$.
+  \item In the window, the fast marching method~\cite{sethian1996fmm} computes the
+    travel time $T$ from $q_s$ with speed $1/n_{st}$, i.e.\ it solves
+    $\lVert\nabla T\rVert = n_{st}$.
+    The path is recovered by descending $\nabla T$ from $q_t$ back to $q_s$.
+  \item Every path is resampled to equally spaced points in arc length and smoothed with
+    a few Laplacian steps with fixed endpoints, which removes staircase artifacts of the
+    grid. Edges whose endpoints are within about two cells are drawn straight.
+\end{enumerate}
+Edges are independent, so step 2--4 run in parallel.
+
+\paragraph{Parameters.}
+All lengths are multiples of $\dnn$; \cref{tab:params} lists the values used for every
+dataset.
+They were chosen on the development dataset only (\cref{sec:experiments}).
+
+\begin{table}[tb]
+  \caption{Parameters of our method, identical for all datasets.}
+  \label{tab:params}
+  \scriptsize\centering
+  \input{sections/params}
+\end{table}
