@@ -44,6 +44,10 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def sha256_text(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def load_config(path: Path) -> dict:
     with open(path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
@@ -83,6 +87,10 @@ def experiment_key(cfg: dict) -> dict:
     for f in CODE_FILES.get(cfg["runner"], []):
         p = CODE_DIR / f
         key[f"code:{f}"] = sha256_file(p) if p.exists() else "missing"
+    # command runner のラッパーなど、config の code: に挙げたファイル（変われば exp_id も変わる）。
+    # 改行コードの違い（git の autocrlf）で exp_id が変わらないよう、CRLF を LF にそろえてから計算する
+    for f in cfg.get("code", []):
+        key[f"code:{f}"] = sha256_text(resolve(f))
     return key
 
 

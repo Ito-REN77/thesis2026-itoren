@@ -1,6 +1,9 @@
-# source: <実装のURL / コミット>, params: <使ったパラメータ>
+# KDEEB（Hurter, Ersoy & Telea, EuroVis 2012）
+# source: datashader.bundling.hammer_bundle（KDEEB の変種）。バージョンは run.log に記録
+# params: hammer_bundle の既定値。調整しない
 name: kdeeb
 role: baseline
 dataset: airlines.json
-runner: file
-file: results/airlines_kdeeb_result.json  # TODO: 実際のファイル名に合わせる
+runner: command
+command: python baselines/kdeeb.py --dataset {dataset} --out {out}
+code: [baselines/kdeeb.py, baselines/common_io.py]

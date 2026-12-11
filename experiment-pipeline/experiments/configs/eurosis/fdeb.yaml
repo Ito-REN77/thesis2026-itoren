@@ -1,7 +1,9 @@
-# 既存の FDEB 実装で作った結果ファイルを取り込む。作り方（実装・パラメータ）を下に必ず書く
-# source: <実装のURL / コミット>, params: <使ったパラメータ>
+# FDEB（Holten & van Wijk, EuroVis 2009）
+# source: upphiminn/d3.ForceBundle commit 467c068f237ca1436c0b4841d2b5d2a81c1c7f94（baselines/vendor/）
+# params: ライブラリの既定値（K=0.1, S0=0.1, P0=1, P_rate=2, C=6, I0=90, I_rate=2/3, threshold=0.6）。調整しない
 name: fdeb
 role: baseline
 dataset: eurosis.json
-runner: file
-file: results/eurosis_fdeb_result.json   # TODO: 実際のファイル名に合わせる
+runner: command
+command: node baselines/fdeb.js --dataset {dataset} --out {out}
+code: [baselines/fdeb.js, baselines/vendor/d3-ForceEdgeBundling.js]
