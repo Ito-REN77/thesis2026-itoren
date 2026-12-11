@@ -1,9 +1,8 @@
-# KDEEB（Hurter, Ersoy & Telea, EuroVis 2012）
-# source: datashader.bundling.hammer_bundle（KDEEB の変種）。バージョンは run.log に記録
-# params: hammer_bundle の既定値。調整しない
+# KDEEB（Hurter, Ersoy & Telea, EuroVis 2012）。baselines/kdeeb.py（原論文どおりの再実装、reports/02）
+# params: eurosis で調整（reports/tuning_kdeeb.md）。step_rel=1.0 は固定
 name: kdeeb
 role: baseline
 dataset: eurosis.json
 runner: command
-command: python baselines/kdeeb.py --dataset {dataset} --out {out}
+command: python baselines/kdeeb.py --dataset {dataset} --out {out} --h0 0.05 --decay 0.8 --iterations 20 --smooth 0.6 --step-rel 1.0
 code: [baselines/kdeeb.py, baselines/common_io.py]

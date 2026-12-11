@@ -1,9 +1,8 @@
-# FDEB（Holten & van Wijk, EuroVis 2009）
-# source: upphiminn/d3.ForceBundle commit 467c068f237ca1436c0b4841d2b5d2a81c1c7f94（baselines/vendor/）
-# params: ライブラリの既定値（K=0.1, S0=0.1, P0=1, P_rate=2, C=6, I0=90, I_rate=2/3, threshold=0.6）。調整しない
+# FDEB（Holten & van Wijk, EuroVis 2009）。baselines/fdeb.py（原論文どおりの再実装、reports/02）
+# params: eurosis で調整（reports/tuning_fdeb.md）。I0=50, C=6 は原論文の値
 name: fdeb
 role: baseline
 dataset: airlines.json
 runner: command
-command: node baselines/fdeb.js --dataset {dataset} --out {out}
-code: [baselines/fdeb.js, baselines/vendor/d3-ForceEdgeBundling.js]
+command: python baselines/fdeb.py --dataset {dataset} --out {out} --K 0.1 --S0 30 --threshold 0.3 --I0 50 --C 6
+code: [baselines/fdeb.py, baselines/common_io.py]

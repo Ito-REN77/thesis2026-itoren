@@ -1,0 +1,25 @@
+\section{関連研究}
+\label{sec:related}
+
+\paragraph{エッジバンドリング}
+Lhuillier ら~\cite{lhuillier2017star}がこの分野を概観している。
+階層的エッジバンドリング~\cite{holten2006heb}は与えられた階層に沿ってエッジを通し、
+幾何ベースのエッジクラスタリング~\cite{cui2008gbec}は制御メッシュに沿って通す。
+FDEB~\cite{holten2009fdeb}はエッジを分割し、互換なエッジ同士を引き寄せる。
+MINGLE~\cite{gansner2011mingle}は、インクを節約するようにエッジを凝集的に併合する。
+画像ベースの手法は、エッジ自身から計算した密度や骨格へエッジを動かす~\cite{telea2010sbeb,ersoy2011skeleton,hurter2012kdeeb}。
+CUBu~\cite{vanderzwan2016cubu}はこれを GPU で実時間化した。
+これらの手法ではいずれも束の形はエッジで決まり、ノードは端点としてしか関わらない。
+Edge-path bundling~\cite{wallinger2022epb,wallinger2023sepb}は、独立なエッジ同士の曖昧さを減らすため、
+エッジをグラフ自身の経路に沿って通す。本研究が副指標として報告するインク・歪み・曖昧さの指標も、この研究で提案されたものである。
+
+\paragraph{ノードを避けるエッジルーティング}
+エッジルーティングは、ノードという障害物を避ける曲線としてエッジを描く。
+Dwyer と Nachmanson~\cite{dwyer2010routing}はノードの境界を避ける経路を高速に求め、
+Pupyrev ら~\cite{pupyrev2016ordered}はルーティングと順序付きの束を組み合わせ、
+Bouts と Speckmann~\cite{bouts2015clustered}は障害物を避けつつ束ねるための疎なルーティンググラフを作る。
+Winding Roads~\cite{lambert2010winding}はノード配置から作ったグリッド上でエッジを通し、
+共有された経路の重みを更新して束ねる。
+本研究もノードを使って経路を決めるが、離散的なルーティンググラフは作らず、ノードを硬い障害物としても扱わない。
+ノードは滑らかなコストの場を作り、各エッジはその場の中の連続な最小時間経路である。
+\TODO{物理アナロジー（重力・屈折・光線）を使った先行研究があれば DOI で確認して追加する}

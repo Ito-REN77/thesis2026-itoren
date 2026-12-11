@@ -1,13 +1,14 @@
 # 提案手法。run_bundling() の既定値と CLI の既定値は違うので、全パラメータをここに明示する
+# rg_rel / screen_rel / eps_rel は eurosis で Ink Reduction 最大として調整（reports/tuning_fermat.md、reports/07）。ほかは固定
 name: fermat
 role: proposed
 dataset: eurosis.json
 runner: fermat_grid
 workers: 8            # 速度だけに効く。exp_id には入らない
 params:
-  rg_rel: 2.0
+  rg_rel: 64.0
   eps_rel: 0.3
-  screen_rel: 1.5
+  screen_rel: 0.2
   grid_rel: 0.25
   rg_mode: uniform
   exclusion: true

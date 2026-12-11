@@ -1,0 +1,14 @@
+# 報告書の一覧
+
+作業ごとに 1 つ。`tuning_*.md` と `results_*.md` は記録から自動生成する（手で編集しない）。
+数値は自動生成の報告書と `results/eval/SUMMARY.md` にだけ書き、手書きの報告書には書かない。
+
+| # | 報告書 | 内容 | PR |
+|---|---|---|---|
+| 01 | [01_baselines_pipeline.md](01_baselines_pipeline.md) | ベースラインをパイプラインから実行できるようにした | #2 |
+| 02 | [02_baselines_rebuild.md](02_baselines_rebuild.md) | FDEB・KDEEB を原論文どおりに作り直した | #3 |
+| 03 | [03_proposed_code.md](03_proposed_code.md) | 提案手法のコード：作り直し版を捨てて元のコードに切り替えた | #3 |
+| 04 | [04_tuning.md](04_tuning.md) | パラメータ調整（eurosis のみ）の手順と結果 | #3 |
+| 05 | [05_experiments.md](05_experiments.md) | 本番の実験・評価・論文への反映 | #3 |
+| 06 | [06_japanese_version.md](06_japanese_version.md) | 確認用の日本語版の論文を作った | #3 |
+| 07 | [07_fermat_criterion_change.md](07_fermat_criterion_change.md) | 提案手法の選ぶ基準を VCC_ex から Ink Reduction に変えた | #3 |

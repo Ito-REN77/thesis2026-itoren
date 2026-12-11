@@ -12,3 +12,5 @@
 *.toc
 main.pdf
 *.brf
+main_ja.pdf
+figures/*.pdf

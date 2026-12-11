@@ -26,6 +26,9 @@ from scipy.stats import wilcoxon
 from common import EVAL_DIR, PAPER_TABLES
 
 
+DISPLAY = {"fermat": "Ours", "fermat-vcc": "Ours (VCC-tuned)", "fdeb": "FDEB", "kdeeb": "KDEEB",
+           "epb": "EPB", "cubu": "CUBu", "mingle": "MINGLE", "winding_roads": "Winding Roads"}
+
 DIGITS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"]
 
 
@@ -102,7 +105,8 @@ def main() -> int:
         pair_rows = []
         if len(proposed) == 1:
             pm = proposed[0]
-            others = [m for m in methods if m["role"] != "proposed"]
+            # 検定の相手は比較手法（baseline）だけ。参考の行（control）は表に載せるが比較の数に入れない
+            others = [m for m in methods if m["role"] == "baseline"]
             tests = [paired_test(per_edge[pm["path"]], per_edge[o["path"]]) for o in others]
             adj = holm([t["p"] for t in tests]) if tests else []
             for o, t, pa in zip(others, tests, adj):
@@ -117,7 +121,7 @@ def main() -> int:
                  f"Straight & -- & 1.000 & {summary['Straight']['ambiguity']:.3f} & "
                  f"{base_ex:.3f} & 1.000 & -- \\\\"]
         for r in rows:
-            nm = tex_escape(r["name"])
+            nm = tex_escape(DISPLAY.get(r["name"], r["name"]))   # 表示名は図（make_figures）とそろえる
             if r["role"] == "proposed":
                 nm = rf"\textbf{{{nm}}}"
             mark = r"\checkmark" if r["beats_bulge"] else r"$\times$"
@@ -136,6 +140,9 @@ def main() -> int:
                                   ("RatioPct", (1 - r["ratio"]) * 100, ".1f")]:
                 macros.append(rf"\newcommand{{\Res{D}{M}{key}}}{{{val:{fmt}}}}")
             macros.append(rf"\newcommand{{\Res{D}{M}PStraight}}{{{fmt_p(r['p_straight'])}}}")
+            macros.append(rf"\newcommand{{\Res{D}{M}OutLenPct}}{{{r['out_len'] * 100:.1f}}}")
+            macros.append(rf"\newcommand{{\Res{D}{M}BoundViol}}{{{int(r['bound_viol'])}}}")
+            macros.append(rf"\newcommand{{\Res{D}{M}BulgeVccEx}}{{{r['bulge_ex']:.3f}}}")
         macros.append(rf"\newcommand{{\Res{D}StraightVccEx}}{{{base_ex:.3f}}}")
         for pr in pair_rows:
             V = macro_part(pr["vs"])
@@ -163,6 +170,27 @@ def main() -> int:
         if warn:
             md += ["", f"⚠ 数値精度の確認が必要: {', '.join(warn)}（下界違反 > 0 または h半分の変化 > 1%）"]
         md.append("")
+
+    # ---- パラメータ調整（tune.py）の記録。手法ごとに最新の chosen.json を使う
+    tuning_dir = EVAL_DIR.parent / "tuning"
+    latest: dict[str, Path] = {}
+    for f in sorted(tuning_dir.glob("*/chosen.json")):
+        latest[f.parent.name.rsplit("-", 1)[0]] = f       # 名前は <method>-<UTC時刻> なので後が新しい
+    if latest:
+        md += ["## パラメータ調整（eurosis のみ）", "",
+               "| 手法 | 試行 | 成功 | 基準 | 選んだ値 |", "|---|---|---|---|---|"]
+    for method, f in sorted(latest.items()):
+        ch = json.load(open(f, encoding="utf-8"))
+        M = macro_part(method)
+        macros.append(rf"\newcommand{{\Tune{M}Trials}}{{{ch['n_trials']}}}")
+        macros.append(rf"\newcommand{{\Tune{M}Ok}}{{{ch['n_ok']}}}")
+        picked = {k: (ch["chosen"] or {}).get(k) for k in ch["grid"]}
+        for k, v in picked.items():
+            macros.append(rf"\newcommand{{\Tune{M}{macro_part(k)}}}{{{v:g}}}" if v is not None
+                          else rf"\newcommand{{\Tune{M}{macro_part(k)}}}{{--}}")
+        md.append(f"| {method} | {ch['n_trials']} | {ch['n_ok']} | {ch['criterion']} | "
+                  + ", ".join(f"{k}={v}" for k, v in picked.items()) + " |")
+    md.append("")
 
     names = [re.match(r"\\newcommand\{(\\\w+)\}", m).group(1) for m in macros]
     dup = sorted({n for n in names if names.count(n) > 1})

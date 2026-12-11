@@ -24,8 +24,8 @@ CODE_DIR = Path(os.environ.get("EB_CODE_DIR", REPO_ROOT)).resolve()
 CONFIG_DIR = EXP_DIR / "configs"
 RUNS_DIR = REPO_ROOT / "results" / "runs"
 EVAL_DIR = REPO_ROOT / "results" / "eval"
-# 論文フォルダ（別リポジトリ可）。環境変数 EB_PAPER_DIR で指定。既定は REPO_ROOT/paper
-PAPER_DIR = Path(os.environ.get("EB_PAPER_DIR", REPO_ROOT / "paper")).expanduser().resolve()
+# 論文フォルダ（別リポジトリ可）。環境変数 EB_PAPER_DIR で指定。既定は REPO_ROOT/paper-folder
+PAPER_DIR = Path(os.environ.get("EB_PAPER_DIR", REPO_ROOT / "paper-folder")).expanduser().resolve()
 PAPER_TABLES = PAPER_DIR / "tables"
 LOG_PATH = EXP_DIR / "LOG.md"
 

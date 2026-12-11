@@ -4,8 +4,9 @@
 % 説明を変えるときは必ず実装と突き合わせる（CLAUDE.md のルール）。
 
 Let $G=(V,E)$ be a graph with node positions $q_i\in\mathbb{R}^2$, and let $\dnn$ be the
-typical node spacing of the layout, which sets the unit of every length parameter.
-\TODO{$\dnn$ の定義（schwarzschild\_eb.layout\_scale の中身。例: 最近傍距離の中央値）を確認して書く}
+median distance from a node to its nearest other node.
+$\dnn$ sets the unit of every length parameter, so the method is invariant to the scale of
+the layout.
 
 \paragraph{Refractive field.}
 Every node is a lens of equal strength $m$. The refractive index at a point $p$ is

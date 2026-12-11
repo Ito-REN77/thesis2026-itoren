@@ -15,9 +15,30 @@ the test datasets, whose results we did not look at before fixing the parameters
 \TODO{パラメータ探索に使った試行回数}
 
 \paragraph{Baselines.}
-We compare with straight lines, FDEB~\cite{holten2009fdeb} and KDEEB~\cite{hurter2012kdeeb},
-each run with the parameters recommended in the original paper and not tuned by us.
-\TODO{実装の出典（URL とコミット）。CUBu~\cite{vanderzwan2016cubu}, EPB/S-EPB~\cite{wallinger2022epb,wallinger2023sepb}, MINGLE~\cite{gansner2011mingle}, Winding Roads~\cite{lambert2010winding} を追加したらここに足す。間に合わないものは Discussion の今後の課題へ}
+We compare with straight lines, FDEB~\cite{holten2009fdeb}, KDEEB~\cite{hurter2012kdeeb} and
+edge-path bundling (EPB)~\cite{wallinger2022epb}, all implemented by us following the original
+papers.
+FDEB's force mixes a dimensionless spring term with a $1/r$ attraction, so its result depends on
+the coordinate scale; we normalize the drawing to 1000 units and floor the attraction distance at
+0.1\% of the drawing for numerical stability.
+To give the baselines their best chance, we tuned each of them on eurosis for the goal of its own
+paper rather than for our metric: maximum ink reduction for FDEB and KDEEB, and maximum ink
+reduction without increasing ambiguity beyond the published default for EPB.
+Our method was tuned on eurosis with the same criterion as FDEB and KDEEB, maximum ink
+reduction, so $\VCCex$ was never used to choose any parameter.
+We tried \Tune{FdebTrials} settings for FDEB, \Tune{KdeebTrials} for KDEEB, \Tune{EpbTrials}
+for EPB, and \Tune{FermatTrials} for our method; all trials are reported in the supplemental
+material.
+
+\paragraph{Deviation from the plan.}
+We first selected our parameters by minimum $\VCCex$ on eurosis.
+After seeing that this setting made long detours outside the layout on airlines, we switched to
+the ink-reduction criterion above.
+Because this change was made after looking at airlines, airlines is not an unseen test set for our
+method, and we report the results of both settings.
+\TODO{まだ見ていないテスト用データセットを追加し、そこでの結果を主な結果にする（reports/07）}
+CUBu~\cite{vanderzwan2016cubu}, MINGLE~\cite{gansner2011mingle} and Winding
+Roads~\cite{lambert2010winding} are left for future work.
 
 \paragraph{Metrics and test.}
 The primary metric is $\VCCex$ (\cref{eq:vccex}).

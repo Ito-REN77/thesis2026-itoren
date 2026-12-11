@@ -1,6 +1,6 @@
 # Edge-Path Bundling（Wallinger et al., IEEE TVCG 2022）
 # source: 自前の再実装 baselines/epb.py（原論文のアルゴリズムどおり）
-# params: 原論文の既定値 k=2.0, d=2.0
+# params: eurosis で調整した結果、原論文の既定値 k=2.0, d=2.0 が選ばれた（reports/tuning_epb.md）
 name: epb
 role: baseline
 dataset: eurosis.json

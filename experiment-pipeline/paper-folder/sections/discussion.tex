@@ -1,22 +1,34 @@
 \section{Discussion and Limitations}
 \label{sec:discussion}
+% 日本語版 sections_ja/discussion.tex も合わせて直す
 
-\paragraph{Fewer intrusions, possibly less ink saved.}
-Our method decides routes from the nodes and has no term that pulls edges together.
-Edges merge only where they share a cheap corridor, so we expect weaker ink reduction
-than methods that attract edges explicitly; we regard this as an intended trade-off,
-not as a defect to be compensated by adding edge attraction.
-\TODO{結果と合っているか確認して書き直す}
+\paragraph{What the results support.}
+Among the bundling methods we compared, routing edges through a node-induced field intrudes least
+on unrelated nodes, and this holds after all methods were tuned for ink reduction rather than for
+our metric.
+The results do not support the stronger claim that our method intrudes less than an unbundled
+drawing: bundling in general concentrates edges, and concentrated edges pass more nodes.
+When we tuned our method for $\VCCex$ instead, it did go below straight lines, but by routing a
+large part of the curves outside the layout, which is not an acceptable drawing.
+
+\paragraph{Fewer intrusions, less ink saved.}
+Our field has no term that pulls edges together, so edges merge only where they share a cheap
+corridor, and ink reduction stays below that of the baselines.
+We regard this as the intended trade-off.
+The ink-tuned setting turns nodes into strong, short-range obstacles, and edges visibly wrap
+around individual nodes (\cref{fig:teaser}); whether this helps or hinders reading is an open
+question.
 
 \paragraph{Metric.}
-$\VCCex$ counts cells of unrelated nodes but not how deep a curve enters them or how close
-it passes to a node.
-It is also lower for curves that leave the convex hull, which is why we only credit
-improvements that beat the bulging control.
+$\VCCex$ counts cells of unrelated nodes but not how deep a curve enters them or how close it
+passes to a node.
+It is also lower for curves that leave the convex hull, which is why we only credit improvements
+that beat the bulging control, and why we report the curve length outside the hull.
 
 \paragraph{Limitations.}
-We did not run a user study, so we cannot claim that fewer crossings make edges easier
-to read.
+We did not run a user study, so we cannot claim that fewer crossings make edges easier to read.
+We changed our tuning criterion after looking at the test dataset (\cref{sec:experiments}), so a
+dataset that was never inspected is still needed to confirm the result.
 Paths are global minima only up to the grid resolution, and every edge requires one fast
 marching solve in its window.
 \TODO{計算時間（run.log から、マクロ化するなら make\_tables に追加）}
@@ -24,9 +36,11 @@ marching solve in its window.
 
 \section{Conclusion}
 \label{sec:conclusion}
-We routed edges as least-time light paths through a refractive field induced by the
-nodes alone, and measured intrusion into unrelated nodes with a Voronoi crossing count
-normalized by a Delaunay lower bound and checked against a bulging control.
-\TODO{結果の要約を一文}
-Future work includes a user study on edge--node ambiguity and comparison with further
-bundling and routing methods.
+We routed edges as least-time light paths through a refractive field induced by the nodes alone,
+and measured intrusion into unrelated nodes with a Voronoi crossing count normalized by a Delaunay
+lower bound and checked against a bulging control.
+With every method tuned for ink reduction, our method crossed fewer unrelated cells than FDEB,
+KDEEB and edge-path bundling, while saving less ink and, like them, crossing more cells than
+straight lines.
+Future work includes a user study on edge--node ambiguity, evaluation on further unseen datasets,
+and comparison with further bundling and routing methods.

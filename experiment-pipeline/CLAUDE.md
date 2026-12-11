@@ -18,6 +18,11 @@
 - 評価と表: `make eval tables`。全手法の結果が揃ったデータセットだけが評価される。
 - 新しいベースラインは `experiments/config_templates/` の雛形から作る。`{dataset}` を読んで `{out}` に evaluate.py 形式（エッジごとの [x, y] 点列、エッジ順はデータセットどおり）を書くラッパーを `baselines/` に置く。
 
+### 報告書
+- 作業ごとに `reports/NN_<内容>.md` を書き、`reports/README.md` の一覧に足す（何をしたか、なぜ、確かめたこと、問題、判断してほしいこと）。
+- 数値は手で書かない。パラメータ調整は `python experiments/report_tuning.py` が `reports/tuning_*.md` を自動で作る。結果は `results/eval/SUMMARY.md` を参照する。
+- PR 本文には、その PR に対応する報告書へのリンクを書く。
+
 ### PR の出し方
 - `main` に直接コミットしない。作業ごとにブランチを切り、PR を出す。マージは伊藤がする。
 - 本文は `.github/pull_request_template.md` の欄をすべて埋める。

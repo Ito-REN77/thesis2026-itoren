@@ -6,3 +6,30 @@
 - 2026-12-11T08:04:51.459423+00:00 OK   eurosis-epb-50831894b9 (11s, 7586 edges) config=experiments\configs\eurosis\epb.yaml
 - 2026-12-11T08:05:02.536427+00:00 OK   eurosis-kdeeb-fb871d736e (21s, 7586 edges) config=experiments\configs\eurosis\kdeeb.yaml
 - 2026-12-11T08:05:24.557331+00:00 OK   eurosis-fdeb-ceea24d498 (20s, 7586 edges) config=experiments\configs\eurosis\fdeb.yaml
+- 20261211T083852Z TUNE epb on eurosis.json: 12 trials (12 ok) → results/tuning/epb-20261211T083852Z/chosen.json
+- 20261211T084031Z TUNE fdeb on eurosis.json: 20 trials (20 ok) → results/tuning/fdeb-20261211T084031Z/chosen.json
+- 20261211T084446Z TUNE kdeeb on eurosis.json: 36 trials (36 ok) → results/tuning/kdeeb-20261211T084446Z/chosen.json
+- 20261211T084801Z TUNE fermat on eurosis.json: 18 trials (18 ok) → results/tuning/fermat-20261211T084801Z/chosen.json
+- 20261211T090931Z TUNE fdeb on eurosis.json: 17 trials (34 ok) → results/tuning/fdeb-20261211T090931Z/chosen.json
+- 20261211T091407Z TUNE kdeeb on eurosis.json: 23 trials (59 ok) → results/tuning/kdeeb-20261211T091407Z/chosen.json
+- 20261211T092101Z TUNE fermat on eurosis.json: 18 trials (18 ok) → results/tuning/fermat-20261211T092101Z/chosen.json
+- 20261211T093234Z TUNE fermat on eurosis.json: 14 trials (32 ok) → results/tuning/fermat-20261211T093234Z/chosen.json
+- 2026-12-11T09:41:19.741636+00:00 OK   eurosis-kdeeb-c8e512c767 (16s, 7586 edges) config=experiments\configs\eurosis\kdeeb.yaml
+- 2026-12-11T09:41:36.736733+00:00 OK   eurosis-fdeb-8a1abbb5a4 (48s, 7586 edges) config=experiments\configs\eurosis\fdeb.yaml
+- 2026-12-11T09:42:24.905642+00:00 OK   airlines-kdeeb-691c87b2cc (4s, 2101 edges) config=experiments\configs\airlines\kdeeb.yaml
+- 2026-12-11T09:42:29.147434+00:00 OK   airlines-fdeb-d5ce298620 (23s, 2101 edges) config=experiments\configs\airlines\fdeb.yaml
+- 20261211T094115Z TUNE fermat on eurosis.json: 18 trials (50 ok) → results/tuning/fermat-20261211T094115Z/chosen.json
+- 2026-12-11T09:52:30.203670+00:00 OK   eurosis-fermat-ebdc778aa7 (24s, 7586 edges) config=experiments\configs\eurosis\fermat.yaml
+- 2026-12-11T09:52:55.066332+00:00 OK   airlines-fermat-45afebe9a4 (11s, 2101 edges) config=experiments\configs\airlines\fermat.yaml
+- EVAL OK airlines (4 methods) → airlines-c5f71a4097
+- EVAL OK eurosis (4 methods) → eurosis-d8a1a84440
+- 20261211T103321Z TUNE fermat on eurosis.json: 25 trials (75 ok) → results/tuning/fermat-20261211T103321Z/chosen.json
+- 20261211T104930Z TUNE fermat on eurosis.json: 17 trials (92 ok) → results/tuning/fermat-20261211T104930Z/chosen.json
+- 20261211T110039Z TUNE fermat on eurosis.json: 12 trials (104 ok) → results/tuning/fermat-20261211T110039Z/chosen.json
+- 20261211T110847Z TUNE fermat on eurosis.json: 17 trials (121 ok) → results/tuning/fermat-20261211T110847Z/chosen.json
+- 2026-12-11T11:20:08.540330+00:00 OK   eurosis-fermat-79947f638d (26s, 7586 edges) config=experiments\configs\eurosis\fermat.yaml
+- 2026-12-11T11:20:37.209685+00:00 OK   eurosis-fermat-vcc-a0ce3d9f72 (27s, 7586 edges) config=experiments\configs\eurosis\fermat_vcc.yaml
+- 2026-12-11T11:21:05.091457+00:00 OK   airlines-fermat-74fc4033f5 (12s, 2101 edges) config=experiments\configs\airlines\fermat.yaml
+- 2026-12-11T11:21:17.308668+00:00 OK   airlines-fermat-vcc-2151e1ac6e (11s, 2101 edges) config=experiments\configs\airlines\fermat_vcc.yaml
+- EVAL OK airlines (5 methods) → airlines-67ac071202
+- EVAL OK eurosis (5 methods) → eurosis-44f9951667

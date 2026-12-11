@@ -28,9 +28,9 @@ from common import PAPER_DIR, RUNS_DIR, experiment_id, paper_configs, resolve  #
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "baselines"))
 from common_io import load_dataset  # noqa: E402
 
-LABEL = {"fermat": "Ours", "fdeb": "FDEB", "kdeeb": "KDEEB", "epb": "EPB",
+LABEL = {"fermat": "Ours", "fermat-vcc": "Ours (VCC-tuned)", "fdeb": "FDEB", "kdeeb": "KDEEB", "epb": "EPB",
          "cubu": "CUBu", "mingle": "MINGLE", "winding_roads": "Winding Roads"}
-ORDER = ["fdeb", "kdeeb", "cubu", "mingle", "winding_roads", "epb", "fermat"]
+ORDER = ["fdeb", "kdeeb", "cubu", "mingle", "winding_roads", "epb", "fermat", "fermat-vcc"]
 
 
 def draw(ax, paths, pos, title):
@@ -70,15 +70,17 @@ def main() -> int:
                 panels.append((LABEL.get(c["name"], c["name"]), [np.asarray(p) for p in json.load(fh)]))
 
         fig, axes = plt.subplots(1, len(panels), figsize=(2.2 * len(panels), 2.4))
-        lo, hi = pos.min(axis=0), pos.max(axis=0)
-        pad = 0.04 * (hi - lo).max()
+        # 描画範囲は全手法の線がすべて収まる大きさにそろえる（はみ出した線を切って隠さない）
+        allpts = np.concatenate([np.concatenate(p) for _, p in panels] + [pos])
+        lo, hi = allpts.min(axis=0), allpts.max(axis=0)
+        pad = 0.02 * (hi - lo).max()
         for ax, (title, paths) in zip(np.atleast_1d(axes), panels):
             draw(ax, paths, pos, title)
             ax.set_xlim(lo[0] - pad, hi[0] + pad)
             ax.set_ylim(lo[1] - pad, hi[1] + pad)
         fig.tight_layout(pad=0.3)
         for ext in ("pdf", "png"):
-            fig.savefig(out / f"compare_{ds}.{ext}", dpi=200)
+            fig.savefig(out / f"compare_{ds}.{ext}", dpi=300)
         plt.close(fig)
         print(f"[{ds}] {', '.join(t for t, _ in panels)} → {out / f'compare_{ds}.pdf'}")
     return 0

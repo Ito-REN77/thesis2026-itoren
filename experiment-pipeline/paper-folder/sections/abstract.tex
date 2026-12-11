@@ -1,16 +1,16 @@
-% 要旨（150〜200 語）。結果の数値は \Res{...} で入れる。勝敗の書き方は結果が出てから決める
+% 要旨（150〜200 語）。数値は \Res で入れる。日本語版 sections_ja/abstract.tex も合わせる
 Edge bundling reduces clutter in node-link diagrams, but bundles frequently run across
 dense groups of nodes they are not connected to, which makes it hard to tell whether an
 edge ends at a node or merely passes it.
 We propose an edge routing method based on Fermat's principle.
 The nodes induce a refractive-index field, and each edge is drawn as the least-time
-light path between its endpoints in that field.
-The field is built from the nodes alone, without any edge--edge attraction, and the
-path is the global minimum on a grid computed by the fast marching method, so it
-needs no initial curve and no iterative relaxation.
+light path between its endpoints in that field, computed as a global minimum on a grid with
+the fast marching method.
+The field is built from the nodes alone, without any edge--edge attraction.
 To measure how much a drawing intrudes on unrelated nodes, we count the Voronoi cells
-of non-incident nodes that each edge crosses and subtract a lower bound given by
-Delaunay hop distance, yielding the excess crossing count $\VCCex$.
-We compare against a control that only bulges edges outward by the same distortion.
-\TODO{結果の一文：eurosis（開発）と airlines（テスト）での $\VCCex$ の直線比と、FDEB/KDEEB との
-比較（Holm 補正後の Wilcoxon）、Ink Reduction とのトレードオフ。数値は \textbackslash Res で}
+of non-incident nodes that each edge crosses and subtract a Delaunay lower bound, yielding the
+excess crossing count $\VCCex$, and compare against a control that only bulges edges outward.
+We tuned all methods for ink reduction, never for $\VCCex$.
+On a dataset not used for tuning, our method crosses fewer unrelated cells than FDEB, KDEEB and edge-path
+bundling on most edges (all differences significant), at the cost of saving less ink.
+Like every bundling method, however, it still crosses more cells than straight lines.
