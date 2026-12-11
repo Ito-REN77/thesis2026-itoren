@@ -1,13 +1,13 @@
-% 提案手法のパラメータ表。値は experiments/configs/eurosis/fermat.yaml と
+% 提案手法のパラメータ表（airlines で調整）。値は experiments/configs/eurosis/fermat.yaml と
 % experiments/configs/airlines/fermat.yaml の params（両者は同一）の写し。
 % config を変えたら、ここも必ず同じ値にする（結果の数値ではないので手書き可）。
 \begin{tabular}{llr}
   \toprule
   Symbol & Meaning & Value \\
   \midrule
-  $m$ & lens strength (\texttt{rg\_rel}) & $64\,\dnn$ \\
+  $m$ & lens strength (\texttt{rg\_rel}) & $32\,\dnn$ \\
   $\varepsilon$ & softening radius (\texttt{eps\_rel}) & $0.3\,\dnn$ \\
-  $R$ & screening length (\texttt{screen\_rel}) & $0.2\,\dnn$ \\
+  $R$ & screening length (\texttt{screen\_rel}) & $0.25\,\dnn$ \\
   $h$ & grid cell width (\texttt{grid\_rel}) & $0.25\,\dnn$ \\
   $\mu$ & window margin / edge length (\texttt{margin\_rel}) & $1.0$ \\
   $\mu_0$ & minimum window margin (\texttt{min\_margin\_rel}) & $8.0\,\dnn$ \\

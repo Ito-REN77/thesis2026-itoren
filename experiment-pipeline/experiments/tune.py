@@ -1,10 +1,16 @@
-"""パラメータ調整（開発データ eurosis だけで行う。テスト用データは使わない）。
+"""パラメータ調整（開発データ airlines だけで行う。テスト用データ eurosis は使わない）。
 
-    python experiments/tune.py fdeb        # fdeb / kdeeb / epb / fermat
-    python experiments/tune.py all
+    python experiments/tune.py fdeb --replay   # eurosis で試した全組をそのまま airlines で試す
+    python experiments/tune.py all --replay
 
-各手法について下の GRID の全組み合わせを eurosis で実行し、選ぶ基準（SELECT）で 1 つ選ぶ。
-全試行の指標は results/tuning/<method>-<UTC時刻>/trials.csv に残し（上書きしない）、
+2026-12-11 伊藤の指示でデータの役割を入れ替えた（eurosis = テスト、airlines = 開発）。
+それ以前は eurosis で調整していた（記録は results/tuning/<method>-*/ に残す。reports/08）。
+--replay は、eurosis で試した全組み合わせ（有効なものだけ）を同じ順に airlines で走らせる。
+探索範囲を airlines の結果を見て広げることはせず、選ぶ基準も変えない。
+
+各手法について組み合わせを実行し、選ぶ基準（SELECT）で 1 つ選ぶ。
+全試行の指標は results/tuning/<dataset>/<method>-<UTC時刻>/trials.csv に残し（上書きしない。
+eurosis だけは旧来の results/tuning/<method>-<UTC時刻>/）、
 選んだ組と理由を chosen.json に書く。描画そのもの（edges.json）は大きいので残さない。
 選んだ値は configs/<dataset>/<method>.yaml に手で写し、通常の make results で走らせる。
 
@@ -38,8 +44,13 @@ import hashlib  # noqa: E402
 
 from common import CODE_DIR, CODE_FILES, REPO_ROOT, append_log, sha256_text  # noqa: E402
 
-DATASET = "eurosis.json"
+DEV_DATASET = "airlines"                 # 調整に使うデータ（2026-12-11 に eurosis から変更）
 TUNING_DIR = REPO_ROOT / "results" / "tuning"
+
+
+def tuning_dir(dataset: str) -> Path:
+    """eurosis の記録は旧来の場所（results/tuning 直下）、それ以外は results/tuning/<dataset>/"""
+    return TUNING_DIR if dataset == "eurosis" else TUNING_DIR / dataset
 
 GRID = {
     "fdeb": {"S0": [0.3, 1, 3, 10, 30], "K": [0.1, 1.0], "threshold": [0.4, 0.6]},
@@ -91,10 +102,10 @@ COMMAND = {
 
 
 # ---------------------------------------------------------------- 評価（evaluate.py の関数をそのまま使う）
-def evaluate_file(path: str, with_vcc: bool, with_amb: bool) -> dict:
+def evaluate_file(path: str, dataset: str, with_vcc: bool, with_amb: bool) -> dict:
     sys.path.insert(0, str(CODE_DIR))
     import evaluate as ev
-    nodes, edges = ev.load_nodes_edges(CODE_DIR / DATASET)
+    nodes, edges = ev.load_nodes_edges(CODE_DIR / f"{dataset}.json")
     straight = ev.make_straight_edges(nodes, edges, ev.N_SAMPLES)
     bundled = ev.load_result_file(path, len(edges), nodes, edges)
     data_min, data_extent = ev.compute_data_bounds(nodes, [straight, bundled])
@@ -122,7 +133,7 @@ def evaluate_file(path: str, with_vcc: bool, with_amb: bool) -> dict:
 
 
 # ---------------------------------------------------------------- 1 試行
-def run_trial(method: str, params: dict, tmpdir: str) -> dict:
+def run_trial(method: str, params: dict, tmpdir: str, dataset: str) -> dict:
     out = str(Path(tmpdir) / (f"{method}-" + "-".join(f"{k}{v}" for k, v in params.items()) + ".json"))
     t0 = time.perf_counter()
     rec = {"method": method, **params, "code_sha": code_sha(method)}
@@ -131,19 +142,19 @@ def run_trial(method: str, params: dict, tmpdir: str) -> dict:
             sys.path.insert(0, str(CODE_DIR))
             from gravity_lens_eb import load_dataset, save_result
             from fermat_grid_eb import run_bundling
-            _, pos, src, tgt = load_dataset(str(CODE_DIR / DATASET))
+            _, pos, src, tgt = load_dataset(str(CODE_DIR / f"{dataset}.json"))
             P = run_bundling(pos, src, tgt, workers=max(1, (os.cpu_count() or 2) - 1),
                              verbose=False, **FERMAT_FIXED, **params)
             save_result(P, out)
         else:
-            cmd = COMMAND[method].format(dataset=CODE_DIR / DATASET, out=out, **params)
+            cmd = COMMAND[method].format(dataset=CODE_DIR / f"{dataset}.json", out=out, **params)
             env = {**os.environ, "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1",
                    "OPENBLAS_NUM_THREADS": "1", "PYTHONIOENCODING": "utf-8"}
             p = subprocess.run(cmd, shell=True, cwd=CODE_DIR, capture_output=True, text=True, env=env)
             if p.returncode != 0:
                 raise RuntimeError(p.stderr[-2000:])
         rec["run_sec"] = round(time.perf_counter() - t0, 1)
-        rec.update(evaluate_file(out, with_vcc=(method == "fermat"), with_amb=(method == "epb")))
+        rec.update(evaluate_file(out, dataset, with_vcc=(method == "fermat"), with_amb=(method == "epb")))
         rec["status"] = "ok"
     except Exception as e:  # 失敗も記録する（隠さない）
         rec["status"] = f"fail: {str(e).strip().splitlines()[-1][:200] if str(e).strip() else type(e).__name__}"
@@ -184,10 +195,10 @@ def code_sha(method: str) -> str:
     return h.hexdigest()[:12]
 
 
-def previous_trials(method: str) -> list[dict]:
-    """同じ手法の過去の試行（results/tuning/<method>-*/trials.csv）をすべて読む"""
+def previous_trials(method: str, dataset: str = DEV_DATASET) -> list[dict]:
+    """同じ手法・同じデータの過去の試行（<tuning_dir>/<method>-*/trials.csv）をすべて読む"""
     rows = []
-    for f in sorted(TUNING_DIR.glob(f"{method}-*/trials.csv")):
+    for f in sorted(tuning_dir(dataset).glob(f"{method}-*/trials.csv")):
         if (f.parent / "INVALID.md").exists():      # 無効にした調整（理由はそのファイル）
             continue
         for r in csv.DictReader(open(f, encoding="utf-8")):
@@ -200,25 +211,33 @@ def previous_trials(method: str) -> list[dict]:
     return rows
 
 
-def tune(method: str, workers: int, round_: int = 1) -> None:
-    grid = {1: GRID, 2: GRID2, 3: GRID3, 4: GRID4, 5: GRID5, 6: GRID6, 7: GRID7}[round_][method]
-    keys = list(grid)
-    done = {tuple(float(r[k]) for k in keys) for r in previous_trials(method) if all(k in r for k in keys)}
-    combos = [dict(zip(keys, v)) for v in itertools.product(*grid.values())
-              if tuple(float(x) for x in v) not in done]      # 1 回目と同じ組は走らせ直さない
+def tune(method: str, workers: int, round_: int = 1, replay: bool = False,
+         dataset: str = DEV_DATASET) -> None:
+    keys = list(GRID[method])
+    done = {tuple(float(r[k]) for k in keys) for r in previous_trials(method, dataset)
+            if all(k in r for k in keys)}
+    if replay:   # eurosis で試した組（有効なものだけ）をそのまま
+        src = [tuple(float(r[k]) for k in keys) for r in previous_trials(method, "eurosis")]
+        todo = list(dict.fromkeys(src))
+    else:
+        grid = {1: GRID, 2: GRID2, 3: GRID3, 4: GRID4, 5: GRID5, 6: GRID6, 7: GRID7}[round_][method]
+        todo = [tuple(float(x) for x in v) for v in itertools.product(*grid.values())]
+    combos = [{k: (int(x) if k == "iterations" else x) for k, x in zip(keys, v)}
+              for v in todo if v not in done]                # 試した組は走らせ直さない
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    out_dir = TUNING_DIR / f"{method}-{stamp}"
+    out_dir = tuning_dir(dataset) / f"{method}-{stamp}"
     out_dir.mkdir(parents=True)
     print(f"[{method}] {len(combos)} 試行 → {out_dir}")
     with tempfile.TemporaryDirectory() as tmp:
         if method == "fermat":           # fermat は内部で並列化するので 1 試行ずつ
             rows = []
             for c in combos:
-                rows.append(run_trial(method, c, tmp))
+                rows.append(run_trial(method, c, tmp, dataset))
                 print(f"  {rows[-1]}")
         else:
             with ProcessPoolExecutor(max_workers=workers) as ex:
-                rows = list(ex.map(run_trial, [method] * len(combos), combos, [tmp] * len(combos)))
+                rows = list(ex.map(run_trial, [method] * len(combos), combos, [tmp] * len(combos),
+                                   [dataset] * len(combos)))
             for r in rows:
                 print(f"  {r}")
     cols = sorted({k for r in rows for k in r}, key=lambda k: (k not in ["method", *keys], k))
@@ -226,9 +245,9 @@ def tune(method: str, workers: int, round_: int = 1) -> None:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         w.writerows(rows)
-    allrows = previous_trials(method)          # いま書いた分も含む、これまでの全試行
+    allrows = previous_trials(method, dataset)          # いま書いた分も含む、これまでの全試行
     best, why = select(method, allrows)
-    chosen = {"method": method, "dataset": DATASET, "round": round_,
+    chosen = {"method": method, "dataset": f"{dataset}.json", "round": "replay" if replay else round_,
               "grid": {k: sorted({float(r[k]) for r in allrows if k in r}) for k in keys},
               "n_trials": len(allrows),
               "n_ok": sum(r["status"] == "ok" for r in allrows), "criterion": why,
@@ -236,8 +255,8 @@ def tune(method: str, workers: int, round_: int = 1) -> None:
     with open(out_dir / "chosen.json", "w", encoding="utf-8") as f:
         json.dump(chosen, f, indent=2, ensure_ascii=False)
     print(f"[{method}] 選んだ組: {best}\n  基準: {why}")
-    append_log(f"- {stamp} TUNE {method} on {DATASET}: {len(rows)} trials "
-               f"({chosen['n_ok']} ok) → results/tuning/{out_dir.name}/chosen.json")
+    append_log(f"- {stamp} TUNE {method} on {dataset}: {len(rows)} trials "
+               f"({chosen['n_ok']} ok) → {out_dir.relative_to(REPO_ROOT).as_posix()}/chosen.json")
 
 
 def main() -> int:
@@ -245,11 +264,12 @@ def main() -> int:
     ap.add_argument("method", choices=[*GRID, "all"])
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--round", type=int, default=1, choices=[1, 2, 3, 4, 5, 6, 7])
+    ap.add_argument("--replay", action="store_true", help="eurosis で試した全組を開発データで走らせる")
     a = ap.parse_args()
     for m in (GRID if a.method == "all" else [a.method]):
-        if m not in {1: GRID, 2: GRID2, 3: GRID3, 4: GRID4, 5: GRID5, 6: GRID6, 7: GRID7}[a.round]:
+        if not a.replay and m not in {1: GRID, 2: GRID2, 3: GRID3, 4: GRID4, 5: GRID5, 6: GRID6, 7: GRID7}[a.round]:
             continue
-        tune(m, a.workers, a.round)
+        tune(m, a.workers, a.round, a.replay)
     return 0
 
 

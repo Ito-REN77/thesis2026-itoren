@@ -171,13 +171,13 @@ def main() -> int:
             md += ["", f"⚠ 数値精度の確認が必要: {', '.join(warn)}（下界違反 > 0 または h半分の変化 > 1%）"]
         md.append("")
 
-    # ---- パラメータ調整（tune.py）の記録。手法ごとに最新の chosen.json を使う
-    tuning_dir = EVAL_DIR.parent / "tuning"
+    # ---- パラメータ調整（tune.py）の記録。開発データの、手法ごとに最新の chosen.json を使う
+    from tune import DEV_DATASET, tuning_dir
     latest: dict[str, Path] = {}
-    for f in sorted(tuning_dir.glob("*/chosen.json")):
+    for f in sorted(tuning_dir(DEV_DATASET).glob("*/chosen.json")):
         latest[f.parent.name.rsplit("-", 1)[0]] = f       # 名前は <method>-<UTC時刻> なので後が新しい
     if latest:
-        md += ["## パラメータ調整（eurosis のみ）", "",
+        md += [f"## パラメータ調整（{DEV_DATASET} のみ）", "",
                "| 手法 | 試行 | 成功 | 基準 | 選んだ値 |", "|---|---|---|---|---|"]
     for method, f in sorted(latest.items()):
         ch = json.load(open(f, encoding="utf-8"))

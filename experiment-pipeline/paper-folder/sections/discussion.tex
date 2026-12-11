@@ -8,15 +8,15 @@ on unrelated nodes, and this holds after all methods were tuned for ink reductio
 our metric.
 The results do not support the stronger claim that our method intrudes less than an unbundled
 drawing: bundling in general concentrates edges, and concentrated edges pass more nodes.
-When we tuned our method for $\VCCex$ instead, it did go below straight lines, but by routing a
-large part of the curves outside the layout, which is not an acceptable drawing.
+When we tuned our method for $\VCCex$ instead, it did go below straight lines, but by wide
+detours that increase ink and, on airlines, place a large part of the curves outside the layout.
 
 \paragraph{Fewer intrusions, less ink saved.}
 Our field has no term that pulls edges together, so edges merge only where they share a cheap
 corridor, and ink reduction stays below that of the baselines.
 We regard this as the intended trade-off.
 The ink-tuned setting turns nodes into strong, short-range obstacles, and edges visibly wrap
-around individual nodes (\cref{fig:teaser}); whether this helps or hinders reading is an open
+around nodes and clusters (\cref{fig:teaser}); whether this helps or hinders reading is an open
 question.
 
 \paragraph{Metric.}
@@ -27,8 +27,9 @@ that beat the bulging control, and why we report the curve length outside the hu
 
 \paragraph{Limitations.}
 We did not run a user study, so we cannot claim that fewer crossings make edges easier to read.
-We changed our tuning criterion after looking at the test dataset (\cref{sec:experiments}), so a
-dataset that was never inspected is still needed to confirm the result.
+We changed our tuning criterion and swapped the roles of the datasets after inspecting both
+(\cref{sec:experiments}), and the lower-bound check fails on a few edges of the test dataset, so a
+clustered dataset that was never inspected is still needed to confirm the result.
 Paths are global minima only up to the grid resolution, and every edge requires one fast
 marching solve in its window.
 \TODO{計算時間（run.log から、マクロ化するなら make\_tables に追加）}

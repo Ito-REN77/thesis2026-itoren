@@ -5,58 +5,61 @@
 %   Key = Ink, Dist, Amb, VccEx, Ratio, RatioPct, PStraight, OutLenPct, BoundViol, BulgeVccEx
 %   対比較: \Res{<Dataset>VsPHolm<Method>}, \Res{<Dataset>VsBetterPct<Method>}
 % 主指標で負けた点も必ず書く（PLAN 7 節）。日本語版 sections_ja/results.tex も合わせて直す。
+% 2026-12-11 からテストは eurosis、開発（調整）は airlines（reports/08）
 
-\Cref{tab:res-eurosis,tab:res-airlines} list all metrics and \cref{fig:teaser} shows the drawings.
+\Cref{tab:res-eurosis,tab:res-airlines} list all metrics and \cref{fig:teaser} shows the drawings
+on eurosis, the test dataset.
 ``Ours'' is the setting tuned for ink reduction (\cref{sec:experiments});
-``Ours (VCC-tuned)'' is the earlier setting tuned for minimum $\VCCex$, shown for reference and
-excluded from the statistical comparison.
+``Ours (VCC-tuned)'' is shown for reference and excluded from the statistical comparison.
 
 \paragraph{Comparison with bundling methods.}
 On both datasets our method has the lowest $\VCCex$ of all bundling methods.
-On airlines it is \Res{AirlinesFermatVccEx}, against \Res{AirlinesEpbVccEx} for EPB,
-\Res{AirlinesFdebVccEx} for FDEB and \Res{AirlinesKdeebVccEx} for KDEEB.
-Our method has fewer excess crossings than EPB on \Res{AirlinesVsBetterPctEpb}\% of the edges,
-than FDEB on \Res{AirlinesVsBetterPctFdeb}\% and than KDEEB on \Res{AirlinesVsBetterPctKdeeb}\%;
+On eurosis it is \Res{EurosisFermatVccEx}, against \Res{EurosisEpbVccEx} for EPB,
+\Res{EurosisFdebVccEx} for FDEB and \Res{EurosisKdeebVccEx} for KDEEB.
+Our method has fewer excess crossings than EPB on \Res{EurosisVsBetterPctEpb}\% of the edges,
+than FDEB on \Res{EurosisVsBetterPctFdeb}\% and than KDEEB on \Res{EurosisVsBetterPctKdeeb}\%;
 all three differences are significant after Holm correction
-($p=\Res{AirlinesVsPHolmEpb}$, \Res{AirlinesVsPHolmFdeb}, \Res{AirlinesVsPHolmKdeeb}).
-On eurosis the values are \Res{EurosisFermatVccEx} for our method, \Res{EurosisEpbVccEx} for EPB,
-\Res{EurosisFdebVccEx} for FDEB and \Res{EurosisKdeebVccEx} for KDEEB, again with all differences
-significant.
+($p=\Res{EurosisVsPHolmEpb}$, \Res{EurosisVsPHolmFdeb}, \Res{EurosisVsPHolmKdeeb}).
+On airlines, the development dataset, the values are \Res{AirlinesFermatVccEx} for our method,
+\Res{AirlinesEpbVccEx} for EPB, \Res{AirlinesFdebVccEx} for FDEB and \Res{AirlinesKdeebVccEx} for
+KDEEB, again with all differences significant.
 
 \paragraph{Comparison with straight lines.}
-Every bundling method, including ours, crosses more cells of unrelated nodes than straight lines
-do: the ratio to straight lines is \Res{AirlinesFermatRatio} for our method on airlines and
-\Res{EurosisFermatRatio} on eurosis, against \Res{AirlinesEpbRatio}--\Res{AirlinesKdeebRatio}
-and \Res{EurosisEpbRatio}--\Res{EurosisKdeebRatio} for the baselines.
-Our method therefore does not reduce intrusion below an unbundled drawing; it is the bundling
-method that adds the least.
-The VCC-tuned setting does go below straight lines (ratio \Res{AirlinesFermatVccRatio} on
-airlines, \Res{EurosisFermatVccRatio} on eurosis), but on airlines
-\Res{AirlinesFermatVccOutLenPct}\% of its curve length lies outside the convex hull of the nodes,
-and it increases ink.
+On eurosis every bundling method, including ours, crosses more cells of unrelated nodes than
+straight lines do: the ratio to straight lines is \Res{EurosisFermatRatio} for our method
+($p=\Res{EurosisFermatPStraight}$) against \Res{EurosisEpbRatio}--\Res{EurosisKdeebRatio} for the
+baselines.
+On the test dataset our method therefore does not reduce intrusion below an unbundled drawing; it
+is the bundling method that adds the least.
+On airlines its ratio is \Res{AirlinesFermatRatio}, not significantly different from straight
+lines ($p=\Res{AirlinesFermatPStraight}$), while the baselines range from
+\Res{AirlinesEpbRatio} to \Res{AirlinesKdeebRatio}.
+The VCC-tuned setting goes below straight lines on both datasets (ratio
+\Res{EurosisFermatVccRatio} on eurosis, \Res{AirlinesFermatVccRatio} on airlines), but it
+increases ink, and on airlines \Res{AirlinesFermatVccOutLenPct}\% of its curve length lies outside
+the convex hull of the nodes.
 
 \paragraph{Validity checks.}
 On both datasets our method beats its bulging control
-(\Res{AirlinesFermatVccEx} vs.\ \Res{AirlinesFermatBulgeVccEx} on airlines,
-\Res{EurosisFermatVccEx} vs.\ \Res{EurosisFermatBulgeVccEx} on eurosis), so its advantage over
-the baselines is not explained by bending edges outward alone.
-On airlines there is no lower-bound violation and halving the sampling step changes the counts by
-less than 1\%.
-On eurosis, \Res{EurosisFermatBoundViol} of the edges violate the lower bound, which indicates
-that the sampling missed a cell on those edges; the check required by our plan therefore fails on
-eurosis, and we base our claim on airlines.
-Two baselines also trigger a check (KDEEB on eurosis and EPB on airlines; see the supplemental
+(\Res{EurosisFermatVccEx} vs.\ \Res{EurosisFermatBulgeVccEx} on eurosis,
+\Res{AirlinesFermatVccEx} vs.\ \Res{AirlinesFermatBulgeVccEx} on airlines), so its advantage over
+the baselines is not explained by bending edges outward alone; EPB loses to its control on both.
+Halving the sampling step changes our counts by less than 1\% on both datasets.
+On eurosis, however, \Res{EurosisFermatBoundViol} edges violate the lower bound, which indicates
+that the sampling missed a cell on those edges, so the check required by our plan fails on the
+test dataset; on airlines there is no violation.
+Some baselines also trigger a check (KDEEB on eurosis and EPB on airlines; see the supplemental
 summary).
 
 \paragraph{Trade-off with ink.}
-Our method reduces ink by \Res{AirlinesFermatInk} on airlines and \Res{EurosisFermatInk} on
-eurosis, less than EPB (\Res{AirlinesEpbInk}), FDEB (\Res{AirlinesFdebInk}) and KDEEB
-(\Res{AirlinesKdeebInk}) on airlines.
+Our method reduces ink by \Res{EurosisFermatInk} on eurosis and \Res{AirlinesFermatInk} on
+airlines, less than EPB (\Res{EurosisEpbInk}), FDEB (\Res{EurosisFdebInk}) and KDEEB
+(\Res{EurosisKdeebInk}) on eurosis.
 This is the trade-off we expected: our field has no edge--edge attraction, so it merges edges
 less than the baselines even when tuned for ink reduction.
 
 \begin{table}[tb]
-  \caption{Results on eurosis (development). $<$Bulge: $\VCCex$ is lower than that of the
+  \caption{Results on eurosis (test). $<$Bulge: $\VCCex$ is lower than that of the
     bulging control with the same distortion. Ours (VCC-tuned) is shown for reference.}
   \label{tab:res-eurosis}
   \scriptsize\centering
@@ -64,7 +67,7 @@ less than the baselines even when tuned for ink reduction.
 \end{table}
 
 \begin{table}[tb]
-  \caption{Results on airlines (test).}
+  \caption{Results on airlines (development; all parameters were tuned on this dataset).}
   \label{tab:res-airlines}
   \scriptsize\centering
   \ResultTable{airlines}

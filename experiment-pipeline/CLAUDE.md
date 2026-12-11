@@ -7,7 +7,7 @@
 2. `results/runs/` と `results/eval/` の中身は上書き・削除しない。やり直したいときは config かコードを変えて新しい exp_id で走らせる。
 3. 本文や PR に数値を手で書かない。論文では `paper-folder/tables/numbers.tex` のマクロを、PR では `results/eval/SUMMARY.md` を使う。
 4. 論文用の config（`experiments/configs/<dataset>/`）には `limit` を使わない。試しは `experiments/configs/explore/` で行う（evaluate_all の対象外）。
-5. 提案手法のパラメータは eurosis だけで調整する。テスト用のデータセットの結果を見てからパラメータを変えない。
+5. パラメータは airlines（開発データ）だけで調整する。eurosis はテスト用（2026-12-11 に伊藤の指示で役割を入れ替えた。reports/08）。テスト用のデータセットの結果を見てからパラメータを変えない。
 6. 手法の理論（場はノード＝星だけから作る。エッジ同士を引き寄せる項は足さない）は、実験の都合で変えない。
 7. `fermat_grid_eb.run_bundling()` の既定値と CLI の既定値は違う。config には全パラメータを明示する。
 

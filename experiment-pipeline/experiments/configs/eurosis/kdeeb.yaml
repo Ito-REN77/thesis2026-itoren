@@ -1,5 +1,5 @@
 # KDEEB（Hurter, Ersoy & Telea, EuroVis 2012）。baselines/kdeeb.py（原論文どおりの再実装、reports/02）
-# params: eurosis で調整（reports/tuning_kdeeb.md）。step_rel=1.0 は固定
+# params: airlines で調整（reports/tuning_kdeeb.md）。step_rel=1.0 は固定
 name: kdeeb
 role: baseline
 dataset: eurosis.json

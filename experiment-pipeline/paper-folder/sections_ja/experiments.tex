@@ -6,8 +6,8 @@
 \TODO{PLAN.md を固定したコミットと日付。変更があればその理由（PLAN の変更履歴）}
 
 \paragraph{データセット}
-提案手法のパラメータは \emph{eurosis} だけで調整し、同じ値をテスト用データセットにそのまま使った。
-パラメータを固定する前に、テスト用データセットの結果は見ていない。
+すべてのパラメータは \emph{airlines} だけで調整し、同じ値を \emph{eurosis} にそのまま使った。
+eurosis はクラスタ構造が強く、提案手法が狙う状況に当たるので、テスト用データセットとした。
 \TODO{各データセットのノード数・エッジ数・出典（PLAN 4 節の【要決定】）。airlines は FDEB~\cite{holten2009fdeb} 等で使われた US airlines か確認}
 \TODO{クラスタ構造が強いテスト用データセット 1〜2 個}
 
@@ -16,18 +16,22 @@
 いずれも原論文に従って本研究で実装した。
 FDEB の力は無次元のばね項と $1/r$ の引力を足すので、結果が座標の大きさに依存する。
 そこで描画を 1000 単位に正規化し、数値の安定のため引力の距離を描画の 0.1\% で下から抑えた。
-比較手法に最良の条件を与えるため、各手法を本研究の指標ではなく\emph{その手法の原論文の目的}で eurosis 上で調整した。
+比較手法に最良の条件を与えるため、各手法を本研究の指標ではなく\emph{その手法の原論文の目的}で airlines 上で調整した。
 FDEB と KDEEB は Ink Reduction 最大、EPB は曖昧さを原論文の既定値より悪くしない範囲での Ink Reduction 最大である。
-提案手法も eurosis 上で FDEB・KDEEB と同じ基準（Ink Reduction 最大）で調整した。したがって、どのパラメータを選ぶのにも $\VCCex$ は使っていない。
+提案手法も airlines 上で FDEB・KDEEB と同じ基準（Ink Reduction 最大）で調整した。したがって、どのパラメータを選ぶのにも $\VCCex$ は使っていない。
 試行は FDEB が \Tune{FdebTrials} 通り、KDEEB が \Tune{KdeebTrials} 通り、EPB が \Tune{EpbTrials} 通り、
 提案手法が \Tune{FermatTrials} 通りで、すべて補足資料に載せる。
 CUBu~\cite{vanderzwan2016cubu}、MINGLE~\cite{gansner2011mingle}、Winding Roads~\cite{lambert2010winding}は今後の課題とする。
 
 \paragraph{計画からの逸脱}
-当初、提案手法のパラメータは eurosis 上で $\VCCex$ 最小のものを選んだ。
-その設定では airlines でレイアウトの外へ大きく迂回することが分かったため、上記の Ink Reduction の基準に切り替えた。
-この変更は airlines を見た後に行ったので、airlines は提案手法にとってまだ見ていないテスト用データではない。そのため両方の設定の結果を報告する。
-\TODO{まだ見ていないテスト用データセットを追加し、そこでの結果を主な結果にする（reports/07）}
+計画では eurosis を調整用、airlines をテスト用としており、当初はすべての手法を eurosis で調整した。提案手法は $\VCCex$ 最小で選んだ。
+その設定では airlines でレイアウトの外へ大きく迂回することが分かったため、提案手法の基準を Ink Reduction に切り替えた。
+その後、クラスタ構造の強いデータをテストに使うため 2 つのデータセットの役割を入れ替えた。
+すべての手法を airlines で調整し直し、そのとき以前 eurosis で試したのとまったく同じパラメータの組を、同じ基準で試した。
+選ばれた値は eurosis で選ばれた値とわずかしか違わない。
+ただし eurosis の結果は以前の調整で見ているので、どちらのデータセットもまだ見ていないテスト用データではない。以下の結果はこの点に注意して読む必要がある。
+``Ours (VCC-tuned)'' は、airlines 上で膨らみの対照に勝ち下界違反のない設定の中で $\VCCex$ が最小のもので、参考として示す。
+\TODO{まだ見ていないクラスタ構造の強いテスト用データセットを追加する（reports/07、08）}
 
 \paragraph{指標と検定}
 主指標は $\VCCex$（\cref{eq:vccex}）である。

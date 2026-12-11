@@ -1,4 +1,4 @@
-# 参考：提案手法を当初の基準（eurosis で VCC_ex 最小）で選んだ設定。reports/07
+# 参考：提案手法を当初の基準（VCC_ex 最小、Bulge に勝ち、下界違反 0）で airlines から選んだ設定。reports/07、08
 # 検定（Holm 補正）の対象には入れない。表には載せる
 name: fermat-vcc
 role: control
@@ -6,9 +6,9 @@ dataset: eurosis.json
 runner: fermat_grid
 workers: 8            # 速度だけに効く。exp_id には入らない
 params:
-  rg_rel: 2.0
-  eps_rel: 1.5
-  screen_rel: 1.5
+  rg_rel: 1.0
+  eps_rel: 2.0
+  screen_rel: 3.0
   grid_rel: 0.25
   rg_mode: uniform
   exclusion: true

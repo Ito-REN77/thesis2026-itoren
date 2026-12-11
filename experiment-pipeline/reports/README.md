@@ -12,3 +12,4 @@
 | 05 | [05_experiments.md](05_experiments.md) | 本番の実験・評価・論文への反映 | #3 |
 | 06 | [06_japanese_version.md](06_japanese_version.md) | 確認用の日本語版の論文を作った | #3 |
 | 07 | [07_fermat_criterion_change.md](07_fermat_criterion_change.md) | 提案手法の選ぶ基準を VCC_ex から Ink Reduction に変えた | #3 |
+| 08 | [08_swap_dev_test.md](08_swap_dev_test.md) | データの役割を入れ替えた（eurosis = テスト、airlines = 開発）、全手法を airlines で調整し直した | （次の PR） |

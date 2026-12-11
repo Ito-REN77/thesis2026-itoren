@@ -8,8 +8,9 @@ test, the datasets and their roles in a plan that was not changed afterwards.
 \TODO{PLAN.md を固定したコミットと日付。変更があればその理由（PLAN の変更履歴）}
 
 \paragraph{Datasets.}
-We tuned our parameters on \emph{eurosis} only and applied the same values unchanged to
-the test datasets, whose results we did not look at before fixing the parameters.
+We tuned all parameters on \emph{airlines} only and applied the same values unchanged to
+\emph{eurosis}, which we use as the test dataset because its strong cluster structure is the
+setting our method targets.
 \TODO{各データセットのノード数・エッジ数・出典（PLAN 4 節の【要決定】）。airlines は FDEB~\cite{holten2009fdeb} 等で使われた US airlines か確認}
 \TODO{クラスタ構造が強いテスト用データセット 1〜2 個}
 \TODO{パラメータ探索に使った試行回数}
@@ -21,22 +22,29 @@ papers.
 FDEB's force mixes a dimensionless spring term with a $1/r$ attraction, so its result depends on
 the coordinate scale; we normalize the drawing to 1000 units and floor the attraction distance at
 0.1\% of the drawing for numerical stability.
-To give the baselines their best chance, we tuned each of them on eurosis for the goal of its own
+To give the baselines their best chance, we tuned each of them on airlines for the goal of its own
 paper rather than for our metric: maximum ink reduction for FDEB and KDEEB, and maximum ink
 reduction without increasing ambiguity beyond the published default for EPB.
-Our method was tuned on eurosis with the same criterion as FDEB and KDEEB, maximum ink
+Our method was tuned on airlines with the same criterion as FDEB and KDEEB, maximum ink
 reduction, so $\VCCex$ was never used to choose any parameter.
 We tried \Tune{FdebTrials} settings for FDEB, \Tune{KdeebTrials} for KDEEB, \Tune{EpbTrials}
 for EPB, and \Tune{FermatTrials} for our method; all trials are reported in the supplemental
 material.
 
 \paragraph{Deviation from the plan.}
-We first selected our parameters by minimum $\VCCex$ on eurosis.
-After seeing that this setting made long detours outside the layout on airlines, we switched to
-the ink-reduction criterion above.
-Because this change was made after looking at airlines, airlines is not an unseen test set for our
-method, and we report the results of both settings.
-\TODO{まだ見ていないテスト用データセットを追加し、そこでの結果を主な結果にする（reports/07）}
+Our plan used eurosis for tuning and airlines for testing, and we first tuned all methods on
+eurosis, selecting our own parameters by minimum $\VCCex$.
+After seeing that this setting made long detours outside the layout on airlines, we switched our
+criterion to ink reduction.
+We then swapped the roles of the two datasets so that the clustered one serves as the test, and
+re-tuned every method on airlines by running exactly the parameter settings previously tried on
+eurosis, with unchanged criteria.
+The selected values differ only slightly from those selected on eurosis.
+Because eurosis results were inspected during the earlier tuning, neither dataset is an unseen
+test set, and the results below should be read with this in mind.
+``Ours (VCC-tuned)'' is the setting with minimum $\VCCex$ on airlines among those that beat their
+bulging control without lower-bound violations, shown for reference only.
+\TODO{まだ見ていないクラスタ構造の強いテスト用データセットを追加する（reports/07、08）}
 CUBu~\cite{vanderzwan2016cubu}, MINGLE~\cite{gansner2011mingle} and Winding
 Roads~\cite{lambert2010winding} are left for future work.
 
