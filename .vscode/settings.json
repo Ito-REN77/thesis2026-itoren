@@ -1,0 +1,21 @@
+{
+  "latex-workshop.latex.recipes": [
+    { "name": "latexmk (latexmkrc)", "tools": ["latexmk-rc"] }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk-rc",
+      "command": "latexmk",
+      "args": ["-r", "%DIR%/latexmkrc", "%DOC%"],
+      "env": {}
+    }
+  ],
+  "latex-workshop.latex.rootFile.doNotPrompt": true,
+  "latex-workshop.latex.search.rootFiles.include": [
+    "experiment-pipeline/paper-folder/main.tex"
+  ],
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.outDir": "%DIR%",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "files.encoding": "utf8"
+}

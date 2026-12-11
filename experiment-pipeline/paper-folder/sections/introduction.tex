@@ -1,0 +1,32 @@
+% \firstsection{Introduction} は main.tex 側にある
+Edge bundling trades the precise course of individual edges for a less cluttered
+picture: geometrically compatible edges are pulled together so that the overall
+connection pattern becomes visible~\cite{lhuillier2017star}.
+Most bundling methods decide \emph{where} bundles go from the edges themselves, through
+attraction between compatible edges~\cite{holten2009fdeb} or through a density of edge
+samples~\cite{hurter2012kdeeb,vanderzwan2016cubu}.
+The node positions play little role in this decision, so a bundle can pass straight
+through a cluster of nodes that have nothing to do with its edges.
+A reader then cannot easily tell whether an edge terminates at one of those nodes or
+merely runs over it.
+Wallinger et al.~\cite{wallinger2022epb} identified ambiguity of this kind as a
+central weakness of bundled drawings.
+
+We take the opposite view and let the nodes decide where edges may go.
+Each node acts like a lens that slows light down in its neighbourhood.
+An edge is drawn as the path light would take between its two endpoints, i.e.\ the
+path of least travel time (Fermat's principle).
+Light avoids regions crowded with unrelated nodes when a detour is cheap, and edges
+whose endpoints lie near each other tend to share the same low-index corridors.
+
+Our contributions are:
+\begin{itemize}
+  \item an edge routing method in which a refractive-index field is built from the
+    nodes only and every edge is the global least-time path on a grid, computed with
+    the fast marching method~\cite{sethian1996fmm} (\cref{sec:method});
+  \item a measure of how many cells of unrelated nodes an edge crosses, normalized by a
+    Delaunay lower bound that no drawing can beat, together with a bulging control that
+    separates avoidance of nodes from mere outward deformation (\cref{sec:metric});
+  \item a pre-registered comparison against existing bundling methods, including the
+    cases in which our method loses (\cref{sec:experiments,sec:results}).
+\end{itemize}

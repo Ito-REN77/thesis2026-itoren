@@ -1,0 +1,98 @@
+% PacificVis 2027 VisNotes 投稿原稿（VGTC conference 形式、参考文献込み 6 ページ以内）
+% ビルド: latexmk main.tex   （設定は latexmkrc。PDF は main.pdf）
+%
+% 査読モードの切り替え:
+%   PacificVis は single-blind / double-blind を選べる。double-blind にするときは
+%   下の [review] を有効にし、\onlineid に PCS の ID を入れ、本文の自己言及を消す。
+\documentclass{vgtc}                 % 最終版・single-blind 投稿
+%\documentclass[review]{vgtc}        % double-blind 投稿
+
+\graphicspath{{figures/}}
+
+\usepackage{times}
+\renewcommand*\ttdefault{txtt}
+\usepackage{cite}
+\usepackage{booktabs}
+\usepackage{mathptmx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{CJKutf8}   % 下書き用：\TODO や仮枠の日本語メモを表示するためだけに使う（本文は英語）
+\newcommand{\JP}[1]{\begin{CJK}{UTF8}{ipxm}#1\end{CJK}}
+
+\onlineid{0}
+\vgtccategory{Research}
+\vgtcinsertpkg
+
+% ---------------------------------------------------------------- 執筆用マクロ
+% \TODO{...}: 未確定の箇所。投稿前に `grep -n TODO sections/*.tex main.tex` が空になること
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: \JP{#1}]}}}
+
+% 実験結果の数値は make_tables.py が tables/numbers.tex に書き出す（手で書かない）。
+% \Res{EurosisFermatVccEx} → \ResEurosisFermatVccEx。未生成なら赤い ?? を出してビルドは通す。
+\IfFileExists{tables/numbers.tex}{\input{tables/numbers.tex}}{}
+\newcommand{\Res}[1]{%
+  \ifcsname Res#1\endcsname\csname Res#1\endcsname
+  \else\textcolor{red}{\textbf{??}}\fi}
+
+% 自動生成の表。無ければ枠だけ出す
+\newcommand{\ResultTable}[1]{%
+  \IfFileExists{tables/results_#1.tex}{\input{tables/results_#1.tex}}%
+  {\fbox{\parbox{0.9\columnwidth}{\centering\textcolor{red}{tables/results\_#1.tex \JP{未生成（make eval tables）}}}}}}
+
+% 図。ファイルが無ければ説明つきの枠を出す
+\newcommand{\Figure}[3]{%
+  \IfFileExists{figures/#1}{\includegraphics[width=#2]{#1}}%
+  {\fbox{\parbox[c][0.25#2]{#2}{\centering\small\textcolor{red}{figures/#1}\\[2pt]\JP{#3}}}}}
+
+% 記法
+\newcommand{\VCC}{\mathrm{VCC}}
+\newcommand{\VCCex}{\mathrm{VCC}_\mathrm{ex}}
+\newcommand{\dnn}{d}
+
+% ---------------------------------------------------------------- タイトル
+\title{Light Paths Around Nodes: Edge Bundling via Fermat's Principle}
+% TODO: タイトルは仮。共著者（指導教員など）と所属・メールを確定する
+\author{Ren Ito\thanks{e-mail: \TODO{email}}\\ \scriptsize Nihon University}
+\shortauthor{Ren Ito}
+
+\teaser{
+  \centering
+  \Figure{teaser.pdf}{\linewidth}{Airlines: Straight / FDEB / KDEEB / Ours（同じ色・線幅・透明度で並べる）}
+  \caption{The airlines graph drawn with straight lines and three bundling methods.
+    Our method routes each edge along a least-time light path through a refractive
+    field induced only by the nodes, so bundles tend to pass between node clusters
+    instead of over them.
+    \TODO{図を作ったら、図から実際に読み取れることだけに書き直す}}
+  \label{fig:teaser}
+}
+
+\abstract{
+  \input{sections/abstract}
+}
+
+\keywords{Edge bundling, graph visualization, Fermat's principle, fast marching, Voronoi diagram.}
+
+\begin{document}
+
+\firstsection{Introduction}
+\maketitle
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/method}
+\input{sections/metric}
+\input{sections/experiments}
+\input{sections/results}
+\input{sections/discussion}
+
+\section*{Supplemental Materials}
+\label{sec:supplemental_materials}
+\input{sections/supplemental}
+
+\acknowledgments{
+  \input{sections/acknowledgments}
+}
+
+\bibliographystyle{abbrv-doi-hyperref}
+\bibliography{refs}
+\end{document}

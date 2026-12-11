@@ -30,7 +30,7 @@ from scipy.stats import wilcoxon
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent
 RESULTS_DIR = SCRIPT_DIR / "results"
-DEFAULT_DATASET = PROJECT_ROOT / "airlines.json"
+DEFAULT_DATASET = SCRIPT_DIR / "airlines.json"   # データセットは evaluate.py と同じフォルダに置く
 
 WINDOW_SIZE = 10000
 N_SAMPLES = 100     # 指標計算を統一するため、全手法をこの点数にリサンプリングしてから比較する

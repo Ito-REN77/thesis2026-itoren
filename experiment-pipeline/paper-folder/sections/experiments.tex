@@ -1,0 +1,32 @@
+\section{Experimental Setup}
+\label{sec:experiments}
+% 範囲は experiments/PLAN.md（事前登録）。PLAN の【要決定】が埋まったら、ここの TODO も埋める。
+
+\paragraph{Pre-registration.}
+Before running the comparison we fixed the claim, the primary metric, the statistical
+test, the datasets and their roles in a plan that was not changed afterwards.
+\TODO{PLAN.md を固定したコミットと日付。変更があればその理由（PLAN の変更履歴）}
+
+\paragraph{Datasets.}
+We tuned our parameters on \emph{eurosis} only and applied the same values unchanged to
+the test datasets, whose results we did not look at before fixing the parameters.
+\TODO{各データセットのノード数・エッジ数・出典（PLAN 4 節の【要決定】）。airlines は FDEB~\cite{holten2009fdeb} 等で使われた US airlines か確認}
+\TODO{クラスタ構造が強いテスト用データセット 1〜2 個}
+\TODO{パラメータ探索に使った試行回数}
+
+\paragraph{Baselines.}
+We compare with straight lines, FDEB~\cite{holten2009fdeb} and KDEEB~\cite{hurter2012kdeeb},
+each run with the parameters recommended in the original paper and not tuned by us.
+\TODO{実装の出典（URL とコミット）。CUBu~\cite{vanderzwan2016cubu}, EPB/S-EPB~\cite{wallinger2022epb,wallinger2023sepb}, MINGLE~\cite{gansner2011mingle}, Winding Roads~\cite{lambert2010winding} を追加したらここに足す。間に合わないものは Discussion の今後の課題へ}
+
+\paragraph{Metrics and test.}
+The primary metric is $\VCCex$ (\cref{eq:vccex}).
+For each baseline we apply a two-sided Wilcoxon signed-rank test to the per-edge
+differences in $\VCCex$ between our method and the baseline, and correct the $p$-values
+for the number of baselines with the Holm method at $\alpha=0.05$.
+We report the mean $\VCCex$, its ratio to straight lines, and the fraction of edges on
+which our method is better.
+As secondary metrics, used for description but not for deciding the comparison, we
+report ink reduction, distortion and ambiguity as defined for edge-path
+bundling~\cite{wallinger2022epb}, and the fraction of curve length outside the convex hull.
+All drawings are resampled to 100 points per edge before computing the metrics.
