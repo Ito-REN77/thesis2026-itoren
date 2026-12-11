@@ -1,0 +1,6 @@
+# source: <実装のURL / コミット>, params: <使ったパラメータ>
+name: kdeeb
+role: baseline
+dataset: airlines.json
+runner: file
+file: results/airlines_kdeeb_result.json  # TODO: 実際のファイル名に合わせる

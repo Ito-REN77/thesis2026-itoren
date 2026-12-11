@@ -1,0 +1,7 @@
+# 既存の FDEB 実装で作った結果ファイルを取り込む。作り方（実装・パラメータ）を下に必ず書く
+# source: <実装のURL / コミット>, params: <使ったパラメータ>
+name: fdeb
+role: baseline
+dataset: eurosis.json
+runner: file
+file: results/eurosis_fdeb_result.json   # TODO: 実際のファイル名に合わせる

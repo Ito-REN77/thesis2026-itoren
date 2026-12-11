@@ -1,0 +1,180 @@
+"""評価結果から論文用の表・数値マクロと、PR に貼る要約を作る。
+
+    python experiments/make_tables.py
+
+出力:
+    paper/tables/results_<dataset>.tex  … 表（\\input で読む）
+    paper/tables/numbers.tex            … 本文用の数値マクロ（例: \\ResEurosisFermatVccEx）
+    results/eval/SUMMARY.md             … PR 本文に貼る要約
+
+本文に数値を手で書かず、必ずこのマクロを使うこと（CLAUDE.md のルール）。
+
+検定:
+  ・各手法 vs 直線: エッジ単位の余剰通過数の差に Wilcoxon 符号付き順位検定（両側）
+  ・提案手法 vs 各ベースライン: 同じく対応のある Wilcoxon。比較の数だけ Holm 補正
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+from scipy.stats import wilcoxon
+
+from common import EVAL_DIR, PAPER_TABLES
+
+
+DIGITS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"]
+
+
+def macro_part(s: str) -> str:
+    """LaTeX のマクロ名は英字だけ。数字は英単語にする（curve0.1 → CurveZeroOne）"""
+    s = re.sub(r"\d", lambda m: " " + DIGITS[int(m.group())] + " ", s)
+    words = re.split(r"[^A-Za-z]+", s)
+    return "".join(w[:1].upper() + w[1:] for w in words if w)
+
+
+def tex_escape(s: str) -> str:
+    return s.replace("_", r"\_").replace("&", r"\&").replace("%", r"\%")
+
+
+def holm(pvals: list[float]) -> list[float]:
+    m = len(pvals)
+    order = np.argsort(pvals)
+    adj = np.empty(m)
+    running = 0.0
+    for rank, i in enumerate(order):
+        running = max(running, (m - rank) * pvals[i])
+        adj[i] = min(running, 1.0)
+    return adj.tolist()
+
+
+def paired_test(a: np.ndarray, b: np.ndarray) -> dict:
+    d = a - b
+    p = float(wilcoxon(d)[1]) if np.any(d != 0) else 1.0
+    return {"p": p, "median_diff": float(np.median(d)),
+            "frac_better": float(np.mean(d < 0)), "frac_worse": float(np.mean(d > 0))}
+
+
+def fmt_p(p: float) -> str:
+    return "$<$0.001" if p < 1e-3 else f"{p:.3f}"
+
+
+def main() -> int:
+    pointers = sorted(EVAL_DIR.glob("*-latest.json"))
+    if not pointers:
+        print("評価結果がありません。evaluate_all.py を先に実行してください")
+        return 1
+    PAPER_TABLES.mkdir(parents=True, exist_ok=True)
+    macros, md = [], ["# 実験結果の要約（make_tables.py が自動生成）", ""]
+
+    for ptr in pointers:
+        d = EVAL_DIR / json.load(open(ptr))["dir"]
+        man = json.load(open(d / "manifest.json"))
+        label = man["label"]
+        stem = label.rstrip("_")
+        summary = json.load(open(d / f"{label}evaluate_result.json"))
+        npz = np.load(d / f"{label}per_edge_vcc_excess.npz")
+        per_edge = {str(l): npz[f"m{i}"] for i, l in enumerate(npz["labels"])}
+        methods = man["methods"]
+        straight_ex = per_edge["Straight"]
+        base_ex = summary["Straight"]["vcc_excess"]
+
+        rows = []
+        for m in methods:
+            s = summary[m["path"]]
+            ex = per_edge[m["path"]]
+            vs_straight = paired_test(ex, straight_ex)
+            bulge = s["bulge_control"]["vcc_excess"]
+            rows.append({
+                "name": m["name"], "role": m["role"], "exp_id": m["exp_id"],
+                "ink": s["ink_reduction"], "dist": s["distortion"], "amb": s["ambiguity"],
+                "vcc_ex": s["vcc_excess"], "ratio": s["vcc_excess"] / base_ex if base_ex > 0 else float("nan"),
+                "bulge_ex": bulge, "beats_bulge": s["vcc_excess"] < bulge,
+                "p_straight": vs_straight["p"], "out_len": s["len_outside_frac"],
+                "h_check": s.get("_h_check", float("nan")), "bound_viol": s["bound_violations"],
+            })
+
+        # 提案手法 vs 各ベースライン（Holm 補正）
+        proposed = [m for m in methods if m["role"] == "proposed"]
+        pair_rows = []
+        if len(proposed) == 1:
+            pm = proposed[0]
+            others = [m for m in methods if m["role"] != "proposed"]
+            tests = [paired_test(per_edge[pm["path"]], per_edge[o["path"]]) for o in others]
+            adj = holm([t["p"] for t in tests]) if tests else []
+            for o, t, pa in zip(others, tests, adj):
+                pair_rows.append({"vs": o["name"], **t, "p_holm": pa})
+        elif len(proposed) > 1:
+            print(f"[{stem}] role: proposed が複数あります。対比較は省略します")
+
+        # ---- LaTeX 表
+        lines = [r"\begin{tabular}{lrrrrrc}", r"\toprule",
+                 r"Method & Ink$\uparrow$ & Dist.$\downarrow$ & Amb.$\downarrow$ & "
+                 r"VCC$_\mathrm{ex}\downarrow$ & vs.\ Straight & $<$Bulge \\", r"\midrule",
+                 f"Straight & -- & 1.000 & {summary['Straight']['ambiguity']:.3f} & "
+                 f"{base_ex:.3f} & 1.000 & -- \\\\"]
+        for r in rows:
+            nm = tex_escape(r["name"])
+            if r["role"] == "proposed":
+                nm = rf"\textbf{{{nm}}}"
+            mark = r"\checkmark" if r["beats_bulge"] else r"$\times$"
+            lines.append(f"{nm} & {r['ink']:.3f} & {r['dist']:.3f} & {r['amb']:.3f} & "
+                         f"{r['vcc_ex']:.3f} & {r['ratio']:.3f} & {mark} \\\\")
+        lines += [r"\bottomrule", r"\end{tabular}"]
+        (PAPER_TABLES / f"results_{stem}.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+        # ---- 数値マクロ
+        D = macro_part(stem)
+        for r in rows:
+            M = macro_part(r["name"])
+            for key, val, fmt in [("Ink", r["ink"], ".3f"), ("Dist", r["dist"], ".3f"),
+                                  ("Amb", r["amb"], ".3f"), ("VccEx", r["vcc_ex"], ".3f"),
+                                  ("Ratio", r["ratio"], ".3f"),
+                                  ("RatioPct", (1 - r["ratio"]) * 100, ".1f")]:
+                macros.append(rf"\newcommand{{\Res{D}{M}{key}}}{{{val:{fmt}}}}")
+            macros.append(rf"\newcommand{{\Res{D}{M}PStraight}}{{{fmt_p(r['p_straight'])}}}")
+        macros.append(rf"\newcommand{{\Res{D}StraightVccEx}}{{{base_ex:.3f}}}")
+        for pr in pair_rows:
+            V = macro_part(pr["vs"])
+            macros.append(rf"\newcommand{{\Res{D}VsPHolm{V}}}{{{fmt_p(pr['p_holm'])}}}")
+            macros.append(rf"\newcommand{{\Res{D}VsBetterPct{V}}}{{{pr['frac_better'] * 100:.1f}}}")
+
+        # ---- PR 用の要約
+        md += [f"## {stem}", "", f"評価フォルダ: `results/eval/{d.name}`", "",
+               "| 手法 | role | Ink↑ | Dist↓ | Amb↓ | VCC_ex↓ | 直線比 | Bulge_ex | 膨らみに勝つ | p(vs直線) | 凸包外の長さ | h半分 | 下界違反 |",
+               "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+               f"| Straight | - | - | 1.000 | {summary['Straight']['ambiguity']:.3f} | {base_ex:.3f} | 1.000 | - | - | - | - | - | - |"]
+        for r in rows:
+            md.append(f"| {r['name']} | {r['role']} | {r['ink']:.3f} | {r['dist']:.3f} | {r['amb']:.3f} | "
+                      f"{r['vcc_ex']:.3f} | {r['ratio']:.3f} | {r['bulge_ex']:.3f} | "
+                      f"{'◯' if r['beats_bulge'] else '×'} | {r['p_straight']:.2e} | "
+                      f"{r['out_len'] * 100:.1f}% | {r['h_check']:+.4f} | {r['bound_viol']} |")
+        if pair_rows:
+            md += ["", f"提案手法 `{proposed[0]['name']}` vs 各手法（エッジ単位の余剰通過数, Wilcoxon, Holm 補正）", "",
+                   "| 相手 | 差の中央値 | 提案が良いエッジ | 提案が悪いエッジ | p | p(Holm) |",
+                   "|---|---|---|---|---|---|"]
+            for pr in pair_rows:
+                md.append(f"| {pr['vs']} | {pr['median_diff']:+.3f} | {pr['frac_better'] * 100:.1f}% | "
+                          f"{pr['frac_worse'] * 100:.1f}% | {pr['p']:.2e} | {pr['p_holm']:.2e} |")
+        warn = [r["name"] for r in rows if r["bound_viol"] > 0 or abs(r["h_check"]) > 0.01]
+        if warn:
+            md += ["", f"⚠ 数値精度の確認が必要: {', '.join(warn)}（下界違反 > 0 または h半分の変化 > 1%）"]
+        md.append("")
+
+    names = [re.match(r"\\newcommand\{(\\\w+)\}", m).group(1) for m in macros]
+    dup = sorted({n for n in names if names.count(n) > 1})
+    if dup:
+        print("マクロ名が重複しています（手法の name を変えてください）:", *dup)
+        return 1
+    (PAPER_TABLES / "numbers.tex").write_text(
+        "% make_tables.py が自動生成。手で編集しないこと\n" + "\n".join(macros) + "\n", encoding="utf-8")
+    (EVAL_DIR / "SUMMARY.md").write_text("\n".join(md), encoding="utf-8")
+    print("\n".join(md))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
