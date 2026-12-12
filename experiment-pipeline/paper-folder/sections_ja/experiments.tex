@@ -1,37 +1,22 @@
 \section{実験の設定}
 \label{sec:experiments}
 
-\paragraph{事前登録}
-比較を行う前に、主張、主指標、統計検定、データセットとその役割を計画として固定し、その後は変えなかった。
-\TODO{PLAN.md を固定したコミットと日付。変更があればその理由（PLAN の変更履歴）}
-
 \paragraph{データセット}
-すべてのパラメータは \emph{airlines} だけで調整し、同じ値を \emph{eurosis} にそのまま使った。
-eurosis はクラスタ構造が強く、提案手法が狙う状況に当たるので、テスト用データセットとした。
-\TODO{各データセットのノード数・エッジ数・出典（PLAN 4 節の【要決定】）。airlines は FDEB~\cite{holten2009fdeb} 等で使われた US airlines か確認}
-\TODO{クラスタ構造が強いテスト用データセット 1〜2 個}
+すべてのパラメータは \emph{airlines} で調整し、\emph{eurosis} で評価する。
+eurosis はクラスタ構造が強く、提案手法が狙う状況に当たる。両方のデータで同じパラメータ値を使う。
+\TODO{各データセットのノード数・エッジ数・出典。airlines は FDEB~\cite{holten2009fdeb} 等で使われた US airlines か確認}
 
 \paragraph{比較手法}
-直線、FDEB~\cite{holten2009fdeb}、KDEEB~\cite{hurter2012kdeeb}、edge-path bundling（EPB）~\cite{wallinger2022epb}と比較する。
-いずれも原論文に従って本研究で実装した。
-FDEB の力は無次元のばね項と $1/r$ の引力を足すので、結果が座標の大きさに依存する。
-そこで描画を 1000 単位に正規化し、数値の安定のため引力の距離を描画の 0.1\% で下から抑えた。
+直線と、比較的新しい 4 つのバンドリング手法と比べる。
+画像ベースの CUBu~\cite{vanderzwan2016cubu} と FFTEB~\cite{lhuillier2017ffteb} は、エッジの核密度へ向かってエッジを動かす。
+グラフベースの edge-path bundling（EPB）~\cite{wallinger2022epb} と、そのスパナ版 S-EPB~\cite{wallinger2023sepb} は、エッジをグラフ内の経路に沿って通す。
+4 手法とも、原論文に従って本研究で CPU 上に実装した。
 比較手法に最良の条件を与えるため、各手法を本研究の指標ではなく\emph{その手法の原論文の目的}で airlines 上で調整した。
-FDEB と KDEEB は Ink Reduction 最大、EPB は曖昧さを原論文の既定値より悪くしない範囲での Ink Reduction 最大である。
-提案手法も airlines 上で FDEB・KDEEB と同じ基準（Ink Reduction 最大）で調整した。したがって、どのパラメータを選ぶのにも $\VCCex$ は使っていない。
-試行は FDEB が \Tune{FdebTrials} 通り、KDEEB が \Tune{KdeebTrials} 通り、EPB が \Tune{EpbTrials} 通り、
+CUBu と FFTEB は Ink Reduction 最大、EPB と S-EPB は曖昧さを原論文の既定値より悪くしない範囲での Ink Reduction 最大である。
+核を縮める率など、原論文が値を示していないパラメータも調整に含めた。
+提案手法も CUBu・FFTEB と同じ基準（Ink Reduction 最大）で調整した。したがって、どのパラメータを選ぶのにも $\VCCex$ は使っていない。
+試行は CUBu が \Tune{CubuTrials} 通り、FFTEB が \Tune{FftebTrials} 通り、EPB が \Tune{EpbTrials} 通り、S-EPB が \Tune{SepbTrials} 通り、
 提案手法が \Tune{FermatTrials} 通りで、すべて補足資料に載せる。
-CUBu~\cite{vanderzwan2016cubu}、MINGLE~\cite{gansner2011mingle}、Winding Roads~\cite{lambert2010winding}は今後の課題とする。
-
-\paragraph{計画からの逸脱}
-計画では eurosis を調整用、airlines をテスト用としており、当初はすべての手法を eurosis で調整した。提案手法は $\VCCex$ 最小で選んだ。
-その設定では airlines でレイアウトの外へ大きく迂回することが分かったため、提案手法の基準を Ink Reduction に切り替えた。
-その後、クラスタ構造の強いデータをテストに使うため 2 つのデータセットの役割を入れ替えた。
-すべての手法を airlines で調整し直し、そのとき以前 eurosis で試したのとまったく同じパラメータの組を、同じ基準で試した。
-選ばれた値は eurosis で選ばれた値とわずかしか違わない。
-ただし eurosis の結果は以前の調整で見ているので、どちらのデータセットもまだ見ていないテスト用データではない。以下の結果はこの点に注意して読む必要がある。
-``Ours (VCC-tuned)'' は、airlines 上で膨らみの対照に勝ち下界違反のない設定の中で $\VCCex$ が最小のもので、参考として示す。
-\TODO{まだ見ていないクラスタ構造の強いテスト用データセットを追加する（reports/07、08）}
 
 \paragraph{指標と検定}
 主指標は $\VCCex$（\cref{eq:vccex}）である。

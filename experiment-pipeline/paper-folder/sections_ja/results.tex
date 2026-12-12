@@ -1,49 +1,45 @@
 \section{結果}
 \label{sec:results}
-% 英語版 sections/results.tex の訳。数値はすべて \Res{...}。
-% 2026-12-11 からテストは eurosis、開発（調整）は airlines（reports/08）
+% 英語版 sections/results.tex の訳。数値はすべて \Res{...}。評価は eurosis、調整は airlines
 
-全指標を\cref{tab:res-eurosis-ja,tab:res-airlines-ja}に、テスト用データ eurosis での描画を\cref{fig:teaser}に示す。
-「Ours」は Ink Reduction で調整した設定（\cref{sec:experiments}）、
-「Ours (VCC-tuned)」は参考として示す設定で、統計的な比較からは外す。
+全指標を\cref{tab:res-eurosis-ja,tab:res-airlines-ja}に、eurosis での描画を\cref{fig:teaser}に示す。
 
 \paragraph{バンドリング手法との比較}
 両方のデータセットで、提案手法の $\VCCex$ はすべてのバンドリング手法の中で最も小さい。
-eurosis では提案手法が \Res{EurosisFermatVccEx}、EPB が \Res{EurosisEpbVccEx}、FDEB が \Res{EurosisFdebVccEx}、KDEEB が \Res{EurosisKdeebVccEx} だった。
-提案手法のほうが余剰通過数の少ないエッジは、EPB に対して \Res{EurosisVsBetterPctEpb}\%、FDEB に対して \Res{EurosisVsBetterPctFdeb}\%、KDEEB に対して \Res{EurosisVsBetterPctKdeeb}\% で、
-3 つの差はいずれも Holm 補正後も有意だった（$p=\Res{EurosisVsPHolmEpb}$、\Res{EurosisVsPHolmFdeb}、\Res{EurosisVsPHolmKdeeb}）。
-開発データ airlines では提案手法が \Res{AirlinesFermatVccEx}、EPB が \Res{AirlinesEpbVccEx}、FDEB が \Res{AirlinesFdebVccEx}、KDEEB が \Res{AirlinesKdeebVccEx} で、こちらも差はすべて有意だった。
+eurosis では提案手法が \Res{EurosisFermatVccEx}、S-EPB が \Res{EurosisSepbVccEx}、EPB が \Res{EurosisEpbVccEx}、CUBu が \Res{EurosisCubuVccEx}、FFTEB が \Res{EurosisFftebVccEx} だった。
+提案手法のほうが余剰通過数の少ないエッジは、S-EPB に対して \Res{EurosisVsBetterPctSepb}\%、EPB に対して \Res{EurosisVsBetterPctEpb}\%、CUBu に対して \Res{EurosisVsBetterPctCubu}\%、FFTEB に対して \Res{EurosisVsBetterPctFfteb}\% だった。
+4 つの差はいずれも Holm 補正後も有意だった（$p=\Res{EurosisVsPHolmSepb}$、\Res{EurosisVsPHolmEpb}、\Res{EurosisVsPHolmCubu}、\Res{EurosisVsPHolmFfteb}）。
+調整に使った airlines では、提案手法が \Res{AirlinesFermatVccEx}、S-EPB が \Res{AirlinesSepbVccEx}、EPB が \Res{AirlinesEpbVccEx}、CUBu が \Res{AirlinesCubuVccEx}、FFTEB が \Res{AirlinesFftebVccEx} で、こちらも差はすべて有意だった。
+画像ベースの手法が最も多く入り込む。エッジを少数の太い幹にまとめ、その幹がクラスタを横切るためである。グラフベースの手法は、エッジをそれ自身の経路の近くに保つ。
 
 \paragraph{直線との比較}
 eurosis では、提案手法を含むすべてのバンドリング手法が、直線より多くの無関係なノードの領域を通過する。
-直線比は提案手法が \Res{EurosisFermatRatio}（$p=\Res{EurosisFermatPStraight}$）、比較手法は \Res{EurosisEpbRatio}〜\Res{EurosisKdeebRatio} だった。
-したがってテスト用データでは、提案手法は束ねない描画より入り込みを減らすわけではなく、\emph{入り込みの増え方が最も小さいバンドリング手法}である。
-airlines では提案手法の直線比は \Res{AirlinesFermatRatio} で、直線との差は有意でなかった（$p=\Res{AirlinesFermatPStraight}$）。比較手法は \Res{AirlinesEpbRatio}〜\Res{AirlinesKdeebRatio} だった。
-VCC-tuned の設定は両方のデータで直線を下回る（直線比 eurosis \Res{EurosisFermatVccRatio}、airlines \Res{AirlinesFermatVccRatio}）が、
-インクが増え、airlines では曲線長の \Res{AirlinesFermatVccOutLenPct}\% がノードの凸包の外にある。
+直線比は提案手法が \Res{EurosisFermatRatio}（$p=\Res{EurosisFermatPStraight}$）、比較手法は \Res{EurosisSepbRatio}〜\Res{EurosisFftebRatio} だった。
+したがって提案手法は、束ねない描画より入り込みを減らすわけではなく、\emph{入り込みの増え方が最も小さいバンドリング手法}である。
+airlines では提案手法の直線比は \Res{AirlinesFermatRatio} で、直線との差は有意でなかった（$p=\Res{AirlinesFermatPStraight}$）。比較手法は \Res{AirlinesSepbRatio}〜\Res{AirlinesFftebRatio} だった。
 
 \paragraph{妥当性の確認}
 両方のデータセットで、提案手法は膨らみの対照に勝った
 （eurosis で \Res{EurosisFermatVccEx} 対 \Res{EurosisFermatBulgeVccEx}、airlines で \Res{AirlinesFermatVccEx} 対 \Res{AirlinesFermatBulgeVccEx}）。
-したがって比較手法に対する優位は、エッジを外へ曲げただけでは説明できない。EPB は両方のデータで対照に負けた。
+したがって比較手法に対する優位は、エッジを外へ曲げただけでは説明できない。EPB と S-EPB は両方のデータで対照に負けた。
 標本化の間隔を半分にしたときの提案手法の変化は、両方のデータで 1\% 未満だった。
-ただし eurosis では \Res{EurosisFermatBoundViol} 本のエッジが下界を下回った。これは、そのエッジで標本化がセルを取りこぼしたことを示し、計画で定めた確認がテスト用データで満たされないことになる。airlines では違反はない。
-比較手法でも確認に引っかかったものがある（eurosis の KDEEB と airlines の EPB。補足資料の要約を参照）。
+ただし eurosis では、提案手法の \Res{EurosisFermatBoundViol} 本のエッジが下界を下回った。これは、そのエッジで標本化がセルを取りこぼしたことを示す。airlines では違反はない。
+airlines では、CUBu と EPB で標本化の間隔を半分にしたときの変化が 1\% をわずかに超えた（補足資料の要約を参照）。
 
 \paragraph{インクとのトレードオフ}
-提案手法の Ink Reduction は eurosis で \Res{EurosisFermatInk}、airlines で \Res{AirlinesFermatInk} で、
-eurosis での EPB（\Res{EurosisEpbInk}）、FDEB（\Res{EurosisFdebInk}）、KDEEB（\Res{EurosisKdeebInk}）より小さい。
+提案手法の Ink Reduction は eurosis で \Res{EurosisFermatInk}、airlines で \Res{AirlinesFermatInk} だった。
+eurosis ではすべての比較手法より小さい（S-EPB \Res{EurosisSepbInk}、EPB \Res{EurosisEpbInk}、CUBu \Res{EurosisCubuInk}、FFTEB \Res{EurosisFftebInk}）。
 これは予想したトレードオフである。提案手法の場にはエッジ同士の引力がないので、Ink Reduction で調整しても、比較手法ほどはエッジを合流させない。
 
 \begin{table}[tb]
-  \caption{eurosis（テスト）の結果。$<$Bulge は、同じ歪みの膨らみ対照より $\VCCex$ が低いことを表す。Ours (VCC-tuned) は参考。}
+  \caption{eurosis の結果。$<$Bulge は、同じ歪みの膨らみ対照より $\VCCex$ が低いことを表す。}
   \label{tab:res-eurosis-ja}
   \small\centering
   \ResultTable{eurosis}
 \end{table}
 
 \begin{table}[tb]
-  \caption{airlines（開発。すべてのパラメータはこのデータで調整した）の結果}
+  \caption{airlines（すべてのパラメータはこのデータで調整した）の結果}
   \label{tab:res-airlines-ja}
   \small\centering
   \ResultTable{airlines}

@@ -45,3 +45,17 @@
 - 2026-12-11T19:48:24.839337+00:00 OK   eurosis-fermat-vcc-c4bf67c266 (37s, 7586 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\fermat_vcc.yaml
 - EVAL OK airlines (5 methods) → airlines-00eb00cd27
 - EVAL OK eurosis (5 methods) → eurosis-3832fe1545
+- 20261212T155811Z TUNE sepb on airlines: 20 trials (20 ok) → results/tuning/airlines/sepb-20261212T155811Z/chosen.json
+- 20261212T155902Z TUNE cubu on airlines: 36 trials (36 ok) → results/tuning/airlines/cubu-20261212T155902Z/chosen.json
+- 20261212T160031Z TUNE ffteb on airlines: 72 trials (72 ok) → results/tuning/airlines/ffteb-20261212T160031Z/chosen.json
+- 20261212T160350Z TUNE cubu on airlines: 18 trials (54 ok) → results/tuning/airlines/cubu-20261212T160350Z/chosen.json
+- 20261212T160548Z TUNE ffteb on airlines: 32 trials (104 ok) → results/tuning/airlines/ffteb-20261212T160548Z/chosen.json
+- 20261212T160711Z TUNE cubu on airlines: 24 trials (76 ok) → results/tuning/airlines/cubu-20261212T160711Z/chosen.json
+- 2026-12-12T16:22:16.283288+00:00 OK   airlines-cubu-fc60f3d95b (17s, 2101 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\cubu.yaml
+- 2026-12-12T16:22:33.246095+00:00 OK   airlines-ffteb-397a851bf6 (7s, 2101 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\ffteb.yaml
+- 2026-12-12T16:22:39.841665+00:00 OK   airlines-sepb-1ff5e3ae58 (4s, 2101 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\sepb.yaml
+- 2026-12-12T16:22:44.344825+00:00 OK   eurosis-cubu-728267a153 (34s, 7586 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\cubu.yaml
+- 2026-12-12T16:23:18.733804+00:00 OK   eurosis-ffteb-833da7ec04 (17s, 7586 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\ffteb.yaml
+- 2026-12-12T16:23:35.509684+00:00 OK   eurosis-sepb-31c02ae0a4 (7s, 7586 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\sepb.yaml
+- EVAL OK airlines (5 methods) → airlines-e9e2e39eb8
+- EVAL OK eurosis (5 methods) → eurosis-9b7c2ef081

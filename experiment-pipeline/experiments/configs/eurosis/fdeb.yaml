@@ -1,8 +1,0 @@
-# FDEB（Holten & van Wijk, EuroVis 2009）。baselines/fdeb.py（原論文どおりの再実装、reports/02）
-# params: airlines で調整（reports/tuning_fdeb.md）。I0=50, C=6 は原論文の値
-name: fdeb
-role: baseline
-dataset: eurosis.json
-runner: command
-command: python baselines/fdeb.py --dataset {dataset} --out {out} --K 0.1 --S0 30 --threshold 0.2 --I0 50 --C 6
-code: [baselines/fdeb.py, baselines/common_io.py]

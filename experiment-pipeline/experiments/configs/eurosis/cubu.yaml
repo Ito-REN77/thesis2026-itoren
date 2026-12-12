@@ -1,0 +1,9 @@
+# CUBu（van der Zwan, Codreanu & Telea, IEEE TVCG 2016）の基本（無向）バンドリング。
+# baselines/cubu.py（原論文 Sec. 3.1 どおりの CPU 再実装、reports/10）
+# params: airlines で調整（reports/tuning_cubu.md）。image=1024、λ=0.5、L=10、3 反復ごとの取り直しと平滑化は原論文の値
+name: cubu
+role: baseline
+dataset: eurosis.json
+runner: command
+command: python baselines/cubu.py --dataset {dataset} --out {out} --pR 0.12 --decay 0.9 --iterations 30 --image 1024 --seed 0
+code: [baselines/cubu.py, baselines/kdeeb.py, baselines/common_io.py]

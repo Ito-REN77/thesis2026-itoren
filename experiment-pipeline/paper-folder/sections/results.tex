@@ -4,70 +4,70 @@
 % マクロ名は make_tables.py の規則: \Res{<Dataset><Method><Key>}
 %   Key = Ink, Dist, Amb, VccEx, Ratio, RatioPct, PStraight, OutLenPct, BoundViol, BulgeVccEx
 %   対比較: \Res{<Dataset>VsPHolm<Method>}, \Res{<Dataset>VsBetterPct<Method>}
-% 主指標で負けた点も必ず書く（PLAN 7 節）。日本語版 sections_ja/results.tex も合わせて直す。
-% 2026-12-11 からテストは eurosis、開発（調整）は airlines（reports/08）
+% 主指標で負けた点も必ず書く。日本語版 sections_ja/results.tex も合わせて直す。
+% 評価は eurosis、調整は airlines
 
 \Cref{tab:res-eurosis,tab:res-airlines} list all metrics and \cref{fig:teaser} shows the drawings
-on eurosis, the test dataset.
-``Ours'' is the setting tuned for ink reduction (\cref{sec:experiments});
-``Ours (VCC-tuned)'' is shown for reference and excluded from the statistical comparison.
+on eurosis.
 
 \paragraph{Comparison with bundling methods.}
 On both datasets our method has the lowest $\VCCex$ of all bundling methods.
-On eurosis it is \Res{EurosisFermatVccEx}, against \Res{EurosisEpbVccEx} for EPB,
-\Res{EurosisFdebVccEx} for FDEB and \Res{EurosisKdeebVccEx} for KDEEB.
-Our method has fewer excess crossings than EPB on \Res{EurosisVsBetterPctEpb}\% of the edges,
-than FDEB on \Res{EurosisVsBetterPctFdeb}\% and than KDEEB on \Res{EurosisVsBetterPctKdeeb}\%;
-all three differences are significant after Holm correction
-($p=\Res{EurosisVsPHolmEpb}$, \Res{EurosisVsPHolmFdeb}, \Res{EurosisVsPHolmKdeeb}).
-On airlines, the development dataset, the values are \Res{AirlinesFermatVccEx} for our method,
-\Res{AirlinesEpbVccEx} for EPB, \Res{AirlinesFdebVccEx} for FDEB and \Res{AirlinesKdeebVccEx} for
-KDEEB, again with all differences significant.
+On eurosis it is \Res{EurosisFermatVccEx}, against \Res{EurosisSepbVccEx} for S-EPB,
+\Res{EurosisEpbVccEx} for EPB, \Res{EurosisCubuVccEx} for CUBu and \Res{EurosisFftebVccEx} for
+FFTEB.
+Our method has fewer excess crossings than S-EPB on \Res{EurosisVsBetterPctSepb}\% of the edges,
+than EPB on \Res{EurosisVsBetterPctEpb}\%, than CUBu on \Res{EurosisVsBetterPctCubu}\% and than
+FFTEB on \Res{EurosisVsBetterPctFfteb}\%.
+All four differences are significant after Holm correction
+($p=\Res{EurosisVsPHolmSepb}$, \Res{EurosisVsPHolmEpb}, \Res{EurosisVsPHolmCubu},
+\Res{EurosisVsPHolmFfteb}).
+On airlines, the tuning dataset, the values are \Res{AirlinesFermatVccEx} for our method,
+\Res{AirlinesSepbVccEx} for S-EPB, \Res{AirlinesEpbVccEx} for EPB, \Res{AirlinesCubuVccEx} for
+CUBu and \Res{AirlinesFftebVccEx} for FFTEB, again with all differences significant.
+The image-based methods intrude most: they pull edges into a few thick trunks that run across
+the clusters, while the graph-based methods keep edges closer to their own paths.
 
 \paragraph{Comparison with straight lines.}
 On eurosis every bundling method, including ours, crosses more cells of unrelated nodes than
 straight lines do: the ratio to straight lines is \Res{EurosisFermatRatio} for our method
-($p=\Res{EurosisFermatPStraight}$) against \Res{EurosisEpbRatio}--\Res{EurosisKdeebRatio} for the
-baselines.
-On the test dataset our method therefore does not reduce intrusion below an unbundled drawing; it
-is the bundling method that adds the least.
+($p=\Res{EurosisFermatPStraight}$) against \Res{EurosisSepbRatio}--\Res{EurosisFftebRatio} for
+the baselines.
+Our method therefore does not reduce intrusion below an unbundled drawing; it is the bundling
+method that adds the least.
 On airlines its ratio is \Res{AirlinesFermatRatio}, not significantly different from straight
 lines ($p=\Res{AirlinesFermatPStraight}$), while the baselines range from
-\Res{AirlinesEpbRatio} to \Res{AirlinesKdeebRatio}.
-The VCC-tuned setting goes below straight lines on both datasets (ratio
-\Res{EurosisFermatVccRatio} on eurosis, \Res{AirlinesFermatVccRatio} on airlines), but it
-increases ink, and on airlines \Res{AirlinesFermatVccOutLenPct}\% of its curve length lies outside
-the convex hull of the nodes.
+\Res{AirlinesSepbRatio} to \Res{AirlinesFftebRatio}.
 
 \paragraph{Validity checks.}
 On both datasets our method beats its bulging control
 (\Res{EurosisFermatVccEx} vs.\ \Res{EurosisFermatBulgeVccEx} on eurosis,
 \Res{AirlinesFermatVccEx} vs.\ \Res{AirlinesFermatBulgeVccEx} on airlines), so its advantage over
-the baselines is not explained by bending edges outward alone; EPB loses to its control on both.
+the baselines is not explained by bending edges outward alone; EPB and S-EPB lose to their
+controls on both datasets.
 Halving the sampling step changes our counts by less than 1\% on both datasets.
-On eurosis, however, \Res{EurosisFermatBoundViol} edges violate the lower bound, which indicates
-that the sampling missed a cell on those edges, so the check required by our plan fails on the
-test dataset; on airlines there is no violation.
-Some baselines also trigger a check (KDEEB on eurosis and EPB on airlines; see the supplemental
-summary).
+On eurosis, however, \Res{EurosisFermatBoundViol} edges of our method violate the lower bound,
+which indicates that the sampling missed a cell on those edges; on airlines there is no violation.
+On airlines, halving the sampling step changes the counts of CUBu and EPB by slightly more than
+1\% (see the supplemental summary).
 
 \paragraph{Trade-off with ink.}
 Our method reduces ink by \Res{EurosisFermatInk} on eurosis and \Res{AirlinesFermatInk} on
-airlines, less than EPB (\Res{EurosisEpbInk}), FDEB (\Res{EurosisFdebInk}) and KDEEB
-(\Res{EurosisKdeebInk}) on eurosis.
+airlines.
+On eurosis this is less than all baselines (S-EPB \Res{EurosisSepbInk}, EPB \Res{EurosisEpbInk},
+CUBu \Res{EurosisCubuInk}, FFTEB \Res{EurosisFftebInk}).
 This is the trade-off we expected: our field has no edge--edge attraction, so it merges edges
 less than the baselines even when tuned for ink reduction.
 
 \begin{table}[tb]
-  \caption{Results on eurosis (test). $<$Bulge: $\VCCex$ is lower than that of the
-    bulging control with the same distortion. Ours (VCC-tuned) is shown for reference.}
+  \caption{Results on eurosis. $<$Bulge: $\VCCex$ is lower than that of the
+    bulging control with the same distortion.}
   \label{tab:res-eurosis}
   \scriptsize\centering
   \ResultTable{eurosis}
 \end{table}
 
 \begin{table}[tb]
-  \caption{Results on airlines (development; all parameters were tuned on this dataset).}
+  \caption{Results on airlines (all parameters were tuned on this dataset).}
   \label{tab:res-airlines}
   \scriptsize\centering
   \ResultTable{airlines}

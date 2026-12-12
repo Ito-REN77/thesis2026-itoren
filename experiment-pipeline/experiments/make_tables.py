@@ -26,8 +26,8 @@ from scipy.stats import wilcoxon
 from common import EVAL_DIR, PAPER_TABLES
 
 
-DISPLAY = {"fermat": "Ours", "fermat-vcc": "Ours (VCC-tuned)", "fdeb": "FDEB", "kdeeb": "KDEEB",
-           "epb": "EPB", "cubu": "CUBu", "mingle": "MINGLE", "winding_roads": "Winding Roads"}
+DISPLAY = {"fermat": "Ours", "fdeb": "FDEB", "kdeeb": "KDEEB", "epb": "EPB", "sepb": "S-EPB",
+           "cubu": "CUBu", "ffteb": "FFTEB", "mingle": "MINGLE", "winding_roads": "Winding Roads"}
 
 DIGITS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"]
 

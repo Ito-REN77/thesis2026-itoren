@@ -11,6 +11,7 @@ To measure how much a drawing intrudes on unrelated nodes, we count the Voronoi 
 of non-incident nodes that each edge crosses and subtract a Delaunay lower bound, yielding the
 excess crossing count $\VCCex$, and compare against a control that only bulges edges outward.
 We tuned all methods for ink reduction, never for $\VCCex$.
-On a clustered test dataset, our method crosses fewer unrelated cells than FDEB, KDEEB and
-edge-path bundling on most edges (all differences significant), at the cost of saving less ink.
+On a clustered dataset, our method crosses fewer unrelated cells than four recent bundling
+methods, CUBu, FFTEB, edge-path bundling and its spanner variant, on most edges (all differences
+significant), at the cost of saving less ink.
 Like every bundling method, however, it still crosses more cells than straight lines.

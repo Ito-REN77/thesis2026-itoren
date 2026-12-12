@@ -22,11 +22,15 @@ COLS = {
     "fdeb": ["ink_reduction", "distortion", "overshoot", "run_sec"],
     "kdeeb": ["ink_reduction", "distortion", "overshoot", "run_sec"],
     "epb": ["ink_reduction", "ambiguity", "distortion", "run_sec"],
+    "sepb": ["ink_reduction", "ambiguity", "distortion", "run_sec"],
+    "cubu": ["ink_reduction", "distortion", "overshoot", "run_sec"],
+    "ffteb": ["ink_reduction", "distortion", "overshoot", "run_sec"],
     "fermat": ["ink_reduction", "distortion", "overshoot", "len_outside_frac",
                "vcc_excess", "bulge_vcc_excess", "bound_violations", "run_sec"],
 }
 SORT = {"fdeb": ("ink_reduction", True), "kdeeb": ("ink_reduction", True),
-        "epb": ("ink_reduction", True), "fermat": ("ink_reduction", True)}
+        "epb": ("ink_reduction", True), "fermat": ("ink_reduction", True),
+        "sepb": ("ink_reduction", True), "cubu": ("ink_reduction", True), "ffteb": ("ink_reduction", True)}
 
 
 def fmt(v) -> str:

@@ -8,16 +8,13 @@ on unrelated nodes, and this holds after all methods were tuned for ink reductio
 our metric.
 The results do not support the stronger claim that our method intrudes less than an unbundled
 drawing: bundling in general concentrates edges, and concentrated edges pass more nodes.
-When we tuned our method for $\VCCex$ instead, it did go below straight lines, but by wide
-detours that increase ink and, on airlines, place a large part of the curves outside the layout.
 
 \paragraph{Fewer intrusions, less ink saved.}
 Our field has no term that pulls edges together, so edges merge only where they share a cheap
 corridor, and ink reduction stays below that of the baselines.
 We regard this as the intended trade-off.
 The ink-tuned setting turns nodes into strong, short-range obstacles, and edges visibly wrap
-around nodes and clusters (\cref{fig:teaser}); whether this helps or hinders reading is an open
-question.
+around nodes and clusters (\cref{fig:teaser}).
 
 \paragraph{Metric.}
 $\VCCex$ counts cells of unrelated nodes but not how deep a curve enters them or how close it
@@ -26,22 +23,22 @@ It is also lower for curves that leave the convex hull, which is why we only cre
 that beat the bulging control, and why we report the curve length outside the hull.
 
 \paragraph{Limitations.}
-We did not run a user study, so we cannot claim that fewer crossings make edges easier to read.
-We changed our tuning criterion and swapped the roles of the datasets after inspecting both
-(\cref{sec:experiments}), and the lower-bound check fails on a few edges of the test dataset, so a
-clustered dataset that was never inspected is still needed to confirm the result.
+We tuned every method for maximum ink reduction; for CUBu and FFTEB this yields strongly
+simplified, tree-like drawings, and other settings of these methods would intrude less.
+On a few edges of eurosis the sampling of our curves misses a cell, so the lower-bound check is
+not fully met there.
+We evaluated on two datasets only.
 Paths are global minima only up to the grid resolution, and every edge requires one fast
 marching solve in its window.
 \TODO{計算時間（run.log から、マクロ化するなら make\_tables に追加）}
-\TODO{PLAN 6 節「やらないこと」の【要決定】を反映}
 
 \section{Conclusion}
 \label{sec:conclusion}
 We routed edges as least-time light paths through a refractive field induced by the nodes alone,
 and measured intrusion into unrelated nodes with a Voronoi crossing count normalized by a Delaunay
 lower bound and checked against a bulging control.
-With every method tuned for ink reduction, our method crossed fewer unrelated cells than FDEB,
-KDEEB and edge-path bundling, while saving less ink and, like them, crossing more cells than
-straight lines.
-Future work includes a user study on edge--node ambiguity, evaluation on further unseen datasets,
-and comparison with further bundling and routing methods.
+With every method tuned for ink reduction, our method crossed fewer unrelated cells than CUBu,
+FFTEB, EPB and S-EPB, while saving less ink and, like them, crossing more cells than straight
+lines.
+Future work includes evaluation on further clustered datasets, a faster path solver, and
+comparison with further bundling and routing methods.

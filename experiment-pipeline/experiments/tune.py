@@ -19,6 +19,8 @@ eurosis だけは旧来の results/tuning/<method>-<UTC時刻>/）、
                  ただし発散した描画（ノードの外接矩形から描画範囲の 25% 以上はみ出す）は除く
   epb         … Ambiguity が原論文の既定値（k=2, d=2）以下の中で Ink Reduction 最大
                  （曖昧さを増やさずに束ねるのが目的）
+  sepb        … EPB と同じ考え方。Ambiguity が原論文の値（t=2, ρ=2）以下の中で Ink Reduction 最大
+  cubu, ffteb … FDEB・KDEEB と同じ（Ink Reduction 最大、発散した描画は除く）
   fermat      … FDEB・KDEEB と同じ（Ink Reduction 最大）。主指標 VCC_ex は選ぶのに使わない
                  （2026-12-11 に変更。以前は VCC_ex 最小。経緯は reports/07）
 """
@@ -58,6 +60,11 @@ GRID = {
               "smooth": [0.3, 0.6]},
     "epb": {"k": [1.5, 2.0, 3.0, 4.0], "d": [1.0, 2.0, 3.0]},
     "fermat": {"rg_rel": [1.0, 2.0, 4.0], "screen_rel": [1.0, 1.5, 3.0], "eps_rel": [0.3, 0.6]},
+    # 2026-12-13 に比較手法を新しめのものへ入れ替えた（伊藤の指示、reports/10）。airlines で 1 回目から調整する
+    "sepb": {"t": [1.5, 2.0, 2.5, 3.0, 4.0], "rho": [1.0, 1.5, 2.0, 3.0]},
+    "cubu": {"pR": [0.03, 0.05, 0.08, 0.1], "decay": [0.8, 0.9, 0.95], "iterations": [10, 15, 20]},
+    "ffteb": {"h0": [0.05, 0.1, 0.15], "decay": [0.7, 0.8, 0.9], "step_rel": [0.1, 0.25, 0.5, 1.0],
+              "iterations": [10, 15]},
 }
 # 2 回目（--round 2）：1 回目で選ばれた値が格子の端にあった軸を外側へ広げる。
 # 選ぶときは 1 回目と 2 回目の全試行をまとめて比べる
@@ -66,10 +73,15 @@ GRID2 = {
     "kdeeb": {"h0": [0.03, 0.05], "decay": [0.8, 0.9], "iterations": [15, 20, 30],
               "smooth": [0.6, 0.8]},
     "fermat": {"rg_rel": [0.5, 1.0], "screen_rel": [1.5, 2.0, 3.0, 5.0], "eps_rel": [0.6, 1.0]},
+    # 新しい比較手法（airlines）：1 回目で端だった軸を広げる（CUBu は iterations、FFTEB は h0 の上側と decay の下側）
+    "cubu": {"pR": [0.05, 0.08, 0.1], "decay": [0.85, 0.9, 0.95], "iterations": [25, 30]},
+    "ffteb": {"h0": [0.15, 0.2, 0.25], "decay": [0.5, 0.6, 0.7], "step_rel": [0.25, 0.5], "iterations": [10, 15]},
 }
 # 3 回目（--round 3）：2 回目でも端だった軸をさらに広げる
 GRID3 = {
     "fermat": {"rg_rel": [0.5, 1.0, 2.0], "screen_rel": [1.5, 2.0, 3.0], "eps_rel": [1.5, 2.0]},
+    # CUBu：2 回目でも端だった pR と iterations の上側を広げる
+    "cubu": {"pR": [0.1, 0.12, 0.15], "decay": [0.85, 0.9, 0.95], "iterations": [30, 40, 50]},
 }
 # 4 回目（--round 4）：提案手法の選ぶ基準を Ink Reduction 最大に変えた（下の SELECT の注記）ため、
 # その基準で端になった軸（screen_rel と eps_rel の下側）を広げる
@@ -98,6 +110,10 @@ COMMAND = {
     "kdeeb": ("python baselines/kdeeb.py --dataset {dataset} --out {out} --h0 {h0} --decay {decay} "
               "--iterations {iterations} --smooth {smooth}"),
     "epb": "python baselines/epb.py --dataset {dataset} --out {out} --k {k} --d {d}",
+    "sepb": "python baselines/sepb.py --dataset {dataset} --out {out} --t {t} --rho {rho}",
+    "cubu": "python baselines/cubu.py --dataset {dataset} --out {out} --pR {pR} --decay {decay} --iterations {iterations}",
+    "ffteb": ("python baselines/ffteb.py --dataset {dataset} --out {out} --h0 {h0} --decay {decay} "
+              "--step-rel {step_rel} --iterations {iterations}"),
 }
 
 
@@ -154,7 +170,7 @@ def run_trial(method: str, params: dict, tmpdir: str, dataset: str) -> dict:
             if p.returncode != 0:
                 raise RuntimeError(p.stderr[-2000:])
         rec["run_sec"] = round(time.perf_counter() - t0, 1)
-        rec.update(evaluate_file(out, dataset, with_vcc=(method == "fermat"), with_amb=(method == "epb")))
+        rec.update(evaluate_file(out, dataset, with_vcc=(method == "fermat"), with_amb=(method in ("epb", "sepb"))))
         rec["status"] = "ok"
     except Exception as e:  # 失敗も記録する（隠さない）
         rec["status"] = f"fail: {str(e).strip().splitlines()[-1][:200] if str(e).strip() else type(e).__name__}"
@@ -166,14 +182,15 @@ def run_trial(method: str, params: dict, tmpdir: str, dataset: str) -> dict:
 # ---------------------------------------------------------------- 選ぶ
 def select(method: str, rows: list[dict]) -> tuple[dict | None, str]:
     ok = [r for r in rows if r["status"] == "ok"]
-    if method in ("fdeb", "kdeeb"):
+    if method in ("fdeb", "kdeeb", "cubu", "ffteb"):
         cand = [r for r in ok if r["overshoot"] < 0.25]
         why = "Ink Reduction 最大（overshoot < 0.25 の中で）"
         return (max(cand, key=lambda r: r["ink_reduction"]) if cand else None), why
-    if method == "epb":
-        ref = [r for r in ok if r["k"] == 2.0 and r["d"] == 2.0]
+    if method in ("epb", "sepb"):
+        a, b = ("k", "d") if method == "epb" else ("t", "rho")
+        ref = [r for r in ok if r[a] == 2.0 and r[b] == 2.0]
         if not ref:
-            return None, "原論文の既定値 k=2, d=2 の試行が失敗したので選べない"
+            return None, f"原論文の既定値 {a}=2, {b}=2 の試行が失敗したので選べない"
         cand = [r for r in ok if r["ambiguity"] <= ref[0]["ambiguity"] + 1e-12]
         why = f"Ambiguity <= 既定値の {ref[0]['ambiguity']:.4f} の中で Ink Reduction 最大"
         return max(cand, key=lambda r: r["ink_reduction"]), why
@@ -185,10 +202,13 @@ def select(method: str, rows: list[dict]) -> tuple[dict | None, str]:
     return (max(cand, key=lambda r: r["ink_reduction"]) if cand else None), why
 
 
+DEPENDS = {"sepb": ["baselines/epb.py"], "cubu": ["baselines/kdeeb.py"], "ffteb": ["baselines/kdeeb.py"]}
+
+
 def code_sha(method: str) -> str:
     """試行に使ったコードのハッシュ（CRLF/LF の違いは無視）"""
     files = (CODE_FILES["fermat_grid"] if method == "fermat"
-             else [f"baselines/{method}.py", "baselines/common_io.py"])
+             else [f"baselines/{method}.py", "baselines/common_io.py", *DEPENDS.get(method, [])])
     h = hashlib.sha256()
     for f in files:
         h.update(sha256_text(CODE_DIR / f).encode())

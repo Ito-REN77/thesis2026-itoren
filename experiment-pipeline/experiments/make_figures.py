@@ -28,9 +28,9 @@ from common import PAPER_DIR, RUNS_DIR, experiment_id, paper_configs, resolve  #
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "baselines"))
 from common_io import load_dataset  # noqa: E402
 
-LABEL = {"fermat": "Ours", "fermat-vcc": "Ours (VCC-tuned)", "fdeb": "FDEB", "kdeeb": "KDEEB", "epb": "EPB",
-         "cubu": "CUBu", "mingle": "MINGLE", "winding_roads": "Winding Roads"}
-ORDER = ["fdeb", "kdeeb", "cubu", "mingle", "winding_roads", "epb", "fermat", "fermat-vcc"]
+LABEL = {"fermat": "Ours", "fdeb": "FDEB", "kdeeb": "KDEEB", "epb": "EPB", "sepb": "S-EPB",
+         "cubu": "CUBu", "ffteb": "FFTEB", "mingle": "MINGLE", "winding_roads": "Winding Roads"}
+ORDER = ["fdeb", "kdeeb", "cubu", "ffteb", "mingle", "winding_roads", "epb", "sepb", "fermat"]
 
 
 def draw(ax, paths, pos, title):
