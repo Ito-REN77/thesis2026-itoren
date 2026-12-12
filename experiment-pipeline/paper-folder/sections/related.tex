@@ -27,4 +27,21 @@ layout and bundles them by updating edge weights along shared routes.
 Like these methods we use the nodes to decide routes, but we neither build a discrete
 routing graph nor treat nodes as hard obstacles: the nodes define a smooth cost field
 and each edge is its continuous least-time path.
-\TODO{物理アナロジー（重力・屈折・光線）を使った先行研究があれば DOI で確認して追加する}
+
+\paragraph{Gravitational lensing and lenses in visualization.}
+Our field is borrowed from gravitational lensing.
+In the weak-field limit, a mass acts on light like a medium whose refractive index exceeds one
+by an amount proportional to $1/r$, and the images of a lensed source are the stationary points
+of the light travel time, i.e.\ they follow Fermat's
+principle~\cite{schneider1992lenses,blandford1986fermat,perlick2004lensing}.
+\Cref{eq:field} keeps this $1/r$ form for every node, softens it at the node and screens it at
+long range.
+A lens produces one image for every stationary point, including saddles and
+maxima~\cite{blandford1986fermat}; we draw only the global minimum, so each edge has exactly one
+curve.
+In visualization, a lens usually denotes an interactive tool that alters a region of the
+view~\cite{tominski2017lenses}.
+EdgeLens~\cite{wong2003edgelens} is the closest such tool: it bends edges away from a focus point
+so that nodes there are no longer covered.
+Our method applies a similar idea to every node at once, as a static drawing without
+interaction.
