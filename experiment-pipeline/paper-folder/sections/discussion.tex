@@ -19,6 +19,14 @@ The ink-tuned setting turns nodes into strong, short-range obstacles, and edges 
 around nodes and clusters (\cref{fig:teaser}).
 
 \paragraph{Metric.}
+$\VCCex$ and our method share one idea, that edges should keep away from unrelated nodes, so a
+low $\VCCex$ is expected by construction and our win on it is not independent evidence of
+readability.
+We limited this circularity by never using $\VCCex$ to choose parameters, by comparing at equal
+ink reduction, and by reporting the measures on which we lose: ink reduction, ambiguity, and
+straight lines.
+Whether fewer crossed cells actually helps readers tell where edges end remains to be shown in a
+user study.
 $\VCCex$ counts cells of unrelated nodes but not how deep a curve enters them or how close it
 passes to a node.
 It is also lower for curves that leave the convex hull, which is why we only credit improvements
@@ -36,13 +44,17 @@ left for future work.
 For CUBu and FFTEB, maximal ink reduction yields strongly simplified, tree-like drawings; the
 settings recommended by their authors intrude less but remain tree-like in our CPU
 implementations, which we could only check against the figures of the original papers.
-On a few edges of eurosis the sampling of our curves misses a cell, so the lower-bound check is
-not fully met there.
+Our CUBu, at both the tuned and the recommended settings, yields fewer and thicker bundles than
+the airlines figure in the CUBu paper~\cite{vanderzwan2016cubu}; we could not identify the cause.
+$\VCCex$ is evaluated by sampling and rises by a few percent at finer spacing, so small
+differences between methods should not be over-read.
 Edges are not independent, so the $p$-values overstate the certainty of the per-edge comparison.
 We evaluated on two datasets only.
 Paths are global minima only up to the grid resolution, and every edge requires one fast
-marching solve in its window.
-\TODO{計算時間（run.log から、マクロ化するなら make\_tables に追加）}
+marching solve in its window: drawing eurosis took \Res{EurosisFermatTimeSec}\,s with
+\Res{EurosisFermatWorkers} worker processes on a desktop CPU, against
+\Res{EurosisSepbTimeSec}--\Res{EurosisCubuTimeSec}\,s for our CPU implementations of
+the baselines.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -51,7 +63,8 @@ and measured intrusion into unrelated nodes with a Voronoi crossing count normal
 lower bound and checked against a bulging control.
 With every method tuned for the goal of its own paper, our method crossed fewer unrelated cells
 than CUBu, FFTEB, EPB and S-EPB, by a wide margin against the image-based methods and a small one
-against the edge-path methods, while saving less ink and, like them, crossing more cells than
-straight lines.
+against the edge-path methods, while saving less ink, making more nodes appear falsely connected
+than the edge-path methods, and, like all of them, crossing more cells than straight lines.
+Whether fewer crossed cells helps readers remains to be tested with users.
 Future work includes evaluation on further clustered datasets, a faster path solver, and
 comparison with further bundling and routing methods.

@@ -45,5 +45,5 @@ We also report the fraction of curve length outside the convex hull.
 
 \paragraph{Numerical checks.}
 The sampling spacing $\delta$ is one eighth of the median nearest-neighbour distance.
-For each drawing we verify that no edge violates the lower bound and that halving
-$\delta$ changes the mean crossing count by less than 1\%.
+For each drawing we check the lower bound on every edge and recount all drawings at
+spacing $\delta/4$ (\cref{sec:results}).

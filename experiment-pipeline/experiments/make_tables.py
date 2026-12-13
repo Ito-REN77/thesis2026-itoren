@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import wilcoxon
 
-from common import EVAL_DIR, PAPER_TABLES, resolve
+from common import EVAL_DIR, PAPER_TABLES, RUNS_DIR as RUNS, resolve
 
 
 DISPLAY = {"fermat": "Ours", "fdeb": "FDEB", "kdeeb": "KDEEB", "epb": "EPB", "sepb": "S-EPB",
@@ -144,8 +144,25 @@ def main() -> int:
         g = json.load(open(resolve(man["dataset"]), encoding="utf-8"))     # データの規模（本文の Datasets 段落）
         macros.append(rf"\newcommand{{\Data{D}Nodes}}{{{len(g['nodes']):,}}}")
         macros.append(rf"\newcommand{{\Data{D}Edges}}{{{len(g.get('edges', g.get('links', []))):,}}}")
+        # クラスタ構造の強さ: Louvain 法（seed=0）で分けたときのモジュラリティ（本文で eurosis が
+        # 「クラスタ構造が強い」と言う根拠。2026-12-13 レビューへの対応、reports/13）
+        import networkx as nx
+        G = nx.Graph()
+        G.add_nodes_from(str(n["id"]) for n in g["nodes"])
+        G.add_edges_from((str(e["source"]), str(e["target"])) for e in g.get("edges", g.get("links", [])))
+        comms = nx.community.louvain_communities(G, seed=0)
+        macros.append(rf"\newcommand{{\Data{D}Modularity}}{{{nx.community.modularity(G, comms):.2f}}}")
+        macros.append(rf"\newcommand{{\Data{D}Communities}}{{{len(comms)}}}")
         for r in rows:
             M = macro_part(r["name"])
+            # 描画にかかった時間（run の meta.json の elapsed_sec、ワーカー数は config の workers）
+            meta_p = RUNS / r["exp_id"] / "meta.json"
+            if meta_p.exists():
+                meta = json.load(open(meta_p, encoding="utf-8"))
+                macros.append(rf"\newcommand{{\Res{D}{M}TimeSec}}{{{meta['elapsed_sec']:.0f}}}")
+                w = (meta.get("config") or {}).get("workers")
+                if w:
+                    macros.append(rf"\newcommand{{\Res{D}{M}Workers}}{{{w}}}")
             for key, val, fmt in [("Ink", r["ink"], ".3f"), ("Dist", r["dist"], ".3f"),
                                   ("Ovl", r["amb"], ".3f"), ("VccEx", r["vcc_ex"], ".3f"),
                                   *[(f"Amb{DIGITS[k]}", v, ".3f") for k, v in r["amb_epb"].items()],

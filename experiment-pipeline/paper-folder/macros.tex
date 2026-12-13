@@ -22,6 +22,12 @@
   \ifcsname Data#1\endcsname\csname Data#1\endcsname
   \else\textcolor{red}{\textbf{??}}\fi}
 
+% 標本化の確認（\CheckEurosisFermatViolFine など。check_sampling.py が出す）。未生成なら赤い ??
+\IfFileExists{tables/check_numbers.tex}{\input{tables/check_numbers.tex}}{}
+\newcommand{\Check}[1]{%
+  \ifcsname Check#1\endcsname\csname Check#1\endcsname
+  \else\textcolor{red}{\textbf{??}}\fi}
+
 % Ink と VCC_ex のトレードオフ（\TradeEurosisCubuMinVccAtInk など。make_tradeoff.py が出す）。未生成なら赤い ??
 \IfFileExists{tables/tradeoff_numbers.tex}{\input{tables/tradeoff_numbers.tex}}{}
 \newcommand{\Trade}[1]{%

@@ -3,11 +3,12 @@
 % 日本語版 sections_ja/experiments.tex も合わせて直す
 
 \paragraph{Datasets.}
-We tuned all parameters on \emph{airlines} (\Data{AirlinesNodes} nodes, \Data{AirlinesEdges}
-edges) and evaluate on \emph{eurosis} (\Data{EurosisNodes} nodes, \Data{EurosisEdges} edges), whose
-strong cluster structure is the setting our method targets; the same parameter values are used for
-both.
-\TODO{各データセットのノード数・エッジ数・出典。airlines は FDEB~\cite{holten2009fdeb} 等で使われた US airlines か確認}
+We tuned all parameters on \emph{airlines}, the US airline network used by
+FDEB~\cite{holten2009fdeb} and later bundling papers (\Data{AirlinesNodes} nodes,
+\Data{AirlinesEdges} edges), and evaluate on \emph{eurosis} (\Data{EurosisNodes} nodes,
+\Data{EurosisEdges} edges)\TODO{eurosis の出典}, using the same parameter values for both.
+Eurosis has the strong cluster structure that our method targets: Louvain community detection
+yields a modularity of \Data{EurosisModularity}, against \Data{AirlinesModularity} for airlines.
 
 \paragraph{Baselines.}
 We compare with straight lines and four established bundling methods: two image-based methods,

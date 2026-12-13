@@ -2,9 +2,8 @@
 \label{sec:experiments}
 
 \paragraph{データセット}
-すべてのパラメータは \emph{airlines}（ノード \Data{AirlinesNodes}、エッジ \Data{AirlinesEdges}）で調整し、\emph{eurosis}（ノード \Data{EurosisNodes}、エッジ \Data{EurosisEdges}）で評価する。
-eurosis はクラスタ構造が強く、提案手法が狙う状況に当たる。両方のデータで同じパラメータ値を使う。
-\TODO{各データセットのノード数・エッジ数・出典。airlines は FDEB~\cite{holten2009fdeb} 等で使われた US airlines か確認}
+すべてのパラメータは、FDEB~\cite{holten2009fdeb} 以降のバンドリングの論文で使われてきた米国の航空路線網 \emph{airlines}（ノード \Data{AirlinesNodes}、エッジ \Data{AirlinesEdges}）で調整し、\emph{eurosis}（ノード \Data{EurosisNodes}、エッジ \Data{EurosisEdges}）\TODO{eurosis の出典}で評価する。両方のデータで同じパラメータ値を使う。
+eurosis は提案手法が狙うクラスタ構造の強いデータで、Louvain 法でコミュニティに分けたときのモジュラリティは \Data{EurosisModularity}（airlines は \Data{AirlinesModularity}）である。
 
 \paragraph{比較手法}
 直線と、定評のある 4 つのバンドリング手法と比べる。

@@ -27,14 +27,16 @@ airlines では提案手法の直線比は \Res{AirlinesFermatRatio} で、直�
 ただし、この確認は甘い基準である。eurosis ではどの膨らみ対照も直線より多くの領域を通過し、CUBu と FFTEB は、それ自体が多くの領域を通過する、歪みの非常に大きい対照に勝っているにすぎない。
 また提案手法の曲線は比較手法より凸包の外へ出る（曲線長の \Res{EurosisFermatOutLenPct}\%（eurosis）と \Res{AirlinesFermatOutLenPct}\%（airlines）。比較手法はどれも 0）。
 したがって、airlines で直線と同程度になった結果の一部は、エッジがレイアウトの外側を回ったことによるかもしれない。
-標本化の間隔を半分にしたときの提案手法の変化は、両方のデータで 1\% 未満だった。
-ただし eurosis では、提案手法の \Res{EurosisFermatBoundViol} 本のエッジが下界を下回った。これは、そのエッジで標本化がセルを取りこぼしたことを示す。airlines では違反はない。
-airlines では、CUBu と EPB で標本化の間隔を半分にしたときの変化が 1\% をわずかに超えた（補足資料の要約を参照）。
+eurosis では、提案手法の \Res{EurosisFermatBoundViol} 本のエッジが下界を下回った。
+どちらも、曲線が標本点の間でボロノイ領域の角をかすめていた。標本化の間隔を 4 分の 1 にするとその領域が見つかり、どの手法でも下界を下回るエッジはなくなる。
+ただし通過数は完全には収束していない。間隔を 4 分の 1 にすると、どの手法の平均 $\VCCex$ も増え、増加は eurosis で \Check{EurosisMinRelChangePct}〜\Check{EurosisMaxRelChangePct}\%、airlines で \Check{AirlinesMinRelChangePct}〜\Check{AirlinesMaxRelChangePct}\% だった（提案手法は \Check{EurosisFermatVccExFine} と \Check{AirlinesFermatVccExFine}）。
+提案手法は両方のデータでどの比較手法よりも低いままだが、airlines では CUBu と FFTEB の順位が入れ替わる。
 
 \paragraph{インクとのトレードオフ}
 提案手法の Ink Reduction は eurosis で \Res{EurosisFermatInk}、airlines で \Res{AirlinesFermatInk} だった。
 eurosis ではすべての比較手法より小さい（S-EPB \Res{EurosisSepbInk}、EPB \Res{EurosisEpbInk}、CUBu \Res{EurosisCubuInk}、FFTEB \Res{EurosisFftebInk}）。
 これは予想したトレードオフである。提案手法の場にはエッジ同士の引力がないので、Ink Reduction で調整しても、比較手法ほどはエッジを合流させない。
+
 \paragraph{曖昧さ}
 曖昧さでは、提案手法は 2 種類の比較手法の間に位置する。
 eurosis での提案手法の $\mathrm{Amb}_1$ は \Res{EurosisFermatAmbOne} で、CUBu（\Res{EurosisCubuAmbOne}）や FFTEB（\Res{EurosisFftebAmbOne}）より低いが、EPB（\Res{EurosisEpbAmbOne}）、S-EPB（\Res{EurosisSepbAmbOne}）、直線（\Res{EurosisStraightAmbOne}）より高い。$\mathrm{Amb}_2$ も同じ順で（提案手法 \Res{EurosisFermatAmbTwo}、S-EPB \Res{EurosisSepbAmbTwo}）、airlines でも同じだった。
@@ -42,9 +44,10 @@ eurosis での提案手法の $\mathrm{Amb}_1$ は \Res{EurosisFermatAmbOne} で
 
 \paragraph{Ink Reduction をそろえた比較}
 \cref{fig:tradeoff}に、調整で試したすべての設定を示す。
-両方のデータで、どの比較手法のどの設定も、Ink Reduction の大きさにかかわらず、提案手法の選んだ設定より $\VCCex$ が小さくならなかった。
+両方のデータで、試した比較手法の設定の中に、提案手法の選んだ設定より $\VCCex$ が小さいものはなかった。
+まったく束ねない極限である直線は、より少ない領域しか通過しない。
 提案手法以上にインクを減らす設定の中で $\VCCex$ が最も小さいものは、eurosis で FFTEB が \Trade{EurosisFftebMinVccAtInk}、S-EPB が \Trade{EurosisSepbMinVccAtInk}、CUBu が \Trade{EurosisCubuMinVccAtInk}、EPB が \Trade{EurosisEpbMinVccAtInk} で、提案手法は \Trade{EurosisFermatVccEx} だった（airlines では比較手法の最小が \Trade{AirlinesCubuMinVccAtInk}、提案手法が \Trade{AirlinesFermatVccEx}）。
-したがって提案手法の優位は、束ねる量が少ないことによるものではない。
+したがって試した設定の範囲では、提案手法の優位は束ねる量が少ないことによるものではない。
 逆に、選んだ設定より弱く束ねる提案手法の設定は、直線より少ない領域しか通過しないことがある。eurosis では \Trade{EurosisFermatN} 設定のうち \Trade{EurosisFermatNBelowStraight} 設定がそうで、その Ink Reduction は最大 \Trade{EurosisFermatMaxInkBelowStraight} だった。
 これらの設定は事前に選んだものではないので、トレードオフの記述としてだけ報告する。
 
@@ -58,14 +61,14 @@ eurosis での提案手法の $\mathrm{Amb}_1$ は \Res{EurosisFermatAmbOne} で
 \end{figure*}
 
 \begin{table}[tb]
-  \caption{eurosis の結果。$<$Bulge は、同じ歪みの膨らみ対照より $\VCCex$ が低いことを表す。}
+  \caption{eurosis の結果。Ink: Ink Reduction、Dist.: 歪み（曲線長と直線長の比）、Amb$_1$・Amb$_2$: $\delta=1,2$ の曖昧さ、vs.\ Str.: 直線に対する $\VCCex$ の比、$<$Bulge: 同じ歪みの膨らみ対照より $\VCCex$ が低いこと、Out: 曲線長のうち凸包の外にある割合。2 本目の罫線より下は原著者の推奨値。}
   \label{tab:res-eurosis-ja}
   \small\centering
   \ResultTable{eurosis}
 \end{table}
 
 \begin{table}[tb]
-  \caption{airlines（すべてのパラメータはこのデータで調整した）の結果}
+  \caption{airlines（すべてのパラメータはこのデータで調整した）の結果。列は\cref{tab:res-eurosis-ja}と同じ。}
   \label{tab:res-airlines-ja}
   \small\centering
   \ResultTable{airlines}

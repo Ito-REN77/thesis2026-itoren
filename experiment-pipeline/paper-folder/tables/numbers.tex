@@ -1,6 +1,10 @@
 % make_tables.py が自動生成。手で編集しないこと
 \newcommand{\DataAirlinesNodes}{235}
 \newcommand{\DataAirlinesEdges}{2,101}
+\newcommand{\DataAirlinesModularity}{0.25}
+\newcommand{\DataAirlinesCommunities}{7}
+\newcommand{\ResAirlinesFermatTimeSec}{16}
+\newcommand{\ResAirlinesFermatWorkers}{8}
 \newcommand{\ResAirlinesFermatInk}{0.232}
 \newcommand{\ResAirlinesFermatDist}{1.346}
 \newcommand{\ResAirlinesFermatOvl}{5.339}
@@ -16,6 +20,7 @@
 \newcommand{\ResAirlinesFermatOutLenPct}{16.7}
 \newcommand{\ResAirlinesFermatBoundViol}{0}
 \newcommand{\ResAirlinesFermatBulgeVccEx}{4.691}
+\newcommand{\ResAirlinesCubuTimeSec}{17}
 \newcommand{\ResAirlinesCubuInk}{0.694}
 \newcommand{\ResAirlinesCubuDist}{2.618}
 \newcommand{\ResAirlinesCubuOvl}{15.955}
@@ -31,6 +36,7 @@
 \newcommand{\ResAirlinesCubuOutLenPct}{0.0}
 \newcommand{\ResAirlinesCubuBoundViol}{0}
 \newcommand{\ResAirlinesCubuBulgeVccEx}{6.343}
+\newcommand{\ResAirlinesEpbTimeSec}{3}
 \newcommand{\ResAirlinesEpbInk}{0.453}
 \newcommand{\ResAirlinesEpbDist}{1.083}
 \newcommand{\ResAirlinesEpbOvl}{6.145}
@@ -46,6 +52,7 @@
 \newcommand{\ResAirlinesEpbOutLenPct}{0.0}
 \newcommand{\ResAirlinesEpbBoundViol}{0}
 \newcommand{\ResAirlinesEpbBulgeVccEx}{4.385}
+\newcommand{\ResAirlinesFftebTimeSec}{6}
 \newcommand{\ResAirlinesFftebInk}{0.883}
 \newcommand{\ResAirlinesFftebDist}{2.670}
 \newcommand{\ResAirlinesFftebOvl}{55.750}
@@ -61,6 +68,7 @@
 \newcommand{\ResAirlinesFftebOutLenPct}{0.0}
 \newcommand{\ResAirlinesFftebBoundViol}{0}
 \newcommand{\ResAirlinesFftebBulgeVccEx}{6.403}
+\newcommand{\ResAirlinesSepbTimeSec}{4}
 \newcommand{\ResAirlinesSepbInk}{0.427}
 \newcommand{\ResAirlinesSepbDist}{1.080}
 \newcommand{\ResAirlinesSepbOvl}{5.960}
@@ -76,6 +84,7 @@
 \newcommand{\ResAirlinesSepbOutLenPct}{0.0}
 \newcommand{\ResAirlinesSepbBoundViol}{0}
 \newcommand{\ResAirlinesSepbBulgeVccEx}{4.394}
+\newcommand{\ResAirlinesCubuDefaultTimeSec}{4}
 \newcommand{\ResAirlinesCubuDefaultInk}{0.617}
 \newcommand{\ResAirlinesCubuDefaultDist}{1.732}
 \newcommand{\ResAirlinesCubuDefaultOvl}{10.055}
@@ -91,6 +100,7 @@
 \newcommand{\ResAirlinesCubuDefaultOutLenPct}{0.0}
 \newcommand{\ResAirlinesCubuDefaultBoundViol}{0}
 \newcommand{\ResAirlinesCubuDefaultBulgeVccEx}{5.179}
+\newcommand{\ResAirlinesFftebDefaultTimeSec}{4}
 \newcommand{\ResAirlinesFftebDefaultInk}{0.836}
 \newcommand{\ResAirlinesFftebDefaultDist}{2.220}
 \newcommand{\ResAirlinesFftebDefaultOvl}{32.420}
@@ -130,6 +140,10 @@
 \newcommand{\ResAirlinesVsMedianDiffSepb}{-1}
 \newcommand{\DataEurosisNodes}{1,285}
 \newcommand{\DataEurosisEdges}{7,586}
+\newcommand{\DataEurosisModularity}{0.73}
+\newcommand{\DataEurosisCommunities}{18}
+\newcommand{\ResEurosisFermatTimeSec}{37}
+\newcommand{\ResEurosisFermatWorkers}{8}
 \newcommand{\ResEurosisFermatInk}{0.207}
 \newcommand{\ResEurosisFermatDist}{1.243}
 \newcommand{\ResEurosisFermatOvl}{4.222}
@@ -145,6 +159,7 @@
 \newcommand{\ResEurosisFermatOutLenPct}{1.8}
 \newcommand{\ResEurosisFermatBoundViol}{2}
 \newcommand{\ResEurosisFermatBulgeVccEx}{2.937}
+\newcommand{\ResEurosisCubuTimeSec}{34}
 \newcommand{\ResEurosisCubuInk}{0.553}
 \newcommand{\ResEurosisCubuDist}{4.847}
 \newcommand{\ResEurosisCubuOvl}{15.761}
@@ -160,6 +175,7 @@
 \newcommand{\ResEurosisCubuOutLenPct}{0.0}
 \newcommand{\ResEurosisCubuBoundViol}{0}
 \newcommand{\ResEurosisCubuBulgeVccEx}{11.827}
+\newcommand{\ResEurosisEpbTimeSec}{10}
 \newcommand{\ResEurosisEpbInk}{0.370}
 \newcommand{\ResEurosisEpbDist}{1.108}
 \newcommand{\ResEurosisEpbOvl}{4.734}
@@ -175,6 +191,7 @@
 \newcommand{\ResEurosisEpbOutLenPct}{0.0}
 \newcommand{\ResEurosisEpbBoundViol}{0}
 \newcommand{\ResEurosisEpbBulgeVccEx}{2.332}
+\newcommand{\ResEurosisFftebTimeSec}{17}
 \newcommand{\ResEurosisFftebInk}{0.785}
 \newcommand{\ResEurosisFftebDist}{6.696}
 \newcommand{\ResEurosisFftebOvl}{37.886}
@@ -190,6 +207,7 @@
 \newcommand{\ResEurosisFftebOutLenPct}{0.0}
 \newcommand{\ResEurosisFftebBoundViol}{0}
 \newcommand{\ResEurosisFftebBulgeVccEx}{13.908}
+\newcommand{\ResEurosisSepbTimeSec}{7}
 \newcommand{\ResEurosisSepbInk}{0.244}
 \newcommand{\ResEurosisSepbDist}{1.087}
 \newcommand{\ResEurosisSepbOvl}{4.019}
@@ -205,6 +223,7 @@
 \newcommand{\ResEurosisSepbOutLenPct}{0.0}
 \newcommand{\ResEurosisSepbBoundViol}{0}
 \newcommand{\ResEurosisSepbBulgeVccEx}{2.250}
+\newcommand{\ResEurosisCubuDefaultTimeSec}{9}
 \newcommand{\ResEurosisCubuDefaultInk}{0.494}
 \newcommand{\ResEurosisCubuDefaultDist}{2.357}
 \newcommand{\ResEurosisCubuDefaultOvl}{8.427}
@@ -220,6 +239,7 @@
 \newcommand{\ResEurosisCubuDefaultOutLenPct}{0.0}
 \newcommand{\ResEurosisCubuDefaultBoundViol}{0}
 \newcommand{\ResEurosisCubuDefaultBulgeVccEx}{6.946}
+\newcommand{\ResEurosisFftebDefaultTimeSec}{8}
 \newcommand{\ResEurosisFftebDefaultInk}{0.739}
 \newcommand{\ResEurosisFftebDefaultDist}{4.717}
 \newcommand{\ResEurosisFftebDefaultOvl}{24.700}

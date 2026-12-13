@@ -58,11 +58,15 @@ Our curves also leave the convex hull more than the baselines' (\Res{EurosisFerm
 their length on eurosis and \Res{AirlinesFermatOutLenPct}\% on airlines, against none for the
 baselines), so part of our result on airlines, where we match straight lines, may come from edges
 routed around the outside of the layout.
-Halving the sampling step changes our counts by less than 1\% on both datasets.
-On eurosis, however, \Res{EurosisFermatBoundViol} edges of our method violate the lower bound,
-which indicates that the sampling missed a cell on those edges; on airlines there is no violation.
-On airlines, halving the sampling step changes the counts of CUBu and EPB by slightly more than
-1\% (see the supplemental summary).
+On eurosis, \Res{EurosisFermatBoundViol} edges of our method violate the lower bound.
+On both, the curve clips the corner of a Voronoi cell between two samples; at a quarter of the
+sampling step the cell is found and no edge of any method violates the bound.
+The counts have not fully converged, however: at a quarter of the step every method's mean
+$\VCCex$ rises, by \Check{EurosisMinRelChangePct}--\Check{EurosisMaxRelChangePct}\% on eurosis
+and \Check{AirlinesMinRelChangePct}--\Check{AirlinesMaxRelChangePct}\% on airlines (ours:
+\Check{EurosisFermatVccExFine} and \Check{AirlinesFermatVccExFine}).
+Our method remains below every baseline on both datasets, but on airlines CUBu and FFTEB swap
+places.
 
 \paragraph{Trade-off with ink.}
 Our method reduces ink by \Res{EurosisFermatInk} on eurosis and \Res{AirlinesFermatInk} on
@@ -71,6 +75,7 @@ On eurosis this is less than all baselines (S-EPB \Res{EurosisSepbInk}, EPB \Res
 CUBu \Res{EurosisCubuInk}, FFTEB \Res{EurosisFftebInk}).
 This is the trade-off we expected: our field has no edge--edge attraction, so it merges edges
 less than the baselines even when tuned for ink reduction.
+
 \paragraph{Ambiguity.}
 In ambiguity our method lies between the two families of baselines.
 On eurosis its $\mathrm{Amb}_1$ is \Res{EurosisFermatAmbOne}, lower than CUBu
@@ -83,29 +88,33 @@ false connections, whereas the edge-path methods bundle an edge only along a pat
 
 \paragraph{Equal-ink comparison.}
 \Cref{fig:tradeoff} shows every setting tried during tuning.
-On both datasets, no setting of any baseline has a lower $\VCCex$ than our selected setting, at any
-ink reduction.
+On both datasets, none of the baseline settings we tried has a lower $\VCCex$ than our selected
+setting.
+Straight lines, the limit of no bundling at all, do cross fewer cells.
 Among the settings that save at least as much ink as ours, the lowest $\VCCex$ on eurosis is
 \Trade{EurosisFftebMinVccAtInk} for FFTEB, \Trade{EurosisSepbMinVccAtInk} for S-EPB,
 \Trade{EurosisCubuMinVccAtInk} for CUBu and \Trade{EurosisEpbMinVccAtInk} for EPB, against
 \Trade{EurosisFermatVccEx} for ours (airlines: \Trade{AirlinesCubuMinVccAtInk} at best against
 \Trade{AirlinesFermatVccEx}).
-The advantage therefore does not come from bundling less.
+Within the settings tried, the advantage therefore does not come from bundling less.
 Conversely, our settings that bundle less than the selected one can cross fewer cells than straight
 lines: \Trade{EurosisFermatNBelowStraight} of our \Trade{EurosisFermatN} settings do so on eurosis,
 with ink reductions up to \Trade{EurosisFermatMaxInkBelowStraight}.
 Because these settings were not selected in advance, we report this only as a description of the
 trade-off.
 \begin{table}[tb]
-  \caption{Results on eurosis. $<$Bulge: $\VCCex$ is lower than that of the
-    bulging control with the same distortion.}
+  \caption{Results on eurosis. Ink: ink reduction; Dist.: distortion (curve length over
+    straight-line length); Amb$_1$, Amb$_2$: ambiguity for $\delta=1,2$; vs.\ Str.: $\VCCex$
+    divided by that of straight lines; $<$Bulge: $\VCCex$ is lower than that of the bulging control
+    with the same distortion; Out: fraction of curve length outside the convex hull. Rows below the
+    second rule use the authors' recommended settings.}
   \label{tab:res-eurosis}
   \scriptsize\centering
   \resizebox{\columnwidth}{!}{\ResultTable{eurosis}}
 \end{table}
 
 \begin{table}[tb]
-  \caption{Results on airlines (all parameters were tuned on this dataset).}
+  \caption{Results on airlines (all parameters were tuned on this dataset); columns as in \cref{tab:res-eurosis}.}
   \label{tab:res-airlines}
   \scriptsize\centering
   \resizebox{\columnwidth}{!}{\ResultTable{airlines}}
