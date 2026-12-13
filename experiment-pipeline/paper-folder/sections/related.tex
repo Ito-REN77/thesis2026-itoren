@@ -13,8 +13,25 @@ themselves~\cite{telea2010sbeb,ersoy2011skeleton,hurter2012kdeeb}; CUBu~\cite{va
 makes this real-time on the GPU.
 In all of these, bundles are shaped by the edges, and nodes enter only as endpoints.
 Edge-path bundling~\cite{wallinger2022epb,wallinger2023sepb} instead routes an edge along a
-path in the graph itself to reduce independent-edge ambiguity, and measures ink, distortion and
-an ambiguity defined as the fraction of false neighbours perceivable in the drawing.
+path in the graph itself to reduce independent-edge ambiguity.
+
+\paragraph{Evaluating bundled drawings.}
+Graph drawings are traditionally assessed with aesthetic metrics such as the number of edge
+crossings~\cite{purchase2002metrics}, and crossings at shallow angles are known to hurt
+readability~\cite{huang2008crossing}.
+Bundled drawings are usually compared by ink reduction and
+distortion~\cite{gansner2011mingle,wallinger2022epb}.
+Faithfulness asks whether a drawing represents the underlying graph
+unambiguously~\cite{nguyen2013faithfulness}; building on it, Wallinger et
+al.~\cite{wallinger2022epb} defined the ambiguity of a bundled drawing as the fraction of false
+neighbours that a reader could reach by following nearly parallel or shallowly crossing curves.
+More recently, a set of edge-, bundle- and global-level metrics was proposed together with a
+benchmark of 115 datasets~\cite{wallinger2026metrics}, and a qualitative study found that people
+prefer bundled drawings but follow false connections in tightly bundled
+ones~\cite{wallinger2025perceive}.
+Most of these measures concern how edges relate to each other or to their straight-line drawing;
+our metric (\cref{sec:metric}) instead counts the territories of unrelated nodes that an edge
+passes through, and we report it alongside ink, distortion and ambiguity.
 
 \paragraph{Edge routing around nodes.}
 Edge routing draws edges as curves that avoid node obstacles.

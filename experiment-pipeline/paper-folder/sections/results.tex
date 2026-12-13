@@ -71,8 +71,15 @@ On eurosis this is less than all baselines (S-EPB \Res{EurosisSepbInk}, EPB \Res
 CUBu \Res{EurosisCubuInk}, FFTEB \Res{EurosisFftebInk}).
 This is the trade-off we expected: our field has no edge--edge attraction, so it merges edges
 less than the baselines even when tuned for ink reduction.
-Our method also has more edge overlap than straight lines and than S-EPB on eurosis
-(\Res{EurosisFermatAmb} vs.\ \Res{EurosisSepbAmb}), because edges that share a corridor overlap.
+\paragraph{Ambiguity.}
+In ambiguity our method lies between the two families of baselines.
+On eurosis its $\mathrm{Amb}_1$ is \Res{EurosisFermatAmbOne}, lower than CUBu
+(\Res{EurosisCubuAmbOne}) and FFTEB (\Res{EurosisFftebAmbOne}) but higher than EPB
+(\Res{EurosisEpbAmbOne}), S-EPB (\Res{EurosisSepbAmbOne}) and straight lines
+(\Res{EurosisStraightAmbOne}); $\mathrm{Amb}_2$ shows the same order
+(\Res{EurosisFermatAmbTwo} for ours, \Res{EurosisSepbAmbTwo} for S-EPB), and so does airlines.
+Edges that share a low-index corridor run nearly parallel, which the measure counts as possible
+false connections, whereas the edge-path methods bundle an edge only along a path in the graph.
 
 \paragraph{Equal-ink comparison.}
 \Cref{fig:tradeoff} shows every setting tried during tuning.
@@ -94,12 +101,12 @@ trade-off.
     bulging control with the same distortion.}
   \label{tab:res-eurosis}
   \scriptsize\centering
-  \ResultTable{eurosis}
+  \resizebox{\columnwidth}{!}{\ResultTable{eurosis}}
 \end{table}
 
 \begin{table}[tb]
   \caption{Results on airlines (all parameters were tuned on this dataset).}
   \label{tab:res-airlines}
   \scriptsize\centering
-  \ResultTable{airlines}
+  \resizebox{\columnwidth}{!}{\ResultTable{airlines}}
 \end{table}

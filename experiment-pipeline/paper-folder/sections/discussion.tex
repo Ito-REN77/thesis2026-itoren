@@ -23,11 +23,14 @@ $\VCCex$ counts cells of unrelated nodes but not how deep a curve enters them or
 passes to a node.
 It is also lower for curves that leave the convex hull, which is why we only credit improvements
 that beat the bulging control, and why we report the curve length outside the hull.
-$\VCCex$ is not the false-neighbour ambiguity of edge-path bundling~\cite{wallinger2022epb}:
-that measure asks which nodes appear connected, ours asks which nodes an edge appears to pass
-through, and we did not compute the former.
-The overlap we report instead grows with any form of bundling and should not be read as
-ambiguity.
+$\VCCex$ complements the ambiguity of edge-path bundling~\cite{wallinger2022epb}: that measure
+asks which nodes appear connected through other edges, ours asks which nodes an edge appears to
+pass through.
+On our data the two measures disagree for the edge-path methods, which have the lowest ambiguity
+but cross more unrelated cells than our method; our method crosses fewer cells but makes more
+nodes appear falsely connected.
+Reducing both at once, for example by routing edges through our field only along graph paths, is
+left for future work.
 
 \paragraph{Limitations.}
 For CUBu and FFTEB, maximal ink reduction yields strongly simplified, tree-like drawings; the

@@ -16,3 +16,4 @@
 | 09 | [09_related_lensing.md](09_related_lensing.md) | 関連研究に重力レンズ効果の段落を足した | （related-lensing の PR） |
 | 10 | [10_new_baselines.md](10_new_baselines.md) | 比較手法を CUBu・FFTEB・EPB・S-EPB に入れ替え、VCC-tuned・ユーザ評価・計画の話を論文から外した | （new-baselines の PR） |
 | 11 | [11_review_fixes.md](11_review_fixes.md) | 論文レビューの指摘（要旨の誤り、Ink をそろえた比較、曖昧さの取り違え、推奨値の行など）をすべて直した | （review-fixes の PR） |
+| 12 | [12_epb_ambiguity.md](12_epb_ambiguity.md) | EPB の曖昧さを著者の実装どおりに実装し（著者の値を再現）、EPB・S-EPB の調整基準をそれに替えた。関連研究に評価手法の段落を足した | （review-fixes の PR） |

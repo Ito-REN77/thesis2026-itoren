@@ -133,7 +133,12 @@ def evaluate_file(path: str, dataset: str, with_vcc: bool, with_amb: bool) -> di
     out = {"ink_reduction": ev.ink_reduction(bundled, straight, data_min, data_extent)[0],
            "distortion": ev.distortion(bundled, straight), "overshoot": overshoot}
     if with_amb:
-        out["ambiguity"] = ev.ambiguity(bundled, data_min, data_extent)
+        out["ambiguity"] = ev.ambiguity(bundled, data_min, data_extent)      # 重なり（ピクセルあたりのエッジ数）
+        # EPB の曖昧さ（偽の隣接ノードの割合、δ=1, 2）。2026-12-13 から EPB・S-EPB の選ぶ基準はこれ（reports/12）
+        ids = list(nodes.keys())
+        Pn, src, tgt = ev.node_index_arrays(nodes, ids, edges)
+        amb = ev.epb_ambiguity(Pn, src, tgt, bundled, deltas=(1, 2))
+        out["amb_epb1"], out["amb_epb2"] = amb[1], amb[2]
     if with_vcc:
         ids = list(nodes.keys())
         Pn, src, tgt = ev.node_index_arrays(nodes, ids, edges)
@@ -196,8 +201,10 @@ def select(method: str, rows: list[dict]) -> tuple[dict | None, str]:
         ref = [r for r in ok if r[a] == 2.0 and r[b] == 2.0]
         if not ref:
             return None, f"原論文の既定値 {a}=2, {b}=2 の試行が失敗したので選べない"
-        cand = [r for r in ok if r["ambiguity"] <= ref[0]["ambiguity"] + 1e-12]
-        why = f"Ambiguity <= 既定値の {ref[0]['ambiguity']:.4f} の中で Ink Reduction 最大"
+        # 2026-12-13 に基準の「曖昧さ」を、重なり（evaluate.ambiguity）から原論文の曖昧さ
+        # （evaluate.epb_ambiguity の δ=1、偽の隣接ノードの割合）に替えた（伊藤の指示、reports/12）
+        cand = [r for r in ok if r["amb_epb1"] <= ref[0]["amb_epb1"] + 1e-12]
+        why = f"曖昧さ（EPB の定義, δ=1）<= 既定値の {ref[0]['amb_epb1']:.4f} の中で Ink Reduction 最大"
         return max(cand, key=lambda r: r["ink_reduction"]), why
     # 提案手法も FDEB・KDEEB と同じ基準で選ぶ（2026-12-11 伊藤の指示：「新しい評価手法抜きで調整する」）。
     # 主指標 VCC_ex は選ぶのに使わない（記録だけ残す）。自分の指標に合わせ込むことを避けるため。

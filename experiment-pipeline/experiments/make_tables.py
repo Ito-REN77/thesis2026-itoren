@@ -95,6 +95,8 @@ def main() -> int:
             rows.append({
                 "name": m["name"], "role": m["role"], "exp_id": m["exp_id"],
                 "ink": s["ink_reduction"], "dist": s["distortion"], "amb": s["ambiguity"],
+                # 原論文（EPB）の曖昧さ。δ ごと（JSON のキーは文字列）
+                "amb_epb": {int(k): v for k, v in s["ambiguity_epb"].items()},
                 "vcc_ex": s["vcc_excess"], "ratio": s["vcc_excess"] / base_ex if base_ex > 0 else float("nan"),
                 "bulge_ex": bulge, "beats_bulge": s["vcc_excess"] < bulge,
                 "p_straight": vs_straight["p"], "out_len": s["len_outside_frac"],
@@ -119,10 +121,11 @@ def main() -> int:
             print(f"[{stem}] role: proposed が複数あります。対比較は省略します")
 
         # ---- LaTeX 表
-        lines = [r"\setlength{\tabcolsep}{2pt}", r"\begin{tabular}{lrrrrrcr}", r"\toprule",
-                 r"Method & Ink$\uparrow$ & Dist.$\downarrow$ & Ovl.$\downarrow$ & "
+        sa = {int(k): v for k, v in summary["Straight"]["ambiguity_epb"].items()}
+        lines = [r"\setlength{\tabcolsep}{2pt}", r"\begin{tabular}{lrrrrrrcr}", r"\toprule",
+                 r"Method & Ink$\uparrow$ & Dist.$\downarrow$ & Amb$_1\downarrow$ & Amb$_2\downarrow$ & "
                  r"VCC$_\mathrm{ex}\downarrow$ & vs.\ Str. & $<$Bulge & Out \\", r"\midrule",
-                 f"Straight & -- & 1.000 & {summary['Straight']['ambiguity']:.3f} & "
+                 f"Straight & -- & 1.000 & {sa[1]:.3f} & {sa[2]:.3f} & "
                  f"{base_ex:.3f} & 1.000 & -- & 0.0\\% \\\\"]
         for i, r in enumerate(rows):
             if r["role"] == "reference" and (i == 0 or rows[i - 1]["role"] != "reference"):
@@ -131,7 +134,7 @@ def main() -> int:
             if r["role"] == "proposed":
                 nm = rf"\textbf{{{nm}}}"
             mark = r"\checkmark" if r["beats_bulge"] else r"$\times$"
-            lines.append(f"{nm} & {r['ink']:.3f} & {r['dist']:.3f} & {r['amb']:.3f} & "
+            lines.append(f"{nm} & {r['ink']:.3f} & {r['dist']:.3f} & {r['amb_epb'][1]:.3f} & {r['amb_epb'][2]:.3f} & "
                          f"{r['vcc_ex']:.3f} & {r['ratio']:.3f} & {mark} & {r['out_len'] * 100:.1f}\\% \\\\")
         lines += [r"\bottomrule", r"\end{tabular}"]
         (PAPER_TABLES / f"results_{stem}.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -144,7 +147,8 @@ def main() -> int:
         for r in rows:
             M = macro_part(r["name"])
             for key, val, fmt in [("Ink", r["ink"], ".3f"), ("Dist", r["dist"], ".3f"),
-                                  ("Amb", r["amb"], ".3f"), ("VccEx", r["vcc_ex"], ".3f"),
+                                  ("Ovl", r["amb"], ".3f"), ("VccEx", r["vcc_ex"], ".3f"),
+                                  *[(f"Amb{DIGITS[k]}", v, ".3f") for k, v in r["amb_epb"].items()],
                                   ("Ratio", r["ratio"], ".3f"),
                                   ("RatioPct", (1 - r["ratio"]) * 100, ".1f")]:
                 macros.append(rf"\newcommand{{\Res{D}{M}{key}}}{{{val:{fmt}}}}")
@@ -153,6 +157,8 @@ def main() -> int:
             macros.append(rf"\newcommand{{\Res{D}{M}BoundViol}}{{{int(r['bound_viol'])}}}")
             macros.append(rf"\newcommand{{\Res{D}{M}BulgeVccEx}}{{{r['bulge_ex']:.3f}}}")
         macros.append(rf"\newcommand{{\Res{D}StraightVccEx}}{{{base_ex:.3f}}}")
+        for k, v in sa.items():
+            macros.append(rf"\newcommand{{\Res{D}StraightAmb{DIGITS[k]}}}{{{v:.3f}}}")
         for pr in pair_rows:
             V = macro_part(pr["vs"])
             macros.append(rf"\newcommand{{\Res{D}VsPHolm{V}}}{{{fmt_p(pr['p_holm'])}}}")
@@ -162,11 +168,12 @@ def main() -> int:
 
         # ---- PR 用の要約
         md += [f"## {stem}", "", f"評価フォルダ: `results/eval/{d.name}`", "",
-               "| 手法 | role | Ink↑ | Dist↓ | Overlap↓ | VCC_ex↓ | 直線比 | Bulge_ex | 膨らみに勝つ | p(vs直線) | 凸包外の長さ | h半分 | 下界違反 |",
-               "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
-               f"| Straight | - | - | 1.000 | {summary['Straight']['ambiguity']:.3f} | {base_ex:.3f} | 1.000 | - | - | - | - | - | - |"]
+               "| 手法 | role | Ink↑ | Dist↓ | Overlap↓ | Amb δ1↓ | Amb δ2↓ | VCC_ex↓ | 直線比 | Bulge_ex | 膨らみに勝つ | p(vs直線) | 凸包外の長さ | h半分 | 下界違反 |",
+               "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+               f"| Straight | - | - | 1.000 | {summary['Straight']['ambiguity']:.3f} | {sa[1]:.3f} | {sa[2]:.3f} | {base_ex:.3f} | 1.000 | - | - | - | - | - | - |"]
         for r in rows:
             md.append(f"| {r['name']} | {r['role']} | {r['ink']:.3f} | {r['dist']:.3f} | {r['amb']:.3f} | "
+                      f"{r['amb_epb'][1]:.3f} | {r['amb_epb'][2]:.3f} | "
                       f"{r['vcc_ex']:.3f} | {r['ratio']:.3f} | {r['bulge_ex']:.3f} | "
                       f"{'◯' if r['beats_bulge'] else '×'} | {r['p_straight']:.2e} | "
                       f"{r['out_len'] * 100:.1f}% | {r['h_check']:+.4f} | {r['bound_viol']} |")

@@ -35,7 +35,10 @@ airlines では、CUBu と EPB で標本化の間隔を半分にしたときの�
 提案手法の Ink Reduction は eurosis で \Res{EurosisFermatInk}、airlines で \Res{AirlinesFermatInk} だった。
 eurosis ではすべての比較手法より小さい（S-EPB \Res{EurosisSepbInk}、EPB \Res{EurosisEpbInk}、CUBu \Res{EurosisCubuInk}、FFTEB \Res{EurosisFftebInk}）。
 これは予想したトレードオフである。提案手法の場にはエッジ同士の引力がないので、Ink Reduction で調整しても、比較手法ほどはエッジを合流させない。
-eurosis では、提案手法のエッジの重なりは直線や S-EPB より大きい（\Res{EurosisFermatAmb} 対 \Res{EurosisSepbAmb}）。同じ通り道を共有するエッジは重なるためである。
+\paragraph{曖昧さ}
+曖昧さでは、提案手法は 2 種類の比較手法の間に位置する。
+eurosis での提案手法の $\mathrm{Amb}_1$ は \Res{EurosisFermatAmbOne} で、CUBu（\Res{EurosisCubuAmbOne}）や FFTEB（\Res{EurosisFftebAmbOne}）より低いが、EPB（\Res{EurosisEpbAmbOne}）、S-EPB（\Res{EurosisSepbAmbOne}）、直線（\Res{EurosisStraightAmbOne}）より高い。$\mathrm{Amb}_2$ も同じ順で（提案手法 \Res{EurosisFermatAmbTwo}、S-EPB \Res{EurosisSepbAmbTwo}）、airlines でも同じだった。
+屈折率の低い同じ通り道を共有するエッジはほぼ平行に走り、この指標はそれを偽のつながりの可能性として数える。一方 edge-path 系の手法は、エッジをグラフ内の経路に沿ってしか束ねない。
 
 \paragraph{Ink Reduction をそろえた比較}
 \cref{fig:tradeoff}に、調整で試したすべての設定を示す。

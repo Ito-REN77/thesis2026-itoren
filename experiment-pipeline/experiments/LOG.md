@@ -75,3 +75,7 @@
 - 20261212T212816Z TRADEOFF ffteb on eurosis: 104 settings (104 ok) → results/tradeoff/eurosis/ffteb-20261212T212816Z/trials.csv
 - 20261212T214417Z TRADEOFF cubu on eurosis: 76 settings (75 ok) → results/tradeoff/eurosis/cubu-20261212T214417Z/trials.csv
 - 20261212T224042Z TRADEOFF fermat on eurosis: 121 settings (121 ok) → results/tradeoff/eurosis/fermat-20261212T224042Z/trials.csv
+- 20261213T060020Z TUNE epb on airlines: 12 trials (12 ok) → results/tuning/airlines/epb-20261213T060020Z/chosen.json
+- 20261213T060125Z TUNE sepb on airlines: 20 trials (20 ok) → results/tuning/airlines/sepb-20261213T060125Z/chosen.json
+- EVAL OK airlines (7 methods) → airlines-a5c0351cdd
+- EVAL OK eurosis (7 methods) → eurosis-90403d99fd
