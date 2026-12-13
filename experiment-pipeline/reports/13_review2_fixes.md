@@ -15,7 +15,7 @@
 | E | ベースラインの忠実さ | CUBu 論文の Fig. 5b（US airlines）と、本研究の CUBu（推奨値・調整値）を並べた（`figures/13_cubu_vs_paper_airlines.png`、内部用。著作権のため論文には載せない）。限界に「原論文の図より少なく太い束になり、原因は特定できなかった」と書いた |
 | F | 序論の流れ（"We take the opposite view" の前に指標の文がある） | 第 1 段落末の指標の文を消し、曖昧さとの違いの文に替えた |
 | G | Luo et al. 2012 "Ambiguity-Free Edge-Bundling" がない | Crossref/doi.org で確認し `luo2012ambiguityfree` を refs.bib に足して、評価の段落で引用 |
-| H | eurosis の「強いクラスタ構造」が定量化されていない・出典 TODO | Louvain 法（networkx, seed 0）のモジュラリティを `\Data<D>Modularity` として自動生成し本文に入れた。airlines の出典を FDEB (Holten & van Wijk 2009) とした。eurosis の出典は不明のまま TODO |
+| H | eurosis の「強いクラスタ構造」が定量化されていない・出典 TODO | Louvain 法（networkx, seed 0）のモジュラリティを `\Data<D>Modularity` として自動生成し本文に入れた。airlines の出典を FDEB (Holten & van Wijk 2009) とした。eurosis は Gephi のサンプルデータ（伊藤の指摘で判明）。配布ファイル eurosis.gexf.zip のノード 1285・エッジ 7586 が本研究のデータと一致することを確かめ、Gephi の論文（Bastian et al. 2009、Crossref で確認）と配布元の URL を脚注で示した。元の報告書のページ（webatlas.fr）は 404 で、正式な出典は見つからなかった |
 | I | 表の見出しに列の定義がない | eurosis の表の見出しに全列の定義を書き、airlines の表は「列は表 2 と同じ」とした |
 | 細かい点 | 結論で曖昧さの負けに触れていない／計算時間 TODO | 結論に曖昧さの負けとユーザ実験の必要を足した。`make_tables.py` が run の meta.json から `\Res<D><M>TimeSec`・`Workers` を出すようにし、限界に計算時間を書いた |
 
@@ -33,6 +33,6 @@
 ## 問題・判断してほしいこと
 
 1. 題名と位置づけ（B）。"Routing and Bundling Edges" にした。元の "Edge Bundling via Fermat's Principle" に戻すか、別案にするか。
-2. eurosis の出典（リポジトリに記録がない）。
+2. ~~eurosis の出典~~ → Gephi のサンプルデータとして引用した（元の調査の正式な文献は見つからず）。
 3. CUBu の見た目が原論文の図と違う（太い幹が少数）。減衰を遅くすると幹はむしろ太くなった（`figures/13_cubu_decay_explore.png`）。原因は特定できていない。
 4. 6 ページには収まっているが余裕はほとんどない。共著者・謝辞・補足資料の公開先が入ると溢れる可能性がある（候補: airlines の表を補足資料に回す）。
