@@ -12,7 +12,7 @@ could with, e.g., fixed-radius discs around nodes.
 \paragraph{Crossing count.}
 For an edge $e=(s,t)$ drawn as curve $\gamma_e$, let $C(e)$ be the set of nodes
 $v\notin\{s,t\}$ whose Voronoi cell $\gamma_e$ intersects.
-We evaluate it by sampling $\gamma_e$ in arc length at spacing $\delta$ and assigning every
+We evaluate it by sampling $\gamma_e$ in arc length at spacing $\sigma$ and assigning every
 sample to its nearest node.
 
 \paragraph{Lower bound and excess.}
@@ -44,6 +44,6 @@ control's.
 We also report the fraction of curve length outside the convex hull.
 
 \paragraph{Numerical checks.}
-The sampling spacing $\delta$ is one eighth of the median nearest-neighbour distance.
+The sampling spacing $\sigma$ is one eighth of the median nearest-neighbour distance.
 For each drawing we check the lower bound on every edge and recount all drawings at
-spacing $\delta/4$ (\cref{sec:results}).
+spacing $\sigma/4$ (\cref{sec:results}).

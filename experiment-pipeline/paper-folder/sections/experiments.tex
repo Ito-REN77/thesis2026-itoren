@@ -27,6 +27,8 @@ Parameters that the original papers leave unspecified, such as the rate at which
 shrinks, were included in the tuning.
 Our method was tuned with the same criterion as CUBu and FFTEB, maximum ink reduction, so
 $\VCCex$ was never used to choose any parameter.
+For all methods tuned for ink, settings whose curves extend beyond the bounding box of the nodes by
+more than 25\% of its longer side were excluded.
 We tried \Tune{CubuTrials} settings for CUBu, \Tune{FftebTrials} for FFTEB, \Tune{EpbTrials} for
 EPB, \Tune{SepbTrials} for S-EPB and \Tune{FermatTrials} for our method; all trials are reported
 in the supplemental material.

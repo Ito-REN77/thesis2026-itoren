@@ -17,7 +17,7 @@ Edge-path bundling~\cite{wallinger2022epb,wallinger2023sepb}は、独立なエ�
 グラフの描画は、従来はエッジの交差数などの美的指標で評価されてきた~\cite{purchase2002metrics}。浅い角度での交差は読みやすさを損なうことが知られている~\cite{huang2008crossing}。
 束ねた描画は、ふつう Ink Reduction と歪みで比べられる~\cite{gansner2011mingle,wallinger2022epb}。
 忠実さ（faithfulness）は、描画がもとのグラフを曖昧さなく表しているかを問う~\cite{nguyen2013faithfulness}。これをもとに Wallinger ら~\cite{wallinger2022epb}は、ほぼ平行な曲線や浅い角度で交わる曲線をたどることで読み手が行き着いてしまう偽の隣接ノードの割合として、束ねた描画の曖昧さを定義した。
-Luo ら~\cite{luo2012ambiguityfree}は、焦点の周りでエッジの束をほどくことで、このような曖昧さを対話的に避ける。
+Luo ら~\cite{luo2012ambiguityfree}は、対話的なインタフェースの局所的な詳細表示のための、曖昧さのないバンドリングを提案した。
 最近では、エッジ・束・全体の各水準の指標の組が、115 個のデータセットからなるベンチマークとともに提案された~\cite{wallinger2026metrics}。また定性的な実験で、人は束ねた描画を好むが、強く束ねた描画では偽のつながりをたどってしまうことが示された~\cite{wallinger2025perceive}。
 これらの指標の多くは、エッジ同士の関係や、エッジと直線描画との関係を測る。本研究の指標（\cref{sec:metric}）は、エッジが通過する無関係なノードの領域を数えるもので、Ink Reduction・歪み・曖昧さと並べて報告する。
 

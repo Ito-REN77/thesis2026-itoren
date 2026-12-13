@@ -24,7 +24,7 @@ airlines では提案手法の直線比は \Res{AirlinesFermatRatio} で、直�
 両方のデータセットで、提案手法は膨らみの対照に勝った
 （eurosis で \Res{EurosisFermatVccEx} 対 \Res{EurosisFermatBulgeVccEx}、airlines で \Res{AirlinesFermatVccEx} 対 \Res{AirlinesFermatBulgeVccEx}）。
 したがって比較手法に対する優位は、エッジを外へ曲げただけでは説明できない。EPB と S-EPB は両方のデータで対照に負けた。
-ただし、この確認は甘い基準である。eurosis ではどの膨らみ対照も直線より多くの領域を通過し、CUBu と FFTEB は、それ自体が多くの領域を通過する、歪みの非常に大きい対照に勝っているにすぎない。
+ただし、この確認は甘い基準である。eurosis ではどの膨らみ対照も直線より多くの領域を通過し、CUBu と FFTEB が eurosis で対照に勝ったのは、対照の歪みが非常に大きく、それ自体が多くの領域を通過するからにすぎず、airlines では対照に負けている。
 また提案手法の曲線は比較手法より凸包の外へ出る（曲線長の \Res{EurosisFermatOutLenPct}\%（eurosis）と \Res{AirlinesFermatOutLenPct}\%（airlines）。比較手法はどれも 0）。
 したがって、airlines で直線と同程度になった結果の一部は、エッジがレイアウトの外側を回ったことによるかもしれない。
 eurosis では、提案手法の \Res{EurosisFermatBoundViol} 本のエッジが下界を下回った。
