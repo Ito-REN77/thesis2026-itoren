@@ -23,11 +23,12 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import wilcoxon
 
-from common import EVAL_DIR, PAPER_TABLES
+from common import EVAL_DIR, PAPER_TABLES, resolve
 
 
 DISPLAY = {"fermat": "Ours", "fdeb": "FDEB", "kdeeb": "KDEEB", "epb": "EPB", "sepb": "S-EPB",
-           "cubu": "CUBu", "ffteb": "FFTEB", "mingle": "MINGLE", "winding_roads": "Winding Roads"}
+           "cubu": "CUBu", "ffteb": "FFTEB",
+           "cubu_default": "CUBu (paper)", "ffteb_default": "FFTEB (paper)", "mingle": "MINGLE", "winding_roads": "Winding Roads"}
 
 DIGITS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"]
 
@@ -100,6 +101,9 @@ def main() -> int:
                 "h_check": s.get("_h_check", float("nan")), "bound_viol": s["bound_violations"],
             })
 
+        # 並び: 提案手法 → 比較手法 → 参考の行（reference）。同じ役割の中は名前順のまま
+        rows.sort(key=lambda r: {"proposed": 0, "baseline": 1}.get(r["role"], 2))
+
         # 提案手法 vs 各ベースライン（Holm 補正）
         proposed = [m for m in methods if m["role"] == "proposed"]
         pair_rows = []
@@ -115,23 +119,28 @@ def main() -> int:
             print(f"[{stem}] role: proposed が複数あります。対比較は省略します")
 
         # ---- LaTeX 表
-        lines = [r"\begin{tabular}{lrrrrrc}", r"\toprule",
-                 r"Method & Ink$\uparrow$ & Dist.$\downarrow$ & Amb.$\downarrow$ & "
-                 r"VCC$_\mathrm{ex}\downarrow$ & vs.\ Straight & $<$Bulge \\", r"\midrule",
+        lines = [r"\setlength{\tabcolsep}{2pt}", r"\begin{tabular}{lrrrrrcr}", r"\toprule",
+                 r"Method & Ink$\uparrow$ & Dist.$\downarrow$ & Ovl.$\downarrow$ & "
+                 r"VCC$_\mathrm{ex}\downarrow$ & vs.\ Str. & $<$Bulge & Out \\", r"\midrule",
                  f"Straight & -- & 1.000 & {summary['Straight']['ambiguity']:.3f} & "
-                 f"{base_ex:.3f} & 1.000 & -- \\\\"]
-        for r in rows:
+                 f"{base_ex:.3f} & 1.000 & -- & 0.0\\% \\\\"]
+        for i, r in enumerate(rows):
+            if r["role"] == "reference" and (i == 0 or rows[i - 1]["role"] != "reference"):
+                lines.append(r"\midrule")         # 原論文の推奨値で走らせた参考の行（検定には入れない）
             nm = tex_escape(DISPLAY.get(r["name"], r["name"]))   # 表示名は図（make_figures）とそろえる
             if r["role"] == "proposed":
                 nm = rf"\textbf{{{nm}}}"
             mark = r"\checkmark" if r["beats_bulge"] else r"$\times$"
             lines.append(f"{nm} & {r['ink']:.3f} & {r['dist']:.3f} & {r['amb']:.3f} & "
-                         f"{r['vcc_ex']:.3f} & {r['ratio']:.3f} & {mark} \\\\")
+                         f"{r['vcc_ex']:.3f} & {r['ratio']:.3f} & {mark} & {r['out_len'] * 100:.1f}\\% \\\\")
         lines += [r"\bottomrule", r"\end{tabular}"]
         (PAPER_TABLES / f"results_{stem}.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
         # ---- 数値マクロ
         D = macro_part(stem)
+        g = json.load(open(resolve(man["dataset"]), encoding="utf-8"))     # データの規模（本文の Datasets 段落）
+        macros.append(rf"\newcommand{{\Data{D}Nodes}}{{{len(g['nodes']):,}}}")
+        macros.append(rf"\newcommand{{\Data{D}Edges}}{{{len(g.get('edges', g.get('links', []))):,}}}")
         for r in rows:
             M = macro_part(r["name"])
             for key, val, fmt in [("Ink", r["ink"], ".3f"), ("Dist", r["dist"], ".3f"),
@@ -148,10 +157,12 @@ def main() -> int:
             V = macro_part(pr["vs"])
             macros.append(rf"\newcommand{{\Res{D}VsPHolm{V}}}{{{fmt_p(pr['p_holm'])}}}")
             macros.append(rf"\newcommand{{\Res{D}VsBetterPct{V}}}{{{pr['frac_better'] * 100:.1f}}}")
+            macros.append(rf"\newcommand{{\Res{D}VsWorsePct{V}}}{{{pr['frac_worse'] * 100:.1f}}}")
+            macros.append(rf"\newcommand{{\Res{D}VsMedianDiff{V}}}{{{pr['median_diff']:+.0f}}}")
 
         # ---- PR 用の要約
         md += [f"## {stem}", "", f"評価フォルダ: `results/eval/{d.name}`", "",
-               "| 手法 | role | Ink↑ | Dist↓ | Amb↓ | VCC_ex↓ | 直線比 | Bulge_ex | 膨らみに勝つ | p(vs直線) | 凸包外の長さ | h半分 | 下界違反 |",
+               "| 手法 | role | Ink↑ | Dist↓ | Overlap↓ | VCC_ex↓ | 直線比 | Bulge_ex | 膨らみに勝つ | p(vs直線) | 凸包外の長さ | h半分 | 下界違反 |",
                "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
                f"| Straight | - | - | 1.000 | {summary['Straight']['ambiguity']:.3f} | {base_ex:.3f} | 1.000 | - | - | - | - | - | - |"]
         for r in rows:

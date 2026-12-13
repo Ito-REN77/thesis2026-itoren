@@ -17,6 +17,17 @@
   \ifcsname Tune#1\endcsname\csname Tune#1\endcsname
   \else\textcolor{red}{\textbf{??}}\fi}
 
+% データの規模（\DataEurosisNodes など。make_tables.py がデータセットの JSON から数える）
+\newcommand{\Data}[1]{%
+  \ifcsname Data#1\endcsname\csname Data#1\endcsname
+  \else\textcolor{red}{\textbf{??}}\fi}
+
+% Ink と VCC_ex のトレードオフ（\TradeEurosisCubuMinVccAtInk など。make_tradeoff.py が出す）。未生成なら赤い ??
+\IfFileExists{tables/tradeoff_numbers.tex}{\input{tables/tradeoff_numbers.tex}}{}
+\newcommand{\Trade}[1]{%
+  \ifcsname Trade#1\endcsname\csname Trade#1\endcsname
+  \else\textcolor{red}{\textbf{??}}\fi}
+
 % 自動生成の表。無ければ枠だけ出す
 \newcommand{\ResultTable}[1]{%
   \IfFileExists{tables/results_#1.tex}{\input{tables/results_#1.tex}}%

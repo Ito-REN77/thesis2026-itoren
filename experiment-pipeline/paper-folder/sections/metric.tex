@@ -16,8 +16,9 @@ We evaluate it by sampling $\gamma_e$ in arc length at spacing $\delta$ and assi
 sample to its nearest node.
 
 \paragraph{Lower bound and excess.}
-Two Voronoi cells share a boundary exactly when their nodes are adjacent in the Delaunay
-triangulation.
+For nodes in general position (no four on a common circle), two Voronoi cells share a
+boundary segment exactly when their nodes are adjacent in the Delaunay triangulation; cells that
+touch only at a vertex occur only in degenerate configurations.
 The cells visited by a continuous curve from $q_s$ to $q_t$ therefore form a connected
 set in the Delaunay graph containing $s$ and $t$, so
 $|C(e)| \ge d_\mathrm{Del}(s,t) - 1$, where $d_\mathrm{Del}$ is the hop distance in the

@@ -2,13 +2,15 @@
 \label{sec:results}
 % 英語版 sections/results.tex の訳。数値はすべて \Res{...}。評価は eurosis、調整は airlines
 
-全指標を\cref{tab:res-eurosis-ja,tab:res-airlines-ja}に、eurosis での描画を\cref{fig:teaser}に示す。
+全指標を\cref{tab:res-eurosis-ja,tab:res-airlines-ja}に、eurosis での描画を\cref{fig:teaser}に、Ink Reduction とのトレードオフを\cref{fig:tradeoff}に示す。
 
 \paragraph{バンドリング手法との比較}
 両方のデータセットで、提案手法の $\VCCex$ はすべてのバンドリング手法の中で最も小さい。
 eurosis では提案手法が \Res{EurosisFermatVccEx}、S-EPB が \Res{EurosisSepbVccEx}、EPB が \Res{EurosisEpbVccEx}、CUBu が \Res{EurosisCubuVccEx}、FFTEB が \Res{EurosisFftebVccEx} だった。
-提案手法のほうが余剰通過数の少ないエッジは、S-EPB に対して \Res{EurosisVsBetterPctSepb}\%、EPB に対して \Res{EurosisVsBetterPctEpb}\%、CUBu に対して \Res{EurosisVsBetterPctCubu}\%、FFTEB に対して \Res{EurosisVsBetterPctFfteb}\% だった。
-4 つの差はいずれも Holm 補正後も有意だった（$p=\Res{EurosisVsPHolmSepb}$、\Res{EurosisVsPHolmEpb}、\Res{EurosisVsPHolmCubu}、\Res{EurosisVsPHolmFfteb}）。
+画像ベースの手法に対しては、ほぼすべてのエッジで優位が成り立つ。CUBu より余剰通過数が少ないエッジは \Res{EurosisVsBetterPctCubu}\%、多いエッジは \Res{EurosisVsWorsePctCubu}\% で（差の中央値 $\Res{EurosisVsMedianDiffCubu}$）、FFTEB に対しても同様だった（\Res{EurosisVsBetterPctFfteb}\% 対 \Res{EurosisVsWorsePctFfteb}\%）。
+グラフベースの手法に対しては効果が小さい。大半のエッジは同じ値で（差の中央値 $\Res{EurosisVsMedianDiffSepb}$）、S-EPB と比べて提案手法が良いエッジは \Res{EurosisVsBetterPctSepb}\%、悪いエッジは \Res{EurosisVsWorsePctSepb}\% だった（EPB: \Res{EurosisVsBetterPctEpb}\% 対 \Res{EurosisVsWorsePctEpb}\%）。
+4 つの差はいずれも Holm 補正後も有意だった（$p=\Res{EurosisVsPHolmSepb}$、\Res{EurosisVsPHolmEpb}、\Res{EurosisVsPHolmCubu}、\Res{EurosisVsPHolmFfteb}）。エッジが数千本あるので、これは主に差の一貫性を表している。
+原著者の推奨値では、CUBu と FFTEB の入り込みは Ink で調整したときより少ないが、それでも提案手法よりはるかに多い（\Res{EurosisCubuDefaultVccEx} と \Res{EurosisFftebDefaultVccEx}）。
 調整に使った airlines では、提案手法が \Res{AirlinesFermatVccEx}、S-EPB が \Res{AirlinesSepbVccEx}、EPB が \Res{AirlinesEpbVccEx}、CUBu が \Res{AirlinesCubuVccEx}、FFTEB が \Res{AirlinesFftebVccEx} で、こちらも差はすべて有意だった。
 画像ベースの手法が最も多く入り込む。エッジを少数の太い幹にまとめ、その幹がクラスタを横切るためである。グラフベースの手法は、エッジをそれ自身の経路の近くに保つ。
 
@@ -22,6 +24,9 @@ airlines では提案手法の直線比は \Res{AirlinesFermatRatio} で、直�
 両方のデータセットで、提案手法は膨らみの対照に勝った
 （eurosis で \Res{EurosisFermatVccEx} 対 \Res{EurosisFermatBulgeVccEx}、airlines で \Res{AirlinesFermatVccEx} 対 \Res{AirlinesFermatBulgeVccEx}）。
 したがって比較手法に対する優位は、エッジを外へ曲げただけでは説明できない。EPB と S-EPB は両方のデータで対照に負けた。
+ただし、この確認は甘い基準である。eurosis ではどの膨らみ対照も直線より多くの領域を通過し、CUBu と FFTEB は、それ自体が多くの領域を通過する、歪みの非常に大きい対照に勝っているにすぎない。
+また提案手法の曲線は比較手法より凸包の外へ出る（曲線長の \Res{EurosisFermatOutLenPct}\%（eurosis）と \Res{AirlinesFermatOutLenPct}\%（airlines）。比較手法はどれも 0）。
+したがって、airlines で直線と同程度になった結果の一部は、エッジがレイアウトの外側を回ったことによるかもしれない。
 標本化の間隔を半分にしたときの提案手法の変化は、両方のデータで 1\% 未満だった。
 ただし eurosis では、提案手法の \Res{EurosisFermatBoundViol} 本のエッジが下界を下回った。これは、そのエッジで標本化がセルを取りこぼしたことを示す。airlines では違反はない。
 airlines では、CUBu と EPB で標本化の間隔を半分にしたときの変化が 1\% をわずかに超えた（補足資料の要約を参照）。
@@ -30,6 +35,24 @@ airlines では、CUBu と EPB で標本化の間隔を半分にしたときの�
 提案手法の Ink Reduction は eurosis で \Res{EurosisFermatInk}、airlines で \Res{AirlinesFermatInk} だった。
 eurosis ではすべての比較手法より小さい（S-EPB \Res{EurosisSepbInk}、EPB \Res{EurosisEpbInk}、CUBu \Res{EurosisCubuInk}、FFTEB \Res{EurosisFftebInk}）。
 これは予想したトレードオフである。提案手法の場にはエッジ同士の引力がないので、Ink Reduction で調整しても、比較手法ほどはエッジを合流させない。
+eurosis では、提案手法のエッジの重なりは直線や S-EPB より大きい（\Res{EurosisFermatAmb} 対 \Res{EurosisSepbAmb}）。同じ通り道を共有するエッジは重なるためである。
+
+\paragraph{Ink Reduction をそろえた比較}
+\cref{fig:tradeoff}に、調整で試したすべての設定を示す。
+両方のデータで、どの比較手法のどの設定も、Ink Reduction の大きさにかかわらず、提案手法の選んだ設定より $\VCCex$ が小さくならなかった。
+提案手法以上にインクを減らす設定の中で $\VCCex$ が最も小さいものは、eurosis で FFTEB が \Trade{EurosisFftebMinVccAtInk}、S-EPB が \Trade{EurosisSepbMinVccAtInk}、CUBu が \Trade{EurosisCubuMinVccAtInk}、EPB が \Trade{EurosisEpbMinVccAtInk} で、提案手法は \Trade{EurosisFermatVccEx} だった（airlines では比較手法の最小が \Trade{AirlinesCubuMinVccAtInk}、提案手法が \Trade{AirlinesFermatVccEx}）。
+したがって提案手法の優位は、束ねる量が少ないことによるものではない。
+逆に、選んだ設定より弱く束ねる提案手法の設定は、直線より少ない領域しか通過しないことがある。eurosis では \Trade{EurosisFermatN} 設定のうち \Trade{EurosisFermatNBelowStraight} 設定がそうで、その Ink Reduction は最大 \Trade{EurosisFermatMaxInkBelowStraight} だった。
+これらの設定は事前に選んだものではないので、トレードオフの記述としてだけ報告する。
+
+\begin{figure*}[tb]
+  \centering
+  \Figure{tradeoff.png}{0.9\textwidth}{Ink reduction vs. VCC\_ex}
+  \caption{調整で試したすべての設定を両方のデータで走らせ直したときの Ink Reduction と $\VCCex$（対数軸）。
+    縁取りの点が airlines で選ばれ、表に使った設定。点線は提案手法の選んだ設定の Ink Reduction、破線は直線の $\VCCex$。
+    ここでの Ink は描画ごとに測っているので、表の値とは少し違う。}
+  \label{fig:tradeoff}
+\end{figure*}
 
 \begin{table}[tb]
   \caption{eurosis の結果。$<$Bulge は、同じ歪みの膨らみ対照より $\VCCex$ が低いことを表す。}

@@ -10,7 +10,10 @@ through a cluster of nodes that have nothing to do with its edges.
 A reader then cannot easily tell whether an edge terminates at one of those nodes or
 merely runs over it.
 Wallinger et al.~\cite{wallinger2022epb} identified ambiguity of this kind as a
-central weakness of bundled drawings.
+central weakness of bundled drawings and measured it as the fraction of false neighbours that can
+be read from a drawing.
+We measure a related quantity directly in the plane: how many territories of unrelated nodes an
+edge passes through.
 
 We take the opposite view and let the nodes decide where edges may go.
 Each node acts like a lens that slows light down in its neighbourhood.
@@ -27,6 +30,7 @@ Our contributions are:
   \item a measure of how many cells of unrelated nodes an edge crosses, normalized by a
     Delaunay lower bound that no drawing can beat, together with a bulging control that
     separates avoidance of nodes from mere outward deformation (\cref{sec:metric});
-  \item a comparison against four recent bundling methods, including the
-    cases in which our method loses (\cref{sec:experiments,sec:results}).
+  \item a comparison against four established bundling methods, both at their tuned settings
+    and at equal ink reduction, including the cases in which our method loses
+    (\cref{sec:experiments,sec:results}).
 \end{itemize}

@@ -1,0 +1,10 @@
+# FFTEB を原論文 Sec. 4.2 の推奨値で走らせた参考の行（2026-12-13、論文レビューへの対応、reports/11）。
+# h = R/10（描画の 10%）, I = 10, 画像 R = 1000。核を縮める率と移流の距離は原論文に書かれていないので、
+# 調整で選んだ decay=0.7, step_rel=0.5 を使う。
+# role: reference … 表と図には載せるが、提案手法との検定（Holm 補正の数）には入れない
+name: ffteb_default
+role: reference
+dataset: eurosis.json
+runner: command
+command: python baselines/ffteb.py --dataset {dataset} --out {out} --h0 0.1 --decay 0.7 --step-rel 0.5 --iterations 10 --smooth 0.5 --image 1000
+code: [baselines/ffteb.py, baselines/kdeeb.py, baselines/common_io.py]

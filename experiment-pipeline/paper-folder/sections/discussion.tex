@@ -4,8 +4,10 @@
 
 \paragraph{What the results support.}
 Among the bundling methods we compared, routing edges through a node-induced field intrudes least
-on unrelated nodes, and this holds after all methods were tuned for ink reduction rather than for
-our metric.
+on unrelated nodes, and this holds after all methods were tuned for the goal of their own paper
+rather than for our metric.
+The margin is large against the image-based methods, at both tuned and recommended settings, and
+small against the edge-path methods, where most edges tie.
 The results do not support the stronger claim that our method intrudes less than an unbundled
 drawing: bundling in general concentrates edges, and concentrated edges pass more nodes.
 
@@ -21,12 +23,19 @@ $\VCCex$ counts cells of unrelated nodes but not how deep a curve enters them or
 passes to a node.
 It is also lower for curves that leave the convex hull, which is why we only credit improvements
 that beat the bulging control, and why we report the curve length outside the hull.
+$\VCCex$ is not the false-neighbour ambiguity of edge-path bundling~\cite{wallinger2022epb}:
+that measure asks which nodes appear connected, ours asks which nodes an edge appears to pass
+through, and we did not compute the former.
+The overlap we report instead grows with any form of bundling and should not be read as
+ambiguity.
 
 \paragraph{Limitations.}
-We tuned every method for maximum ink reduction; for CUBu and FFTEB this yields strongly
-simplified, tree-like drawings, and other settings of these methods would intrude less.
+For CUBu and FFTEB, maximal ink reduction yields strongly simplified, tree-like drawings; the
+settings recommended by their authors intrude less but remain tree-like in our CPU
+implementations, which we could only check against the figures of the original papers.
 On a few edges of eurosis the sampling of our curves misses a cell, so the lower-bound check is
 not fully met there.
+Edges are not independent, so the $p$-values overstate the certainty of the per-edge comparison.
 We evaluated on two datasets only.
 Paths are global minima only up to the grid resolution, and every edge requires one fast
 marching solve in its window.
@@ -37,8 +46,9 @@ marching solve in its window.
 We routed edges as least-time light paths through a refractive field induced by the nodes alone,
 and measured intrusion into unrelated nodes with a Voronoi crossing count normalized by a Delaunay
 lower bound and checked against a bulging control.
-With every method tuned for ink reduction, our method crossed fewer unrelated cells than CUBu,
-FFTEB, EPB and S-EPB, while saving less ink and, like them, crossing more cells than straight
-lines.
+With every method tuned for the goal of its own paper, our method crossed fewer unrelated cells
+than CUBu, FFTEB, EPB and S-EPB, by a wide margin against the image-based methods and a small one
+against the edge-path methods, while saving less ink and, like them, crossing more cells than
+straight lines.
 Future work includes evaluation on further clustered datasets, a faster path solver, and
 comparison with further bundling and routing methods.

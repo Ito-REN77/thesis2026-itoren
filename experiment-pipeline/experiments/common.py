@@ -55,7 +55,7 @@ def load_config(path: Path) -> dict:
         if key not in cfg:
             raise ValueError(f"{path}: '{key}' がありません")
     cfg.setdefault("params", {})
-    cfg.setdefault("role", "baseline")      # proposed / baseline / control
+    cfg.setdefault("role", "baseline")      # proposed / baseline / reference（表と図に載せるが検定に入れない）
     cfg["_path"] = str(path)
     cfg["_explore"] = "explore" in Path(path).parts
     if not cfg["_explore"] and "limit" in cfg["params"]:

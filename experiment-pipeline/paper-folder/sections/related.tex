@@ -13,8 +13,8 @@ themselves~\cite{telea2010sbeb,ersoy2011skeleton,hurter2012kdeeb}; CUBu~\cite{va
 makes this real-time on the GPU.
 In all of these, bundles are shaped by the edges, and nodes enter only as endpoints.
 Edge-path bundling~\cite{wallinger2022epb,wallinger2023sepb} instead routes an edge along a
-path in the graph itself to reduce independent-edge ambiguity; it also proposed the
-ink, distortion and ambiguity measures we report as secondary metrics.
+path in the graph itself to reduce independent-edge ambiguity, and measures ink, distortion and
+an ambiguity defined as the fraction of false neighbours perceivable in the drawing.
 
 \paragraph{Edge routing around nodes.}
 Edge routing draws edges as curves that avoid node obstacles.
@@ -34,8 +34,11 @@ In the weak-field limit, a mass acts on light like a medium whose refractive ind
 by an amount proportional to $1/r$, and the images of a lensed source are the stationary points
 of the light travel time, i.e.\ they follow Fermat's
 principle~\cite{schneider1992lenses,blandford1986fermat,perlick2004lensing}.
-\Cref{eq:field} keeps this $1/r$ form for every node, softens it at the node and screens it at
-long range.
+\Cref{eq:field} starts from this $1/r$ form for every node, softens it at the node and screens it
+beyond a length $R$.
+With the screening length selected in our experiments (\cref{tab:params}), the field is
+effectively short-ranged, so the analogy lies in the variational principle, not in the shape of
+the potential.
 A lens produces one image for every stationary point, including saddles and
 maxima~\cite{blandford1986fermat}; we draw only the global minimum, so each edge has exactly one
 curve.

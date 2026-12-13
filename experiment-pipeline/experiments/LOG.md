@@ -59,3 +59,19 @@
 - 2026-12-12T16:23:35.509684+00:00 OK   eurosis-sepb-31c02ae0a4 (7s, 7586 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\sepb.yaml
 - EVAL OK airlines (5 methods) → airlines-e9e2e39eb8
 - EVAL OK eurosis (5 methods) → eurosis-9b7c2ef081
+- 20261212T195129Z TRADEOFF sepb on airlines: 20 settings (20 ok) → results/tradeoff/airlines/sepb-20261212T195129Z/trials.csv
+- 2026-12-12T19:52:35.679352+00:00 OK   airlines-cubu_default-ac9e03b8f6 (4s, 2101 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\cubu_default.yaml
+- 2026-12-12T19:52:40.078799+00:00 OK   airlines-ffteb_default-d814186be2 (4s, 2101 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\ffteb_default.yaml
+- 2026-12-12T19:52:43.691325+00:00 OK   eurosis-cubu_default-84502db07d (9s, 7586 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\cubu_default.yaml
+- 2026-12-12T19:52:52.490098+00:00 OK   eurosis-ffteb_default-82e0ea8100 (8s, 7586 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\ffteb_default.yaml
+- EVAL OK airlines (7 methods) → airlines-0efed5b797
+- EVAL OK eurosis (7 methods) → eurosis-ef46b07df8
+- 20261212T201727Z TRADEOFF epb on airlines: 12 settings (12 ok) → results/tradeoff/airlines/epb-20261212T201727Z/trials.csv
+- 20261212T201805Z TRADEOFF ffteb on airlines: 104 settings (104 ok) → results/tradeoff/airlines/ffteb-20261212T201805Z/trials.csv
+- 20261212T203320Z TRADEOFF cubu on airlines: 29 settings (29 ok) → results/tradeoff/airlines/cubu-20261212T203320Z/trials.csv
+- 20261212T204608Z TRADEOFF fermat on airlines: 121 settings (121 ok) → results/tradeoff/airlines/fermat-20261212T204608Z/trials.csv
+- 20261212T212442Z TRADEOFF sepb on eurosis: 20 settings (20 ok) → results/tradeoff/eurosis/sepb-20261212T212442Z/trials.csv
+- 20261212T212653Z TRADEOFF epb on eurosis: 12 settings (12 ok) → results/tradeoff/eurosis/epb-20261212T212653Z/trials.csv
+- 20261212T212816Z TRADEOFF ffteb on eurosis: 104 settings (104 ok) → results/tradeoff/eurosis/ffteb-20261212T212816Z/trials.csv
+- 20261212T214417Z TRADEOFF cubu on eurosis: 76 settings (75 ok) → results/tradeoff/eurosis/cubu-20261212T214417Z/trials.csv
+- 20261212T224042Z TRADEOFF fermat on eurosis: 121 settings (121 ok) → results/tradeoff/eurosis/fermat-20261212T224042Z/trials.csv

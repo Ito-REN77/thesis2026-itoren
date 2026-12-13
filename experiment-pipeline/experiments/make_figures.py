@@ -29,8 +29,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "baselines"))
 from common_io import load_dataset  # noqa: E402
 
 LABEL = {"fermat": "Ours", "fdeb": "FDEB", "kdeeb": "KDEEB", "epb": "EPB", "sepb": "S-EPB",
-         "cubu": "CUBu", "ffteb": "FFTEB", "mingle": "MINGLE", "winding_roads": "Winding Roads"}
-ORDER = ["fdeb", "kdeeb", "cubu", "ffteb", "mingle", "winding_roads", "epb", "sepb", "fermat"]
+         "cubu": "CUBu", "ffteb": "FFTEB",
+         "cubu_default": "CUBu (paper defaults)", "ffteb_default": "FFTEB (paper defaults)", "mingle": "MINGLE", "winding_roads": "Winding Roads"}
+# 並び: Straight → 提案手法 → グラフ型 → 画像型（調整した値・原論文の推奨値）。7 枚以上は 2 段に並べる
+ORDER = ["fermat", "epb", "sepb", "cubu", "cubu_default", "ffteb", "ffteb_default",
+         "fdeb", "kdeeb", "mingle", "winding_roads"]
 
 
 def draw(ax, paths, pos, title):
@@ -69,12 +72,16 @@ def main() -> int:
             with open(f) as fh:
                 panels.append((LABEL.get(c["name"], c["name"]), [np.asarray(p) for p in json.load(fh)]))
 
-        fig, axes = plt.subplots(1, len(panels), figsize=(2.2 * len(panels), 2.4))
+        ncol = len(panels) if len(panels) <= 6 else int(np.ceil(len(panels) / 2))
+        nrow = int(np.ceil(len(panels) / ncol))
+        fig, axes = plt.subplots(nrow, ncol, figsize=(2.2 * ncol, 2.4 * nrow), squeeze=False)
+        for ax in axes.flat[len(panels):]:
+            ax.axis("off")
         # 描画範囲は全手法の線がすべて収まる大きさにそろえる（はみ出した線を切って隠さない）
         allpts = np.concatenate([np.concatenate(p) for _, p in panels] + [pos])
         lo, hi = allpts.min(axis=0), allpts.max(axis=0)
         pad = 0.02 * (hi - lo).max()
-        for ax, (title, paths) in zip(np.atleast_1d(axes), panels):
+        for ax, (title, paths) in zip(axes.flat, panels):
             draw(ax, paths, pos, title)
             ax.set_xlim(lo[0] - pad, hi[0] + pad)
             ax.set_ylim(lo[1] - pad, hi[1] + pad)

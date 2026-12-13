@@ -149,7 +149,10 @@ def evaluate_file(path: str, dataset: str, with_vcc: bool, with_amb: bool) -> di
 
 
 # ---------------------------------------------------------------- 1 試行
-def run_trial(method: str, params: dict, tmpdir: str, dataset: str) -> dict:
+def run_trial(method: str, params: dict, tmpdir: str, dataset: str,
+              with_vcc: bool | None = None, with_amb: bool | None = None) -> dict:
+    """with_vcc / with_amb を省くと調整のときの既定（VCC は提案手法だけ、Ambiguity は EPB・S-EPB だけ）。
+    tradeoff.py は両方 True で呼ぶ"""
     out = str(Path(tmpdir) / (f"{method}-" + "-".join(f"{k}{v}" for k, v in params.items()) + ".json"))
     t0 = time.perf_counter()
     rec = {"method": method, **params, "code_sha": code_sha(method)}
@@ -170,7 +173,9 @@ def run_trial(method: str, params: dict, tmpdir: str, dataset: str) -> dict:
             if p.returncode != 0:
                 raise RuntimeError(p.stderr[-2000:])
         rec["run_sec"] = round(time.perf_counter() - t0, 1)
-        rec.update(evaluate_file(out, dataset, with_vcc=(method == "fermat"), with_amb=(method in ("epb", "sepb"))))
+        rec.update(evaluate_file(out, dataset,
+                                with_vcc=(method == "fermat") if with_vcc is None else with_vcc,
+                                with_amb=(method in ("epb", "sepb")) if with_amb is None else with_amb))
         rec["status"] = "ok"
     except Exception as e:  # 失敗も記録する（隠さない）
         rec["status"] = f"fail: {str(e).strip().splitlines()[-1][:200] if str(e).strip() else type(e).__name__}"

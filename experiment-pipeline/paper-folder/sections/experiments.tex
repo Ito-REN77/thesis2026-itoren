@@ -3,12 +3,14 @@
 % 日本語版 sections_ja/experiments.tex も合わせて直す
 
 \paragraph{Datasets.}
-We tuned all parameters on \emph{airlines} and evaluate on \emph{eurosis}, whose strong cluster
-structure is the setting our method targets; the same parameter values are used for both.
+We tuned all parameters on \emph{airlines} (\Data{AirlinesNodes} nodes, \Data{AirlinesEdges}
+edges) and evaluate on \emph{eurosis} (\Data{EurosisNodes} nodes, \Data{EurosisEdges} edges), whose
+strong cluster structure is the setting our method targets; the same parameter values are used for
+both.
 \TODO{各データセットのノード数・エッジ数・出典。airlines は FDEB~\cite{holten2009fdeb} 等で使われた US airlines か確認}
 
 \paragraph{Baselines.}
-We compare with straight lines and four recent bundling methods: two image-based methods,
+We compare with straight lines and four established bundling methods: two image-based methods,
 CUBu~\cite{vanderzwan2016cubu} and FFTEB~\cite{lhuillier2017ffteb}, which move edges toward a
 kernel density of the edges, and two graph-based methods, edge-path bundling
 (EPB)~\cite{wallinger2022epb} and its spanner-based variant
@@ -16,7 +18,8 @@ S-EPB~\cite{wallinger2023sepb}, which route an edge along a path in the graph.
 All four were implemented by us on the CPU following the original papers.
 To give the baselines their best chance, we tuned each of them on airlines for the goal of its own
 paper rather than for our metric: maximum ink reduction for CUBu and FFTEB, and maximum ink
-reduction without increasing ambiguity beyond the published default for EPB and S-EPB.
+reduction for EPB and S-EPB without increasing edge overlap (below) beyond that of the published
+default parameters.
 Parameters that the original papers leave unspecified, such as the rate at which the kernel
 shrinks, were included in the tuning.
 Our method was tuned with the same criterion as CUBu and FFTEB, maximum ink reduction, so
@@ -24,15 +27,43 @@ $\VCCex$ was never used to choose any parameter.
 We tried \Tune{CubuTrials} settings for CUBu, \Tune{FftebTrials} for FFTEB, \Tune{EpbTrials} for
 EPB, \Tune{SepbTrials} for S-EPB and \Tune{FermatTrials} for our method; all trials are reported
 in the supplemental material.
+Because maximal ink reduction makes the image-based methods much more aggressive than in their
+papers, we also report CUBu and FFTEB with the settings recommended by their authors
+(CUBu: kernel radius 5\% of the image and 15 iterations; FFTEB: kernel radius 10\% and 10
+iterations; the kernel decay rate, which neither paper gives, is the tuned one).
+These reference rows are shown in the tables and \cref{fig:teaser} but are not part of the
+statistical comparison.
+
+\paragraph{Equal-ink comparison.}
+Tuned settings differ in how much they bundle, and bundling more tends to cross more cells.
+To compare methods at equal ink reduction, we reran every setting tried during tuning on both
+datasets and recorded $\VCCex$ for each.
+This only describes the trade-off; no parameter was re-selected from it.
 
 \paragraph{Metrics and test.}
 The primary metric is $\VCCex$ (\cref{eq:vccex}).
 For each baseline we apply a two-sided Wilcoxon signed-rank test to the per-edge
 differences in $\VCCex$ between our method and the baseline, and correct the $p$-values
 for the number of baselines with the Holm method at $\alpha=0.05$.
-We report the mean $\VCCex$, its ratio to straight lines, and the fraction of edges on
-which our method is better.
+Edges in a bundled drawing are not independent of each other and there are thousands of them, so
+we treat the $p$-values as descriptive and base our conclusions on effect sizes: the mean
+$\VCCex$, its ratio to straight lines, the median per-edge difference, and the fractions of edges
+on which our method is better and worse.
 As secondary metrics, used for description but not for deciding the comparison, we
-report ink reduction, distortion and ambiguity as defined for edge-path
-bundling~\cite{wallinger2022epb}, and the fraction of curve length outside the convex hull.
+report ink reduction and distortion as defined for edge-path bundling~\cite{wallinger2022epb},
+edge overlap, i.e.\ the mean number of edges drawn through an occupied pixel, and the fraction of
+curve length outside the convex hull.
+Overlap is not the false-neighbour ambiguity of edge-path bundling, which we did not compute.
 All drawings are resampled to 100 points per edge before computing the metrics.
+
+% 2 段抜きの図は置いた位置より後のページにしか出ないので、ここ（結果の節の前）に置く
+\begin{figure*}[tb]
+  \centering
+  \Figure{tradeoff.png}{0.9\textwidth}{Ink reduction vs. VCC\_ex for every setting tried in tuning}
+  \caption{Ink reduction and $\VCCex$ (log scale) of every parameter setting tried during tuning,
+    rerun on both datasets. Outlined markers are the settings selected on airlines and used in
+    \cref{tab:res-eurosis,tab:res-airlines}; the dotted line marks the ink reduction of our selected
+    setting and the dashed line $\VCCex$ of straight lines. Ink here is measured per drawing, so it
+    differs slightly from the tables.}
+  \label{fig:tradeoff}
+\end{figure*}
