@@ -22,9 +22,9 @@
   \ifcsname Data#1\endcsname\csname Data#1\endcsname
   \else\textcolor{red}{\textbf{??}}\fi}
 
-% 標本化の確認（\CheckEurosisFermatViolFine など。check_sampling.py が出す）。未生成なら赤い ??
+% 標本化の確認（\CheckEurosisFermatViolFine など。check_sampling.py が出す）。本文では \Samp{EurosisFermatViolFine} と書く（\Check は amsmath と衝突するので使わない）。未生成なら赤い ??
 \IfFileExists{tables/check_numbers.tex}{\input{tables/check_numbers.tex}}{}
-\newcommand{\Check}[1]{%
+\newcommand{\Samp}[1]{%
   \ifcsname Check#1\endcsname\csname Check#1\endcsname
   \else\textcolor{red}{\textbf{??}}\fi}
 

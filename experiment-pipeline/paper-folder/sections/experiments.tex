@@ -9,6 +9,8 @@ FDEB~\cite{holten2009fdeb} and later bundling papers (\Data{AirlinesNodes} nodes
 \Data{EurosisEdges} edges), a web-mapping study of science-in-society actors in 12 European countries
 distributed with Gephi~\cite{bastian2009gephi}\footnote{\url{https://github.com/gephi/gephi.github.io/tree/master/datasets}},
 using the same parameter values for both.
+Both files list many node pairs twice, once in each direction; we treat both graphs as undirected
+and keep one edge per pair, which gives the edge counts above.
 Eurosis has the strong cluster structure that our method targets: Louvain community detection
 yields a modularity of \Data{EurosisModularity}, against \Data{AirlinesModularity} for airlines.
 

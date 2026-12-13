@@ -54,7 +54,11 @@ def done_combos(method: str, dataset: str) -> set:
     keys = list(GRID[method])
     done = set()
     for f in (TRADEOFF_DIR / dataset).glob(f"{method}-*/trials.csv"):
+        if (f.parent / "INVALID.md").exists():        # 無効にした記録（理由はそのファイル）
+            continue
         for r in csv.DictReader(open(f, encoding="utf-8")):
+            if r.get("status") != "ok":                  # 失敗した組（メモリ不足など）はやり直す
+                continue
             done.add(tuple(float(r[k]) for k in keys))
     return done
 

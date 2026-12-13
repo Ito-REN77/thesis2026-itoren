@@ -60,14 +60,14 @@ their length on eurosis and \Res{AirlinesFermatOutLenPct}\% on airlines, against
 baselines), so part of our result on airlines, where we match straight lines, may come from edges
 routed around the outside of the layout.
 On eurosis, \Res{EurosisFermatBoundViol} edges of our method violate the lower bound.
-On both, the curve clips the corner of a Voronoi cell between two samples; at a quarter of the
+In every case, the curve clips the corner of a Voronoi cell between two samples; at a quarter of the
 sampling step the cell is found and no edge of any method violates the bound.
 The counts have not fully converged, however: at a quarter of the step every method's mean
-$\VCCex$ rises, by \Check{EurosisMinRelChangePct}--\Check{EurosisMaxRelChangePct}\% on eurosis
-and \Check{AirlinesMinRelChangePct}--\Check{AirlinesMaxRelChangePct}\% on airlines (ours:
-\Check{EurosisFermatVccExFine} and \Check{AirlinesFermatVccExFine}).
-Our method remains below every baseline on both datasets, but on airlines CUBu and FFTEB swap
-places.
+$\VCCex$ rises, by \Samp{EurosisMinRelChangePct}--\Samp{EurosisMaxRelChangePct}\% on eurosis
+and \Samp{AirlinesMinRelChangePct}--\Samp{AirlinesMaxRelChangePct}\% on airlines (ours:
+\Samp{EurosisFermatVccExFine} and \Samp{AirlinesFermatVccExFine}).
+Our method remains below every baseline on both datasets, and the order of the methods does not
+change.
 
 \paragraph{Trade-off with ink.}
 Our method reduces ink by \Res{EurosisFermatInk} on eurosis and \Res{AirlinesFermatInk} on

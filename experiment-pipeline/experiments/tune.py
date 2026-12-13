@@ -244,11 +244,13 @@ def previous_trials(method: str, dataset: str = DEV_DATASET) -> list[dict]:
 
 
 def tune(method: str, workers: int, round_: int = 1, replay: bool = False,
-         dataset: str = DEV_DATASET) -> None:
+         dataset: str = DEV_DATASET, rerun: list[tuple] | None = None) -> None:
     keys = list(GRID[method])
     done = {tuple(float(r[k]) for k in keys) for r in previous_trials(method, dataset)
             if all(k in r for k in keys)}
-    if replay:   # eurosis で試した組（有効なものだけ）をそのまま
+    if rerun is not None:   # 無効にした調整の全組（失敗した組も）をそのまま走らせ直す
+        todo = rerun
+    elif replay:   # eurosis で試した組（有効なものだけ）をそのまま
         src = [tuple(float(r[k]) for k in keys) for r in previous_trials(method, "eurosis")]
         todo = list(dict.fromkeys(src))
     else:
@@ -279,7 +281,7 @@ def tune(method: str, workers: int, round_: int = 1, replay: bool = False,
         w.writerows(rows)
     allrows = previous_trials(method, dataset)          # いま書いた分も含む、これまでの全試行
     best, why = select(method, allrows)
-    chosen = {"method": method, "dataset": f"{dataset}.json", "round": "replay" if replay else round_,
+    chosen = {"method": method, "dataset": f"{dataset}.json", "round": "rerun" if rerun is not None else ("replay" if replay else round_),
               "grid": {k: sorted({float(r[k]) for r in allrows if k in r}) for k in keys},
               "n_trials": len(allrows),
               "n_ok": sum(r["status"] == "ok" for r in allrows), "criterion": why,
@@ -297,7 +299,31 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--round", type=int, default=1, choices=[1, 2, 3, 4, 5, 6, 7])
     ap.add_argument("--replay", action="store_true", help="eurosis で試した全組を開発データで走らせる")
+    ap.add_argument("--rerun", metavar="REASON",
+                    help="いまの有効な調整をすべて無効にし（INVALID.md に REASON を書く）、"
+                         "そこで試した全組（失敗も含む）を同じ基準で走らせ直す。データを直したとき用")
     a = ap.parse_args()
+    if a.rerun:
+        for m in (["fermat", "cubu", "ffteb", "epb", "sepb"] if a.method == "all" else [a.method]):
+            keys = list(GRID[m])
+            dirs = [d for d in sorted(tuning_dir(DEV_DATASET).glob(f"{m}-*"))
+                    if (d / "trials.csv").exists() and not (d / "INVALID.md").exists()]
+            combos = []
+            for d in dirs:
+                for r in csv.DictReader(open(d / "trials.csv", encoding="utf-8")):
+                    if m == "fermat" and r.get("code_sha") != code_sha(m):
+                        continue
+                    if all(r.get(k) not in ("", None) for k in keys):
+                        combos.append(tuple(float(r[k]) for k in keys))
+            combos = list(dict.fromkeys(combos))
+            if not combos:
+                print(f"[{m}] 走らせ直す組がない（すでに済んだか、調整の記録がない）")
+                continue
+            for d in dirs:
+                (d / "INVALID.md").write_text(f"# 無効\n\n{a.rerun}\n\n同じ組を tune.py --rerun で走らせ直した。\n",
+                                              encoding="utf-8")
+            tune(m, a.workers, rerun=combos)
+        return 0
     for m in (GRID if a.method == "all" else [a.method]):
         if not a.replay and m not in {1: GRID, 2: GRID2, 3: GRID3, 4: GRID4, 5: GRID5, 6: GRID6, 7: GRID7}[a.round]:
             continue

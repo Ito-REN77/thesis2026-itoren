@@ -43,6 +43,8 @@ TITLE = {"airlines": "airlines (tuning)", "eurosis": "eurosis (evaluation)"}
 def load(ds: str, method: str) -> list[dict]:
     rows = []
     for f in sorted((TRADEOFF_DIR / ds).glob(f"{method}-*/trials.csv")):
+        if (f.parent / "INVALID.md").exists():        # 無効にした記録（理由はそのファイル）
+            continue
         for r in csv.DictReader(open(f, encoding="utf-8")):
             if r["status"] != "ok":
                 continue
