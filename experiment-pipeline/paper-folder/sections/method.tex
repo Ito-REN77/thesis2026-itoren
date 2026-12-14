@@ -20,15 +20,18 @@ A node of unit mass raises the index at distance $r$ from it by
   K(r) = \frac{\exp(-r/R)}{\sqrt{r^2+\varepsilon^2}} ,
   \label{eq:kernel}
 \end{equation}
-where $\varepsilon$ and $R$ are two lengths.
-For $\varepsilon=0$ and $R=\infty$, $K$ is $1/r$, which is how a mass slows light in
+where $\varepsilon$ and $R$ are lengths.
+The length $\varepsilon$ sets the width of a node's peak: it rounds off the peak at the height
+$1/\varepsilon$, so that $K$ stays finite on the node itself.
+The length $R$ sets how far the effect of a node reaches: because of the factor $\exp(-r/R)$,
+the effect almost vanishes a few multiples of $R$ away from the node.
+For $\varepsilon=0$ and $R=\infty$, $K=1/r$, which is how a mass slows light in
 gravitational lensing.
-The two lengths change this shape near the node and far from it.
-Near the node, $1/r$ grows without bound; $\varepsilon$ rounds off this peak to the height
-$1/\varepsilon$, and its width and height can be set apart from $m$.
-Far from the node, $1/r$ decreases slowly, and the slow tails of all nodes add up to a broad,
-smooth bowl over the whole layout in which paths hardly bend however large $m$ is.
-The factor $\exp(-r/R)$ makes the effect of a node vanish within a few multiples of $R$.
+But $1/r$ grows without bound on the node and decreases only slowly far from it.
+Far from the nodes, the slow tails of all nodes then add up to a smooth bowl over the whole
+layout in which paths hardly bend however large $m$ is.
+$\varepsilon$ and $R$ prevent these two problems, and because $\varepsilon$ is separate from $m$,
+the width and the height of the peak can be set independently.
 With the value of $R$ chosen in our experiments (\Tune{FermatScreenRel}\,$\dnn$), each node
 affects only its close surroundings, so our method shares with gravitational lensing the
 least-time principle rather than the shape of the field.
