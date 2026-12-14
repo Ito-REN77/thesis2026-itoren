@@ -32,7 +32,11 @@ S-EPB and \Tune{FermatTrials} for our method.
 
 \paragraph{Metrics and test.}
 The primary metric is $\VCC$ (\cref{eq:vccex}).
-As it is ordinal, we compare drawings edge by edge, counting the edges on which our method crosses
+Only the order of its values is meaningful, not their size: an edge that crosses twice as many
+cells is not twice as bad.
+Its mean over edges is therefore not a meaningful objective, and $\VCC$ should not be used to
+choose parameters; we did not use it to tune any method.
+We compare drawings edge by edge, counting the edges on which our method crosses
 fewer, the same number of, or more cells than a baseline, and apply a two-sided sign test with
 Holm correction ($\alpha=0.05$).
 As secondary metrics we report ink reduction, distortion and ambiguity as defined for
