@@ -127,7 +127,7 @@ def main() -> int:
         # 列: 良い向き（大きいほど良い／小さいほど良い）は矢印でなく説明文に書く（伊藤の指示, 2026-12-14）。
         # 曖昧さは δ=1 だけ。直線より悪いエッジの割合と膨らみの対照との比較は本文に書くので表には入れない
         lines = [r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{lrrrrr}", r"\toprule",
-                 r"Method & Ink & Dist. & Amb. & VCC & Out \\", r"\midrule",
+                 r"Method & Ink & Dist. & Amb. & $\sum\VCC$ & Out \\", r"\midrule",
                  f"Straight & -- & 1.000 & {sa[1]:.3f} & "
                  f"{base_total:,} & 0.0\\% \\\\"]
         for i, r in enumerate(rows):

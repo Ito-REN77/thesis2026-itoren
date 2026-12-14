@@ -20,7 +20,7 @@
   \centering
   \includegraphics[width=\columnwidth]{figures/vcc_map_ours_eurosis}
   \caption{提案手法による eurosis の描画。各ノード $v$ の領域を、$v$ に接続していないエッジのうちその領域を通過したものの本数 $c(v)$ で塗った（対数目盛り）。
-    全ノードについての $c(v)$ の和は、\cref{tab:res-eurosis-ja}の $\VCC$ の総数である。下: $c(v)$ が最大の領域の周り。}
+    全ノードについての $c(v)$ の和は、\cref{tab:res-eurosis-ja}の $\sum\VCC$ である。下: $c(v)$ が最大の領域の周り。}
   \label{fig:vcc}
 \end{figure}
 長いエッジでは、どう描いても避けられない通過がある。ただしその分は両端点だけで決まり、どの手法でも同じなので、エッジごとに手法を比べるときには打ち消し合う。
