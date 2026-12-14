@@ -60,3 +60,12 @@ We compute it as in the authors' published implementation~\cite{wallinger2023sep
 lines on airlines.
 All drawings are resampled to 100 points per edge before computing the metrics.
 
+% 2 段抜きの図は置いた位置より後のページにしか出ないので、ここ（結果の節の前）に置く
+\begin{figure*}[tb]
+  \centering
+  \Figure{compare_airlines.png}{0.9\textwidth}{Airlines: Straight / Ours / EPB / S-EPB / CUBu / CUBu (paper) / FFTEB / FFTEB (paper)}
+  \caption{The airlines graph, on which all methods were tuned, drawn as in \cref{fig:teaser}.
+    Our method routes part of the edges around the outside of the layout
+    (\Res{AirlinesFermatOutLenPct}\% of its curve length lies outside the convex hull of the nodes).}
+  \label{fig:airlines}
+\end{figure*}

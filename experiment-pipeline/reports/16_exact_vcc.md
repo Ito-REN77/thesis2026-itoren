@@ -37,6 +37,9 @@
 - 変わるのは各手法の値と「直線との比」で、比は 1 に近づく。
 - 下界は、数え方の誤りを見つける確認として `evaluate.py` に残した（`bound_violations`、正確に数えれば必ず 0）。論文には書かない。
 
+- 英語版が 5 ページになったので、伊藤の指示で airlines の描画図（`figures/compare_airlines.png`、図 fig:airlines）を実験の節の末尾に足した。キャプションに、提案手法が一部のエッジをレイアウトの外側に回すこと（凸包の外の長さの割合、`\Res` マクロ）を書いた。
+- `experiments/make_figures.py`：パネルの高さをデータの縦横比に合わせ、横長の airlines で上下に大きな余白が出ないようにした。eurosis の図も作り直した（描画の中身は同じ）。
+
 ### コードの変更
 
 - `evaluate.py`：`voronoi_metrics` が正確な通過数を返すようにし、`vcc_excess`、`_h_check`、`vcc_inside`、`vcc_outside_share` をやめた。

@@ -33,3 +33,12 @@ Ink Reduction 最大にすると画像ベースの手法は原論文よりずっ
 曖昧さ $\mathrm{Amb}_\delta$ は、ほぼ平行な曲線を通じてあるノードとつながって見えるノードのうち、グラフ上で $\delta$ ホップより遠いものの割合を、ノードについて平均したものである。$\delta=1$ と $2$ を報告する。
 計算は原著者の公開実装~\cite{wallinger2023sepb}どおりに行った（幅 400 ピクセルの格子、角度のしきい値 $10^\circ$）。airlines の直線描画では原著者の値が再現された。
 指標を計算する前に、すべての描画をエッジあたり 100 点に取り直す。
+
+% 2 段抜きの図は置いた位置より後のページにしか出ないので、ここ（結果の節の前）に置く
+\begin{figure*}[tb]
+  \centering
+  \Figure{compare_airlines.png}{0.9\textwidth}{Airlines}
+  \caption{全手法を調整した airlines を、\cref{fig:teaser}と同じ条件で描いたもの。
+    提案手法は一部のエッジをレイアウトの外側に回す（曲線長の \Res{AirlinesFermatOutLenPct}\% がノードの凸包の外にある）。}
+  \label{fig:airlines}
+\end{figure*}

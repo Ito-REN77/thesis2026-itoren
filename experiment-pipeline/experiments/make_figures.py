@@ -74,13 +74,16 @@ def main() -> int:
 
         ncol = len(panels) if len(panels) <= 6 else int(np.ceil(len(panels) / 2))
         nrow = int(np.ceil(len(panels) / ncol))
-        fig, axes = plt.subplots(nrow, ncol, figsize=(2.2 * ncol, 2.4 * nrow), squeeze=False)
-        for ax in axes.flat[len(panels):]:
-            ax.axis("off")
         # 描画範囲は全手法の線がすべて収まる大きさにそろえる（はみ出した線を切って隠さない）
         allpts = np.concatenate([np.concatenate(p) for _, p in panels] + [pos])
         lo, hi = allpts.min(axis=0), allpts.max(axis=0)
         pad = 0.02 * (hi - lo).max()
+        # パネルの高さをデータの縦横比に合わせる（横長のレイアウトで上下に余白が出ないように）
+        aspect = (hi[1] - lo[1] + 2 * pad) / (hi[0] - lo[0] + 2 * pad)
+        fig, axes = plt.subplots(nrow, ncol, figsize=(2.2 * ncol, (2.2 * aspect + 0.25) * nrow),
+                                 squeeze=False)
+        for ax in axes.flat[len(panels):]:
+            ax.axis("off")
         for ax, (title, paths) in zip(axes.flat, panels):
             draw(ax, paths, pos, title)
             ax.set_xlim(lo[0] - pad, hi[0] + pad)
