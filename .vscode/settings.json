@@ -1,18 +1,45 @@
 {
   "latex-workshop.latex.recipes": [
-    { "name": "latexmk (latexmkrc)", "tools": ["latexmk-rc"] }
+    {
+      "name": "latexmk (latexmkrc)",
+      "tools": [
+        "latexmk-rc"
+      ]
+    },
+    {
+      "name": "latexmk-ja (LuaLaTeX, 日本語版)",
+      "tools": [
+        "latexmk-lua"
+      ]
+    }
   ],
   "latex-workshop.latex.tools": [
     {
       "name": "latexmk-rc",
       "command": "latexmk",
-      "args": ["-r", "%DIR%/latexmkrc", "%DOC%"],
+      "args": [
+        "-r",
+        "%DIR%/latexmkrc",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "latexmk-lua",
+      "command": "latexmk",
+      "args": [
+        "-r",
+        "%DIR%/latexmkrc",
+        "-lualatex",
+        "%DOC%"
+      ],
       "env": {}
     }
   ],
   "latex-workshop.latex.rootFile.doNotPrompt": true,
   "latex-workshop.latex.search.rootFiles.include": [
-    "experiment-pipeline/paper-folder/main.tex"
+    "experiment-pipeline/paper-folder/main.tex",
+    "experiment-pipeline/paper-folder/main_ja.tex"
   ],
   "latex-workshop.latex.autoBuild.run": "onSave",
   "latex-workshop.latex.outDir": "%DIR%",

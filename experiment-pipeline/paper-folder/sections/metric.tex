@@ -12,12 +12,13 @@ could with, e.g., fixed-radius discs around nodes.
 \paragraph{Crossing count.}
 For an edge $e=(s,t)$ drawn as curve $\gamma_e$, let $C(e)$ be the set of nodes
 $v\notin\{s,t\}$ whose Voronoi cell $\gamma_e$ intersects.
-We evaluate it by sampling $\gamma_e$ in arc length at spacing $\delta$ and assigning every
+We evaluate it by sampling $\gamma_e$ in arc length at spacing $\sigma$ and assigning every
 sample to its nearest node.
 
 \paragraph{Lower bound and excess.}
-Two Voronoi cells share a boundary exactly when their nodes are adjacent in the Delaunay
-triangulation.
+For nodes in general position (no four on a common circle), two Voronoi cells share a
+boundary segment exactly when their nodes are adjacent in the Delaunay triangulation; cells that
+touch only at a vertex occur only in degenerate configurations.
 The cells visited by a continuous curve from $q_s$ to $q_t$ therefore form a connected
 set in the Delaunay graph containing $s$ and $t$, so
 $|C(e)| \ge d_\mathrm{Del}(s,t) - 1$, where $d_\mathrm{Del}$ is the hop distance in the
@@ -43,6 +44,6 @@ control's.
 We also report the fraction of curve length outside the convex hull.
 
 \paragraph{Numerical checks.}
-The sampling spacing $\delta$ is one eighth of the median nearest-neighbour distance.
-For each drawing we verify that no edge violates the lower bound and that halving
-$\delta$ changes the mean crossing count by less than 1\%.
+The sampling spacing $\sigma$ is one eighth of the median nearest-neighbour distance.
+For each drawing we check the lower bound on every edge and recount all drawings at
+spacing $\sigma/4$ (\cref{sec:results}).

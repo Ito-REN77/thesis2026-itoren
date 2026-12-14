@@ -1,2 +1,4 @@
 results/runs/.tmp-*/
 __pycache__/
+# 描画そのもの（1 件最大 30MB）は git に入れない。meta.json と run.log は入れる（要判断: PR #2）
+results/runs/*/edges.json

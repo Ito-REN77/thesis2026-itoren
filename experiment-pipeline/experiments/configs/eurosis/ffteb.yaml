@@ -1,0 +1,8 @@
+# FFTEB（Lhuillier, Hurter & Telea, PacificVis 2017）。baselines/ffteb.py（原論文どおりの CPU 再実装、reports/10）
+# params: airlines で調整（reports/tuning_ffteb.md）。smooth=0.5, image=1000 は固定
+name: ffteb
+role: baseline
+dataset: eurosis.json
+runner: command
+command: python baselines/ffteb.py --dataset {dataset} --out {out} --h0 0.15 --decay 0.7 --step-rel 0.5 --iterations 15 --smooth 0.5 --image 1000
+code: [baselines/ffteb.py, baselines/kdeeb.py, baselines/common_io.py]

@@ -56,8 +56,15 @@ def run_fermat_grid(cfg: dict, dataset: Path, out: Path) -> None:
     save_result(P, str(out))
 
 
+def quote_arg(s: str) -> str:
+    """シェルに渡す引数の引用。Windows（cmd.exe）は ' を引用符と見なさないので " で囲む"""
+    if os.name == "nt":
+        return subprocess.list2cmdline([s])
+    return shlex.quote(s)
+
+
 def run_command(cfg: dict, dataset: Path, out: Path) -> None:
-    cmd = cfg["command"].format(dataset=shlex.quote(str(dataset)), out=shlex.quote(str(out)))
+    cmd = cfg["command"].format(dataset=quote_arg(str(dataset)), out=quote_arg(str(out)))
     print(f"$ {cmd}")
     proc = subprocess.run(cmd, shell=True, cwd=CODE_DIR, capture_output=True, text=True)
     print(proc.stdout)

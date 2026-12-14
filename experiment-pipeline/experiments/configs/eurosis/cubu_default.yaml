@@ -1,0 +1,9 @@
+# CUBu を原論文 Sec. 5.1 の推奨値で走らせた参考の行（2026-12-13、論文レビューへの対応、reports/11）。
+# pR=5%, pN=15（反復）, pI=1024。核を縮める率は原論文に書かれていないので、調整で選んだ 0.9 を使う。
+# role: reference … 表と図には載せるが、提案手法との検定（Holm 補正の数）には入れない
+name: cubu_default
+role: reference
+dataset: eurosis.json
+runner: command
+command: python baselines/cubu.py --dataset {dataset} --out {out} --pR 0.05 --decay 0.9 --iterations 15 --image 1024 --seed 0
+code: [baselines/cubu.py, baselines/kdeeb.py, baselines/common_io.py]

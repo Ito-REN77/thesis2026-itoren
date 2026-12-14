@@ -249,6 +249,137 @@ def ambiguity(edge_list, data_min, data_extent):
     return float(np.mean([len(v) for v in pixel_edges.values()]))
 
 
+EPB_AMB_WIDTH = 400          # 幅 1600px に描いて 0.25 倍（著者の実装の G_width=1600, SCALEFACTOR=0.25）
+EPB_AMB_ANGLE_DEG = 10.0     # 著者の実装の ANGLE_THRESHOLD（論文本文は 7.5°。実装の値に合わせる）
+EPB_AMB_DELTAS = (1, 2, 3, 4, 5)   # 著者の実装の AMBIGUITY_SP_CUTOFF=5（δ = 1..5 をすべて出す）
+
+
+def epb_ambiguity(P, src, tgt, edge_list, deltas=EPB_AMB_DELTAS, width=EPB_AMB_WIDTH,
+                  angle_deg=EPB_AMB_ANGLE_DEG):
+    """Edge-Path bundling の曖昧さ（Wallinger et al., TVCG 2022 式 4、S-EPB 論文 式 4）。
+    描画から読み取れてしまう「偽の隣接ノード」の割合。δ ごとの値を返す（{δ: 値}）。
+
+    著者の公開実装（S-EPB の補足資料 osf.io/t4h6j の Code/Python/experiments.py）と同じ手順:
+      1. ノードの x 範囲が width ピクセルになるよう縮め、各エッジの折れ線を 0.4px 刻みで
+         ピクセルに落とす。各ピクセルにその線分の向き arctan2(y0-y1, x0-x1) ∈ [0, 2π) を入れる
+      2. エッジごとに 3×3 で膨らませ、向きは 3×3 の中の平均にする（実装どおり角度をそのまま平均）
+      3. ノードの周り 3×3 のピクセルは除く
+      4. 同じピクセルにある 2 本のエッジの向きの差を a（0〜π）とし、min(a, π-a) < angle_deg なら
+         曖昧なつながりとする。a < π-a（同じ向き）なら s1→t2, t1→s2、逆向きなら s1→s2, t1→t2 が
+         「つながって見える」（相手側も対称に）
+      5. ノード n から見えるノードの集合 R(n) は、隣接ノードと 4 で加わったノード。
+         グラフ上のホップ距離が δ より大きいものを偽の隣接とし、
+         ノードごとの |偽| / |R(n)| をノードについて平均する（実装は式 4 の総和の比ではなく、この平均）
+    実装との違い: 格子の外に出た点は捨てる（実装は負の添字で反対側に回り込む）。
+    座標は P と同じ系（ノード index 順）。src, tgt はエッジの端点の index。
+    """
+    P = np.asarray(P, float)
+    n_nodes = len(P)
+    lo = P.min(axis=0)
+    ext = P[:, 0].max() - lo[0]
+    if ext <= 0:
+        ext = P[:, 1].max() - lo[1]
+    f = width / ext
+    W = width
+    H = int(np.ceil((P[:, 1].max() - lo[1]) * f))
+    ny = H + 1
+
+    # ---- 1〜2: エッジごとのピクセルと向き（3×3 で膨らませた後）
+    offs = np.array([(dx, dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)])
+    node_px = np.floor((P - lo) * f).astype(int)
+    banned = set()
+    for x, y in node_px:                      # 3: ノードの周り 3×3
+        for dx, dy in offs:
+            banned.add((x + dx) * ny + (y + dy))
+    banned = np.array(sorted(banned))
+
+    pix_all, edge_all, ang_all = [], [], []
+    for z, poly in enumerate(edge_list):
+        q = (np.asarray(poly, float) - lo) * f
+        xs, ys, angs = [], [], []
+        for i in range(len(q) - 1):
+            (x0, y0), (x1, y1) = q[i], q[i + 1]
+            l = int(np.ceil(np.hypot(x0 - x1, y0 - y1) / 0.4))
+            if l <= 0:
+                continue
+            a = np.arctan2(y0 - y1, x0 - x1) % (2 * np.pi)
+            t = np.linspace(0.0, 1.0, l)
+            xs.append(np.floor(x0 + t * (x1 - x0)).astype(int))
+            ys.append(np.floor(y0 + t * (y1 - y0)).astype(int))
+            angs.append(np.full(l, a))
+        if not xs:
+            continue
+        xs, ys, angs = np.concatenate(xs), np.concatenate(ys), np.concatenate(angs)
+        ok = (xs >= 0) & (xs <= W) & (ys >= 0) & (ys <= H)
+        xs, ys, angs = xs[ok], ys[ok], angs[ok]
+        if len(xs) == 0:
+            continue
+        pid = xs * ny + ys
+        # 同じピクセルには最後に書いた線分の向きが残る（実装どおり）
+        last = len(pid) - 1 - np.unique(pid[::-1], return_index=True)[1]
+        bx, by, ba = xs[last], ys[last], angs[last]
+        # 3×3 の膨張: 近傍ピクセルごとに、元のピクセルの数と向きの和
+        X = (bx[:, None] + offs[:, 0]).ravel()
+        Y = (by[:, None] + offs[:, 1]).ravel()
+        A = np.repeat(ba, len(offs))
+        ok = (X >= 0) & (X <= W) & (Y >= 0) & (Y <= H)
+        q_id = X[ok] * ny + Y[ok]
+        uq, inv = np.unique(q_id, return_inverse=True)
+        cnt = np.bincount(inv)
+        s = np.bincount(inv, weights=A[ok])
+        keep = ~np.isin(uq, banned)
+        pix_all.append(uq[keep])
+        edge_all.append(np.full(keep.sum(), z))
+        ang_all.append((s / cnt)[keep])
+    pix = np.concatenate(pix_all)
+    eid = np.concatenate(edge_all)
+    ang = np.concatenate(ang_all)
+
+    # ---- 4: 同じピクセルにある辺の組
+    src = np.asarray(src)
+    tgt = np.asarray(tgt)
+    R = np.zeros((n_nodes, n_nodes), dtype=bool)
+    R[src, tgt] = True                         # 隣接ノードはいつも見える
+    R[tgt, src] = True
+    thr = np.deg2rad(angle_deg)
+    order = np.argsort(pix, kind="stable")
+    pix, eid, ang = pix[order], eid[order], ang[order]
+    starts = np.flatnonzero(np.r_[True, pix[1:] != pix[:-1]])
+    ends = np.r_[starts[1:], len(pix)]
+    for b, e in zip(starts, ends):
+        k = e - b
+        if k < 2:
+            continue
+        ee, aa = eid[b:e], ang[b:e]
+        d = np.mod(aa[:, None] - aa[None, :], 2 * np.pi)
+        d = np.minimum(d, 2 * np.pi - d)               # 0..π
+        amb = np.minimum(d, np.pi - d) < thr
+        np.fill_diagonal(amb, False)
+        if not amb.any():
+            continue
+        same = d < np.pi - d
+        i, j = np.nonzero(amb & same)                  # 同じ向き: s_i→t_j, t_i→s_j（i, j 両方向で対称）
+        if len(i):
+            R[src[ee[i]], tgt[ee[j]]] = True
+            R[tgt[ee[i]], src[ee[j]]] = True
+        i, j = np.nonzero(amb & ~same)                 # 逆向き: s_i→s_j, t_i→t_j
+        if len(i):
+            R[src[ee[i]], src[ee[j]]] = True
+            R[tgt[ee[i]], tgt[ee[j]]] = True
+    np.fill_diagonal(R, False)
+
+    # ---- 5: ホップ距離で真偽を分け、ノードごとの偽の割合を平均
+    G = csr_matrix((np.ones(len(src)), (src, tgt)), shape=(n_nodes, n_nodes))
+    hop = dijkstra(G, directed=False, unweighted=True)
+    tot = R.sum(axis=1)
+    has = tot > 0
+    out = {}
+    for delta in deltas:
+        false = (R & (hop > delta)).sum(axis=1)
+        out[int(delta)] = float(np.mean(false[has] / tot[has]))
+    return out
+
+
 def node_edge_min_distances(nodes_dict, node_id_list, edge_keys, edge_list):
     """v がエッジ e の端点でない (v, e) ペア全てについて最短距離 d_min(v,e) を計算"""
     n_edges = len(edge_list)
@@ -579,6 +710,7 @@ def main():
     summary["Straight"] = {
         "distortion": 1.0,
         "ambiguity": ambiguity(straight_edges, data_min, data_extent),
+        "ambiguity_epb": epb_ambiguity(P_nodes, src_idx, tgt_idx, straight_edges),
         "dist_threshold_fractions": distance_threshold_fractions(dist_straight),
         "confusion_score_sum": float(np.sum(list(conf_straight.values()))),
         "vcc_bound_mean": float(np.mean(vcc_bound)),
@@ -602,6 +734,7 @@ def main():
             "ink_pixels_after": ink_after,
             "distortion": dis,
             "ambiguity": amb,
+            "ambiguity_epb": epb_ambiguity(P_nodes, src_idx, tgt_idx, bundled),
             "node_edge_dist_median": float(np.median(dist)),
             "node_edge_dist_q1": float(np.percentile(dist, 25)),
             "node_edge_dist_q3": float(np.percentile(dist, 75)),

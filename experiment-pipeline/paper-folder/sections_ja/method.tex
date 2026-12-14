@@ -1,0 +1,59 @@
+\section{提案手法}
+\label{sec:method}
+% 英語版 sections/method.tex の訳。実装は fermat_grid_eb.py。
+
+グラフ $G=(V,E)$ のノード位置を $q_i\in\mathbb{R}^2$ とし、$\dnn$ を各ノードから最も近い他ノードまでの距離の中央値とする。
+長さを持つパラメータはすべて $\dnn$ を単位とするので、手法はレイアウトの大きさに依存しない。
+
+\paragraph{屈折率の場}
+各ノードは同じ強さ $m$ のレンズである。点 $p$ での屈折率を
+\begin{equation}
+  n(p) = 1 + \sum_{i\in V} m\,K(\lVert p-q_i\rVert), \qquad
+  K(r) = \frac{e^{-r/R}}{\sqrt{r^2+\varepsilon^2}}
+  \label{eq:field}
+\end{equation}
+とする。
+ソフトニング半径 $\varepsilon$ はノード位置で $n$ を有限に保つためのもので、$m$ とは独立に決める。
+こうすることで、ノードの山の幅と高さを別々に調整できる。
+遮蔽長 $R$ は、$1/r$ の長い裾を切る。
+これがないと、全ノードの裾が足し合わさってレイアウト全体を覆う大きく滑らかな器ができる。
+その中では相対的な勾配 $\nabla n/n$ が小さく、$m$ をどれだけ大きくしても経路はほとんど曲がらない。
+場はノードだけから作る。エッジ同士を引き寄せる項はない。
+
+\paragraph{エッジごとの場}
+エッジ $(s,t)$ の端点が自分のエッジを押し返さないよう、端点の寄与を差し引いた
+$n_{st}(p) = n(p) - m\,K(\lVert p-q_s\rVert) - m\,K(\lVert p-q_t\rVert)$ を使う。
+差し引かないと、各端点が自分の $n$ の山の頂上に置かれてしまう。
+
+\paragraph{最小時間経路}
+エッジを、光路長
+\begin{equation}
+  L(\gamma) = \int_\gamma n_{st}(p)\,\mathrm{d}s
+  \label{eq:optical}
+\end{equation}
+を最小にする $q_s$ から $q_t$ への曲線 $\gamma$ として描く。
+初期曲線を緩和するのではなくグリッド上で大域最小を求めるので、解は初期値に依存せず、
+ノードの集まりのどちら側を回るかも解が選ぶ。
+\begin{enumerate}
+  \item \cref{eq:field} の場 $n$ を、セル幅 $h$ のグローバルなグリッドに 1 度だけ作る。
+    ノードの質量を cloud-in-cell で配り、$K$ と FFT で畳み込む。
+  \item エッジごとに、線分 $\overline{q_sq_t}$ を囲む軸平行な窓を切り出す。迂回できるよう、各辺を
+    $\max(\mu\lVert q_t-q_s\rVert,\ \mu_0\dnn)$ だけ広げる。端点の寄与を解析式で引いて $n_{st}$ を得る。
+    グリッド上の核と解析式の食い違いで $n_{st}<1$ が残ったセルは 1 に戻す。
+  \item 窓の中で Fast Marching 法~\cite{sethian1996fmm}により、速さ $1/n_{st}$ での $q_s$ からの到達時間 $T$ を求める
+    （$\lVert\nabla T\rVert = n_{st}$ を解く）。$q_t$ から $\nabla T$ を逆にたどって $q_s$ まで戻り、経路を得る。
+  \item 各経路を弧長で等間隔に取り直し、端点を固定したラプラシアン平滑化を数回かけて、グリッド由来の階段状の折れを取る。
+    端点の距離がおよそ 2 セル以内のエッジは直線で描く。
+\end{enumerate}
+エッジは互いに独立なので、手順 2〜4 は並列に実行する。
+
+\paragraph{パラメータ}
+長さはすべて $\dnn$ の倍数である。全データセットで同じ値を使う（\cref{tab:params-ja}）。
+値は開発データだけで決めた（\cref{sec:experiments}）。
+
+\begin{table}[tb]
+  \caption{提案手法のパラメータ（全データセット共通）}
+  \label{tab:params-ja}
+  \small\centering
+  \input{sections/params}
+\end{table}

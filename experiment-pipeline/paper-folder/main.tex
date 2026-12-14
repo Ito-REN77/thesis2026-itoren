@@ -24,46 +24,23 @@
 \vgtccategory{Research}
 \vgtcinsertpkg
 
-% ---------------------------------------------------------------- 執筆用マクロ
-% \TODO{...}: 未確定の箇所。投稿前に `grep -n TODO sections/*.tex main.tex` が空になること
-\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: \JP{#1}]}}}
-
-% 実験結果の数値は make_tables.py が tables/numbers.tex に書き出す（手で書かない）。
-% \Res{EurosisFermatVccEx} → \ResEurosisFermatVccEx。未生成なら赤い ?? を出してビルドは通す。
-\IfFileExists{tables/numbers.tex}{\input{tables/numbers.tex}}{}
-\newcommand{\Res}[1]{%
-  \ifcsname Res#1\endcsname\csname Res#1\endcsname
-  \else\textcolor{red}{\textbf{??}}\fi}
-
-% 自動生成の表。無ければ枠だけ出す
-\newcommand{\ResultTable}[1]{%
-  \IfFileExists{tables/results_#1.tex}{\input{tables/results_#1.tex}}%
-  {\fbox{\parbox{0.9\columnwidth}{\centering\textcolor{red}{tables/results\_#1.tex \JP{未生成（make eval tables）}}}}}}
-
-% 図。ファイルが無ければ説明つきの枠を出す
-\newcommand{\Figure}[3]{%
-  \IfFileExists{figures/#1}{\includegraphics[width=#2]{#1}}%
-  {\fbox{\parbox[c][0.25#2]{#2}{\centering\small\textcolor{red}{figures/#1}\\[2pt]\JP{#3}}}}}
-
-% 記法
-\newcommand{\VCC}{\mathrm{VCC}}
-\newcommand{\VCCex}{\mathrm{VCC}_\mathrm{ex}}
-\newcommand{\dnn}{d}
+\input{macros}
 
 % ---------------------------------------------------------------- タイトル
-\title{Light Paths Around Nodes: Edge Bundling via Fermat's Principle}
+\title{Light Paths Around Nodes: Routing and Bundling Edges via Fermat's Principle}
 % TODO: タイトルは仮。共著者（指導教員など）と所属・メールを確定する
 \author{Ren Ito\thanks{e-mail: \TODO{email}}\\ \scriptsize Nihon University}
 \shortauthor{Ren Ito}
 
 \teaser{
   \centering
-  \Figure{teaser.pdf}{\linewidth}{Airlines: Straight / FDEB / KDEEB / Ours（同じ色・線幅・透明度で並べる）}
-  \caption{The airlines graph drawn with straight lines and three bundling methods.
-    Our method routes each edge along a least-time light path through a refractive
-    field induced only by the nodes, so bundles tend to pass between node clusters
-    instead of over them.
-    \TODO{図を作ったら、図から実際に読み取れることだけに書き直す}}
+  \Figure{compare_eurosis.png}{0.82\linewidth}{Eurosis: Straight / Ours / EPB / S-EPB / CUBu / CUBu (paper) / FFTEB / FFTEB (paper)}
+  \caption{The eurosis graph drawn with straight lines, our method and four bundling methods, all
+    with the same line width, color and opacity, and the same extent so that curves leaving the
+    layout are visible.
+    All methods are tuned on another dataset for the goal of their original paper; CUBu and FFTEB
+    are also shown with the settings recommended by their authors.
+    In our drawing, edges wrap around nodes and clusters instead of running over them.}
   \label{fig:teaser}
 }
 
@@ -71,7 +48,7 @@
   \input{sections/abstract}
 }
 
-\keywords{Edge bundling, graph visualization, Fermat's principle, fast marching, Voronoi diagram.}
+\keywords{Edge bundling, edge routing, graph visualization, Fermat's principle, fast marching, Voronoi diagram.}
 
 \begin{document}
 

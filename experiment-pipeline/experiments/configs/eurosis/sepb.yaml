@@ -1,0 +1,8 @@
+# S-EPB（Wallinger et al., CGF 2023）。baselines/sepb.py（原論文 Algorithm 1, 2 どおりの再実装、reports/10）
+# params: airlines で調整した結果、原論文の実験の値 t=2, rho=2 が選ばれた（reports/tuning_sepb.md）
+name: sepb
+role: baseline
+dataset: eurosis.json
+runner: command
+command: python baselines/sepb.py --dataset {dataset} --out {out} --t 2.0 --rho 2.0
+code: [baselines/sepb.py, baselines/epb.py, baselines/common_io.py]

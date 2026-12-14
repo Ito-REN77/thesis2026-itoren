@@ -13,8 +13,27 @@ themselves~\cite{telea2010sbeb,ersoy2011skeleton,hurter2012kdeeb}; CUBu~\cite{va
 makes this real-time on the GPU.
 In all of these, bundles are shaped by the edges, and nodes enter only as endpoints.
 Edge-path bundling~\cite{wallinger2022epb,wallinger2023sepb} instead routes an edge along a
-path in the graph itself to reduce independent-edge ambiguity; it also proposed the
-ink, distortion and ambiguity measures we report as secondary metrics.
+path in the graph itself to reduce independent-edge ambiguity.
+
+\paragraph{Evaluating bundled drawings.}
+Graph drawings are traditionally assessed with aesthetic metrics such as the number of edge
+crossings~\cite{purchase2002metrics}, and crossings at shallow angles are known to hurt
+readability~\cite{huang2008crossing}.
+Bundled drawings are usually compared by ink reduction and
+distortion~\cite{gansner2011mingle,wallinger2022epb}.
+Faithfulness asks whether a drawing represents the underlying graph
+unambiguously~\cite{nguyen2013faithfulness}; building on it, Wallinger et
+al.~\cite{wallinger2022epb} defined the ambiguity of a bundled drawing as the fraction of false
+neighbours that a reader could reach by following nearly parallel or shallowly crossing curves.
+Luo et al.~\cite{luo2012ambiguityfree} proposed an ambiguity-free bundling for the local
+detailed view of an interactive interface.
+More recently, a set of edge-, bundle- and global-level metrics was proposed together with a
+benchmark of 115 datasets~\cite{wallinger2026metrics}, and a qualitative study found that people
+prefer bundled drawings but follow false connections in tightly bundled
+ones~\cite{wallinger2025perceive}.
+Most of these measures concern how edges relate to each other or to their straight-line drawing;
+our metric (\cref{sec:metric}) instead counts the territories of unrelated nodes that an edge
+passes through, and we report it alongside ink, distortion and ambiguity.
 
 \paragraph{Edge routing around nodes.}
 Edge routing draws edges as curves that avoid node obstacles.
@@ -27,4 +46,24 @@ layout and bundles them by updating edge weights along shared routes.
 Like these methods we use the nodes to decide routes, but we neither build a discrete
 routing graph nor treat nodes as hard obstacles: the nodes define a smooth cost field
 and each edge is its continuous least-time path.
-\TODO{物理アナロジー（重力・屈折・光線）を使った先行研究があれば DOI で確認して追加する}
+
+\paragraph{Gravitational lensing and lenses in visualization.}
+Our field is borrowed from gravitational lensing.
+In the weak-field limit, a mass acts on light like a medium whose refractive index exceeds one
+by an amount proportional to $1/r$, and the images of a lensed source are the stationary points
+of the light travel time, i.e.\ they follow Fermat's
+principle~\cite{schneider1992lenses,blandford1986fermat,perlick2004lensing}.
+\Cref{eq:field} starts from this $1/r$ form for every node, softens it at the node and screens it
+beyond a length $R$.
+With the screening length selected in our experiments (\cref{tab:params}), the field is
+effectively short-ranged, so the analogy lies in the variational principle, not in the shape of
+the potential.
+A lens produces one image for every stationary point, including saddles and
+maxima~\cite{blandford1986fermat}; we draw only the global minimum, so each edge has exactly one
+curve.
+In visualization, a lens usually denotes an interactive tool that alters a region of the
+view~\cite{tominski2017lenses}.
+EdgeLens~\cite{wong2003edgelens} is the closest such tool: it bends edges away from a focus point
+so that nodes there are no longer covered.
+Our method applies a similar idea to every node at once, as a static drawing without
+interaction.
