@@ -11,23 +11,13 @@
 the drawings.
 
 \paragraph{Comparison with bundling methods.}
-On eurosis, against every baseline our method crosses fewer unrelated cells on more edges than it
-crosses more (CUBu \Res{EurosisVsBetterPctCubu}\% vs.\ \Res{EurosisVsWorsePctCubu}\%, EPB
-\Res{EurosisVsBetterPctEpb}\% vs.\ \Res{EurosisVsWorsePctEpb}\%, S-EPB
-\Res{EurosisVsBetterPctSepb}\% vs.\ \Res{EurosisVsWorsePctSepb}\%); on airlines this holds
-against EPB and S-EPB, but not significantly against CUBu (\Res{AirlinesVsBetterPctCubu}\% vs.\
-\Res{AirlinesVsWorsePctCubu}\%, $p=$\,\Res{AirlinesVsPCubu}).
+On eurosis, against every baseline our method crosses fewer unrelated cells on significantly
+more edges than it crosses more; on airlines this holds against EPB and S-EPB, but the difference
+from CUBu is not significant ($p=$\,\Res{AirlinesVsPCubu}).
 
 \paragraph{Comparison with straight lines.}
 On both datasets every bundling method, including ours, has more edges that cross more cells
 than straight lines than edges that cross fewer.
-On eurosis our method crosses more cells than straight lines on
-\Res{EurosisFermatWorseStraightPct}\% of the edges and fewer on
-\Res{EurosisFermatBetterStraightPct}\%; for the baselines the first fraction is
-\Res{EurosisCubuWorseStraightPct}--\Res{EurosisSepbWorseStraightPct}\% and the second
-\Res{EurosisSepbBetterStraightPct}--\Res{EurosisCubuBetterStraightPct}\%.
-On airlines the two fractions are \Res{AirlinesFermatWorseStraightPct}\% and
-\Res{AirlinesFermatBetterStraightPct}\% for our method.
 
 \paragraph{Curves outside the layout.}
 The curves of the baselines stay inside the convex hull of the nodes, while

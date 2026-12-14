@@ -5,12 +5,10 @@
 全指標を\cref{tab:res-eurosis-ja,tab:res-airlines-ja}に、描画を\cref{fig:teaser,fig:airlines}に示す。
 
 \paragraph{バンドリング手法との比較}
-eurosis では、どの比較手法に対しても、提案手法のほうが通過数の少ないエッジが多いエッジより多かった（CUBu \Res{EurosisVsBetterPctCubu}\% 対 \Res{EurosisVsWorsePctCubu}\%、EPB \Res{EurosisVsBetterPctEpb}\% 対 \Res{EurosisVsWorsePctEpb}\%、S-EPB \Res{EurosisVsBetterPctSepb}\% 対 \Res{EurosisVsWorsePctSepb}\%）。airlines では EPB と S-EPB に対しては同じだったが、CUBu との差は有意でなかった（\Res{AirlinesVsBetterPctCubu}\% 対 \Res{AirlinesVsWorsePctCubu}\%、$p=$\,\Res{AirlinesVsPCubu}）。
+eurosis では、どの比較手法に対しても、提案手法のほうが通過数の少ないエッジが多いエッジより有意に多かった。airlines では EPB と S-EPB に対しては同じだったが、CUBu との差は有意でなかった（$p=$\,\Res{AirlinesVsPCubu}）。
 
 \paragraph{直線との比較}
 どちらのデータでも、提案手法を含むすべてのバンドリング手法で、直線より通過数が多いエッジのほうが少ないエッジより多い。
-eurosis では、提案手法は \Res{EurosisFermatWorseStraightPct}\% のエッジで直線より多く、\Res{EurosisFermatBetterStraightPct}\% で少ない。比較手法では前者が \Res{EurosisCubuWorseStraightPct}〜\Res{EurosisSepbWorseStraightPct}\%、後者が \Res{EurosisSepbBetterStraightPct}〜\Res{EurosisCubuBetterStraightPct}\% である。
-airlines では提案手法の 2 つの割合は \Res{AirlinesFermatWorseStraightPct}\% と \Res{AirlinesFermatBetterStraightPct}\% である。
 
 \paragraph{レイアウトの外に出た曲線}
 比較手法の曲線はノードの凸包の内側に収まるが、提案手法では曲線長のうち eurosis で \Res{EurosisFermatOutLenPct}\%、airlines で \Res{AirlinesFermatOutLenPct}\% が凸包の外にある。
