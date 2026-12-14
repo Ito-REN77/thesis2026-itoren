@@ -9,10 +9,7 @@ eurosis は提案手法が狙うクラスタ構造の強いデータで、Louvai
 \paragraph{比較手法}
 直線と、3 つのバンドリング手法と比べる。画像ベースの CUBu~\cite{vanderzwan2016cubu}、グラフベースの edge-path bundling（EPB）~\cite{wallinger2022epb} と、グラフスパナを使ったその高速版 S-EPB~\cite{wallinger2023sepb} である。
 いずれも著者のコードで動かした。EPB と S-EPB は Python のコード~\cite{wallinger2021epbcode}、CUBu は CUDA のコード~\cite{telea2026cubucode}に、対話画面の代わりのコマンドラインの起動部分を足して使った。
-各手法は airlines 上で Ink Reduction が最大になるように調整した。EPB と S-EPB では、曖昧さが既定値より高くならない設定だけを候補にした。
-曲線がノードの外接矩形から長辺の 25\% を超えてはみ出す設定は除いた。
-試行は CUBu が \Tune{CubuTrials} 通り、EPB が \Tune{EpbTrials} 通り、S-EPB が \Tune{SepbTrials} 通り、提案手法が \Tune{FermatTrials} 通りである。
-提案手法では $m=\Tune{FermatRgRel}\,\dnn$、$\varepsilon=\Tune{FermatEpsRel}\,\dnn$、$R=\Tune{FermatScreenRel}\,\dnn$ が選ばれた。$h=0.25\,\dnn$、平滑化 8 回・係数 0.25 は固定した。
+各手法は airlines 上で Ink Reduction が最大になるように調整した。提案手法では $m=\Tune{FermatRgRel}\,\dnn$、$\varepsilon=\Tune{FermatEpsRel}\,\dnn$、$R=\Tune{FermatScreenRel}\,\dnn$、$h=0.25\,\dnn$ とした。
 
 \paragraph{指標と検定}
 主指標は $\VCC$（\cref{eq:vccex}）である。
