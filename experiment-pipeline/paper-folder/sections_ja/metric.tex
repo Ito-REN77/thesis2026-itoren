@@ -16,14 +16,15 @@
 \end{equation}
 をエッジごとに数える（\cref{fig:vcc}）。
 
-\begin{figure}[tb]
+\begin{figure*}[tb]
   \centering
-  \includegraphics[width=\columnwidth]{figures/vcc_example}
-  \caption{eurosis の 1 本のエッジ（赤）の $\VCC$。青はほかのエッジ、灰色はボロノイ領域である。
-    塗った領域は、このエッジが通過した、端点以外のノードの領域である。
-    エッジは束の中を走る例として選んだ。全エッジでの結果は\cref{sec:results}に示す。}
+  \includegraphics[width=\textwidth]{figures/vcc_map_eurosis}
+  \caption{eurosis のボロノイ領域。各ノード $v$ の領域を、$v$ に接続していないエッジのうちその領域を通過したものの本数 $c(v)$ で塗った（対数目盛り）。
+    全ノードについての $c(v)$ の和は、\cref{tab:res-eurosis-ja}の $\VCC$ の総数である。
+    上: 全体。中と下: 領域 A と B（数字はその範囲の $c(v)$ の和）。
+    A は最も良い比較手法と比べて提案手法の通過が最も少ない所、B は最も多い所である。}
   \label{fig:vcc}
-\end{figure}
+\end{figure*}
 長いエッジでは、どう描いても避けられない通過がある。ただしその分は両端点だけで決まり、どの手法でも同じなので、エッジごとに手法を比べるときには打ち消し合う。
 
 \paragraph{膨らみの対照}
