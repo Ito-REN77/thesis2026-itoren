@@ -3,6 +3,7 @@
 
     python experiments/make_vcc_map_ours.py [--dataset eurosis]   # → <PAPER_DIR>/figures/vcc_map_ours_<dataset>.pdf / .png
 
+上の枠と下の拡大図は 2 本の線で結ぶ。
 拡大する枠（規則で決める）: 提案手法で c(v) が最大のノードを中心に、一辺 ZOOM_D·d の正方形。
 通過の判定と多角形は make_vcc_map.py と同じ関数を使う。
 """
@@ -18,7 +19,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection, PolyCollection
 from matplotlib.colors import LogNorm
-from matplotlib.patches import Rectangle
+from matplotlib.patches import ConnectionPatch, Rectangle
 import numpy as np
 from scipy.spatial import Delaunay, cKDTree
 
@@ -79,6 +80,11 @@ def main() -> int:
         ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
         for sp in ax.spines.values():
             sp.set_linewidth(0.4)
+    # 上の枠の下の 2 角と、下の拡大図の上の 2 角を線で結ぶ（2026-12-15、伊藤の指示）
+    for xa, xb in ((zb[0][0], 0.0), (zb[1][0], 1.0)):
+        fig.add_artist(ConnectionPatch(xyA=(xa, zb[0][1]), coordsA=ax1.transData,
+                                       xyB=(xb, 1.0), coordsB=ax2.transAxes,
+                                       lw=0.5, color="k", zorder=6))
     cax = fig.add_axes([0.2, 0.045, 0.6, 0.018])
     cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax, orientation="horizontal")
     cb.set_label("$c(v)$", fontsize=6, labelpad=1)
