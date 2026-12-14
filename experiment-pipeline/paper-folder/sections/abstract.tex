@@ -2,8 +2,8 @@
 Edge bundling reduces clutter in node-link diagrams, but bundles frequently run across
 dense groups of nodes they are not connected to, which makes it hard to tell whether an
 edge ends at a node or merely passes it.
-We propose an edge bundling method, inspired by gravitational lensing, that keeps bundles out of
-unrelated clusters.
+We propose an edge bundling method, inspired by gravitational lensing, that steers bundles
+around unrelated clusters.
 The nodes induce a refractive-index field, and each edge is drawn as the least-time
 light path between its endpoints in that field, computed with the fast marching method.
 The field is built from the nodes alone, without any edge--edge attraction.
