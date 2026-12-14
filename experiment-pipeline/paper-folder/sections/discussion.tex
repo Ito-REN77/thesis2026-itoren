@@ -3,7 +3,7 @@
 % 日本語版 sections_ja/discussion.tex も合わせて直す
 
 \paragraph{What the results support.}
-On the clustered eurosis, with every method tuned for ink reduction, our method made
+On the clustered eurosis, our method made
 fewer edges pass through unrelated nodes than any baseline.
 On airlines this held against EPB and S-EPB but not against CUBu.
 The results do not show that our method intrudes less than an unbundled drawing.
@@ -18,14 +18,14 @@ This advice rests on one clustered dataset.
 Our field has no term that pulls edges together, so edges merge only where they share a cheap
 corridor, and ink reduction stays below that of the baselines.
 We regard this as the intended trade-off.
-The ink-tuned setting turns nodes into strong, short-range obstacles, and edges visibly wrap
+With the parameters we used, nodes act as strong, short-range obstacles, and edges visibly wrap
 around nodes and clusters (\cref{fig:teaser}).
 
 \paragraph{Metric.}
 $\VCC$ and our method share one idea, that edges should keep away from unrelated clusters, so a
 low $\VCC$ is expected by construction and our win on it is not independent evidence of
 readability.
-We limited this circularity by never using $\VCC$ to choose parameters and by reporting the measures on which we lose: ink reduction, ambiguity, and
+We therefore also report the measures on which we lose: ink reduction, ambiguity, and
 straight lines.
 Whether fewer crossed cells actually helps readers tell where edges end remains to be shown in a
 user study.
@@ -54,8 +54,8 @@ for S-EPB on the same CPU and \Res{EurosisCubuTimeSec}\,s for CUBu on a GPU.
 We routed edges as least-time light paths through a refractive field induced by the nodes alone,
 and measured intrusion into unrelated nodes with the number of crossed Voronoi cells, checked
 against a bulging control.
-With every method tuned for ink reduction, our method made fewer edges cross
-unrelated cells than CUBu, EPB and S-EPB on eurosis, while saving less ink, making more nodes
+On eurosis, our method made fewer edges cross
+unrelated cells than CUBu, EPB and S-EPB, while saving less ink, making more nodes
 appear falsely connected, and, like all baselines, making more edges worse than straight lines
 than better.
 For clustered graphs in which edges should not appear to pass through unrelated nodes, we
