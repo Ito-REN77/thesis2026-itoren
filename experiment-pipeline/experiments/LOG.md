@@ -145,3 +145,7 @@
 - 2026-12-14T20:30:00.289839+00:00 OK   eurosis-fermat-0297914c90 (40s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\fermat.yaml
 - EVAL OK airlines (4 methods) → airlines-fa827d992e
 - EVAL OK eurosis (4 methods) → eurosis-2de8340400
+- 2026-12-14T22:13:16.689031+00:00 OK   airlines-fermat-06bc2ee7f0 (7s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\fermat.yaml
+- 2026-12-14T22:13:23.559689+00:00 OK   eurosis-fermat-2792d74cd5 (20s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\fermat.yaml
+- EVAL OK airlines (4 methods) → airlines-45b03e4886
+- EVAL OK eurosis (4 methods) → eurosis-9d0e12c589

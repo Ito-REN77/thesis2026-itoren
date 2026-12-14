@@ -47,8 +47,7 @@ class Tee(io.TextIOBase):
 
 def run_fermat_grid(cfg: dict, dataset: Path, out: Path) -> None:
     sys.path.insert(0, str(CODE_DIR))
-    from gravity_lens_eb import load_dataset, save_result
-    from fermat_grid_eb import run_bundling
+    from fermat_grid_eb import load_dataset, run_bundling, save_result
     _, pos, src, tgt = load_dataset(str(dataset))
     # workers は速度だけに効くので params（= exp_id の材料）には入れない
     workers = cfg.get("workers", max(1, (os.cpu_count() or 2) - 1))

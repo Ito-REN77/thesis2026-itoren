@@ -102,8 +102,7 @@ GRID7 = {
     "fermat": {"rg_rel": [32.0, 64.0, 128.0], "screen_rel": [0.15, 0.2, 0.25], "eps_rel": [0.2, 0.3]},
 }
 # fermat の固定パラメータ（調整しない）
-FERMAT_FIXED = {"grid_rel": 0.25, "rg_mode": "uniform", "exclusion": True, "exclusion_hops": 0,
-                "margin_rel": 1.0, "min_margin_rel": 0.0, "n_samples": 100,  # 最低値 8d は 2026-12-15 になくした（reports/18）
+FERMAT_FIXED = {"grid_rel": 0.25, "margin_rel": 1.0, "n_samples": 100,  # 最低値 8d は 2026-12-15 になくした（reports/18）。使わない引数も消した（reports/19）
                 "smooth_iters": 8, "smooth_lambda": 0.25}
 COMMAND = {
     "fdeb": "python baselines/fdeb.py --dataset {dataset} --out {out} --K {K} --S0 {S0} --threshold {threshold}",
@@ -167,8 +166,7 @@ def run_trial(method: str, params: dict, tmpdir: str, dataset: str,
     try:
         if method == "fermat":
             sys.path.insert(0, str(CODE_DIR))
-            from gravity_lens_eb import load_dataset, save_result
-            from fermat_grid_eb import run_bundling
+            from fermat_grid_eb import load_dataset, run_bundling, save_result
             _, pos, src, tgt = load_dataset(str(CODE_DIR / f"{dataset}.json"))
             P = run_bundling(pos, src, tgt, workers=max(1, (os.cpu_count() or 2) - 1),
                              verbose=False, **FERMAT_FIXED, **params)

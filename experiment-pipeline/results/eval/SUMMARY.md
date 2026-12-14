@@ -2,7 +2,7 @@
 
 ## airlines
 
-評価フォルダ: `results/eval/airlines-fa827d992e`
+評価フォルダ: `results/eval/airlines-45b03e4886`
 
 | 手法 | role | Ink↑ | Dist↓ | Overlap↓ | Amb δ1↓ | Amb δ2↓ | VCC↓（平均） | 直線より悪いエッジ | 直線より良いエッジ | Bulge | 膨らみに勝つ | p(vs直線, 符号検定) | 凸包外の長さ | 下界違反（確認用） |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -22,7 +22,7 @@
 
 ## eurosis
 
-評価フォルダ: `results/eval/eurosis-2de8340400`
+評価フォルダ: `results/eval/eurosis-9d0e12c589`
 
 | 手法 | role | Ink↑ | Dist↓ | Overlap↓ | Amb δ1↓ | Amb δ2↓ | VCC↓（平均） | 直線より悪いエッジ | 直線より良いエッジ | Bulge | 膨らみに勝つ | p(vs直線, 符号検定) | 凸包外の長さ | 下界違反（確認用） |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

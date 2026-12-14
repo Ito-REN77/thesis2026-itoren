@@ -22,3 +22,4 @@
 | 16 | [16_exact_vcc.md](16_exact_vcc.md) | 伊藤のコメントに対応し（惑星のたとえ、迂回の条件、変数の説明、ルーティングの段落とパラメータ表の移動）、通過数を標本化せず正確に数え、ドロネー下界をやめた | （review3 の PR） |
 | 17 | [17_official_baselines.md](17_official_baselines.md) | 比較手法を著者の公式の実装（EPB・S-EPB は OSF の Python、CUBu は GitHub の CUDA）に替え、FFTEB を外し、検定を符号検定（順序尺度）にして本文を書き直した | （official-baselines の PR） |
 | 18 | [18_rectangle_and_figures.md](18_rectangle_and_figures.md) | 長方形の最低値 8d をなくして走らせ直し（調整し直しても同じ組）、R=2d の試し、VCC の図（提案手法の c(v)）、表の VCC を総数に、テスト用データの候補 | （official-baselines の PR） |
+| 19 | [19_tidy_fermat_code.md](19_tidy_fermat_code.md) | fermat_grid_eb.py を論文の手法に要る部分だけにして 1 ファイルで完結させ、出力が整理前と同一であることを確かめた | （official-baselines の PR） |
