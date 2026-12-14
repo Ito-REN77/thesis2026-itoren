@@ -12,10 +12,9 @@ eurosis では、どの比較手法に対しても、提案手法のほうが通
 eurosis では、提案手法は \Res{EurosisFermatWorseStraightPct}\% のエッジで直線より多く、\Res{EurosisFermatBetterStraightPct}\% で少ない。比較手法では前者が \Res{EurosisCubuWorseStraightPct}〜\Res{EurosisSepbWorseStraightPct}\%、後者が \Res{EurosisSepbBetterStraightPct}〜\Res{EurosisCubuBetterStraightPct}\% である。
 airlines では提案手法の 2 つの割合は \Res{AirlinesFermatWorseStraightPct}\% と \Res{AirlinesFermatBetterStraightPct}\% である。
 
-\paragraph{妥当性の確認}
-提案手法の通過の総数はどちらのデータでも膨らみの対照より少ないので、結果はエッジを外へ曲げただけでは説明できない。
-EPB と S-EPB はどちらのデータでも対照に勝たず、CUBu は airlines でだけ勝った。
-提案手法の曲線は比較手法より凸包の外に出る（曲線長のうち eurosis で \Res{EurosisFermatOutLenPct}\%、airlines で \Res{AirlinesFermatOutLenPct}\%。比較手法は 0）。airlines での結果の一部は、レイアウトの外側を回したエッジによるのかもしれない。
+\paragraph{レイアウトの外に出た曲線}
+比較手法の曲線はノードの凸包の内側に収まるが、提案手法では曲線長のうち eurosis で \Res{EurosisFermatOutLenPct}\%、airlines で \Res{AirlinesFermatOutLenPct}\% が凸包の外にある。
+eurosis ではこの割合は小さいが、airlines での結果の一部は、レイアウトの外側を回したエッジによるのかもしれない。
 
 \paragraph{インクと曖昧さ}
 節約できるインクは、eurosis（提案手法 \Res{EurosisFermatInk}、比較手法 \Res{EurosisSepbInk}〜\Res{EurosisCubuInk}）でも airlines でも提案手法が最も少ない。

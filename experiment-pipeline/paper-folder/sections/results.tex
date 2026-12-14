@@ -29,13 +29,11 @@ On eurosis our method crosses more cells than straight lines on
 On airlines the two fractions are \Res{AirlinesFermatWorseStraightPct}\% and
 \Res{AirlinesFermatBetterStraightPct}\% for our method.
 
-\paragraph{Validity checks.}
-Our method crosses fewer cells in total than its bulging control on both datasets, so the result is not
-explained by bending edges outward alone.
-EPB and S-EPB do not beat their controls on either dataset, and CUBu only on airlines.
-Our curves leave the convex hull more than those of the baselines
-(\Res{EurosisFermatOutLenPct}\% of their length on eurosis and \Res{AirlinesFermatOutLenPct}\% on
-airlines, none for the baselines), so part of our result on airlines may come from edges routed
+\paragraph{Curves outside the layout.}
+The curves of the baselines stay inside the convex hull of the nodes, while
+\Res{EurosisFermatOutLenPct}\% of our curve length lies outside it on eurosis and
+\Res{AirlinesFermatOutLenPct}\% on airlines.
+On eurosis this fraction is small, but part of our result on airlines may come from edges routed
 around the layout.
 
 \paragraph{Ink and ambiguity.}

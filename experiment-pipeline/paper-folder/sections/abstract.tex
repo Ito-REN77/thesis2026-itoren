@@ -8,8 +8,7 @@ The nodes induce a refractive-index field, and each edge is drawn as the least-t
 light path between its endpoints in that field, computed with the fast marching method.
 The field is built from the nodes alone, without any edge--edge attraction.
 To measure how much a drawing intrudes on unrelated nodes, we count
-the Voronoi cells of non-incident nodes that each edge crosses ($\VCC$), and compare against a
-control that only bulges edges outward.
+the Voronoi cells of non-incident nodes that each edge crosses ($\VCC$).
 On a clustered dataset, our method crossed fewer unrelated cells than CUBu, edge-path bundling
 and S-EPB on more edges than it crossed more, with many edges tied.
 It saves less ink, makes more nodes appear falsely connected, and, like all baselines, makes more

@@ -31,8 +31,8 @@ Whether fewer crossed cells actually helps readers tell where edges end remains 
 user study.
 $\VCC$ counts cells of unrelated nodes but not how deep a curve enters them or how close it
 passes to a node.
-It is also lower for curves that leave the convex hull, which is why we only credit improvements
-that beat the bulging control, and why we report the curve length outside the hull.
+It is also lower for curves that leave the convex hull, which is why we report the curve length
+outside the hull.
 $\VCC$ complements the ambiguity of edge-path bundling~\cite{wallinger2022epb}: that measure
 asks which nodes appear connected through other edges, ours asks which nodes an edge appears to
 pass through.
@@ -52,8 +52,7 @@ for S-EPB on the same CPU and \Res{EurosisCubuTimeSec}\,s for CUBu on a GPU.
 \section{Conclusion}
 \label{sec:conclusion}
 We routed edges as least-time light paths through a refractive field induced by the nodes alone,
-and measured intrusion into unrelated nodes with the number of crossed Voronoi cells, checked
-against a bulging control.
+and measured intrusion into unrelated nodes with the number of crossed Voronoi cells.
 On eurosis, our method made fewer edges cross
 unrelated cells than CUBu, EPB and S-EPB, while saving less ink, making more nodes
 appear falsely connected, and, like all baselines, making more edges worse than straight lines

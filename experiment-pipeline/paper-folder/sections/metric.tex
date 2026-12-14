@@ -31,14 +31,8 @@ for every edge (\cref{fig:vcc}).
 Part of this count cannot be avoided by any drawing of a long edge, but that part depends only on
 the endpoints and is the same for every method, so it cancels in the per-edge comparisons.
 
-\paragraph{Bulging control.}
+\paragraph{Curves outside the layout.}
 Bending edges outward lowers $\VCC$ even without avoiding any node: the cells of nodes on the
 outer boundary of the layout extend without limit, so a curve outside the layout crosses few
 cells.
-To tell whether a low $\VCC$ comes from avoiding nodes or only from bending outward, we build a
-bulging control for each method.
-In the control, every edge is bent toward the outside of the layout without using the node
-positions, by an amount chosen so that its distortion equals that of the method.
-The control is thus bent as much as the method but does not avoid nodes.
-We conclude that a method avoids nodes only if its $\sum\VCC$ is lower than that of its control.
-We also report the fraction of curve length outside the convex hull.
+We therefore also report the fraction of curve length outside the convex hull of the nodes.
