@@ -17,7 +17,7 @@ eurosis ではこの割合は小さいが、airlines での結果の一部は、
 \paragraph{インクと曖昧さ}
 節約できるインクは、eurosis（提案手法 \Res{EurosisFermatInk}、比較手法 \Res{EurosisSepbInk}〜\Res{EurosisCubuInk}）でも airlines でも提案手法が最も少ない。
 曖昧さはどちらのデータでも提案手法が最も高い（eurosis で \Res{EurosisFermatAmbOne}、比較手法は \Res{EurosisSepbAmbOne}〜\Res{EurosisEpbAmbOne}）。
-通り道を共有するエッジはほぼ平行に走るので、この指標では偽のつながりの候補として数えられる。
+提案手法では、あるノードのエッジがほかのノードのエッジと同じ通り道をほぼ平行に走るので、隣接していないノードがつながって見える。
 
 \begin{table}[tb]
   \caption{eurosis の結果。Ink: Ink Reduction（大きいほど良い）、Dist.: 歪み（曲線長と直線長の比）、Amb.: 曖昧さ（この 2 つは小さいほど良い）、$\sum\VCC$: 式 (\ref{eq:vccex}) の $\VCC$ を全エッジについて足したもの（手法の比較はエッジごとに本文で行う）、Out: 曲線長のうちノードの凸包の外にある割合。}
