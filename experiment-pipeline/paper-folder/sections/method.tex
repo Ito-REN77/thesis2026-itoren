@@ -64,8 +64,10 @@ cluster that the straight line crosses.
 We instead compute the fastest path among all paths on a grid, so the result does not depend
 on a starting curve and may pass a cluster on either side.
 \begin{enumerate}
-  \item The field $n$ of \cref{eq:field} is rasterized once on a global grid of cell
-    width $h$ by depositing node masses with cloud-in-cell and convolving with $K$ via FFT.
+  \item The field $n$ of \cref{eq:field} is computed once on a global grid of cell width $h$.
+    Each node's mass is split among the four nearest grid cells in proportion to its
+    closeness to them, and the sum of $K$ over all nodes is then obtained for every cell at
+    once by a convolution computed with the FFT.
   \item For each edge we cut out an axis-aligned window around the segment
     $\overline{q_sq_t}$, enlarged on every side by
     $\max(\mu\lVert q_t-q_s\rVert,\ \mu_0\dnn)$ so that detours fit, and subtract the
