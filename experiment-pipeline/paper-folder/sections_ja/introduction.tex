@@ -19,5 +19,5 @@ Wallinger ら~\cite{wallinger2022epb}は曖昧さを束ねた描画の中心的�
 \begin{itemize}
   \item ノードだけから屈折率の場を作り、各エッジをその場の中の最小時間経路として Fast Marching 法~\cite{sethian1996fmm}で求める、エッジバンドリング手法（\cref{sec:method}）
   \item エッジが無関係なノードのボロノイ領域をいくつ通過するか（どのノードの上を通って見えるか）を数える指標と、ノードを避けたことと単に外へ膨らんだことを区別する対照描画（\cref{sec:metric}）
-  \item 定評のある 3 つのバンドリング手法との比較。各手法はそれぞれの原論文の目標で調整した。提案手法が負けた場合も含めて報告する（\cref{sec:experiments,sec:results}）
+  \item 定評のある 3 つのバンドリング手法との比較。各手法は Ink Reduction で調整した（\cref{sec:experiments,sec:results}）
 \end{itemize}

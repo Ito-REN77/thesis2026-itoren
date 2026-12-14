@@ -3,15 +3,16 @@
 % 日本語版 sections_ja/discussion.tex も合わせて直す
 
 \paragraph{What the results support.}
-On the clustered eurosis, with every method tuned for the goal of its own paper, our method made
+On the clustered eurosis, with every method tuned for ink reduction, our method made
 fewer edges pass through unrelated nodes than any baseline.
 On airlines this held against EPB and S-EPB but not against CUBu.
 The results do not show that our method intrudes less than an unbundled drawing.
 
 \paragraph{When to use our method.}
-For clustered graphs, we recommend our method when it matters whether an edge ends at a node or
-only passes it, and saving ink and ambiguity matter less.
-This recommendation rests on one clustered dataset.
+Our method suits clustered graphs in which readers need to tell whether an edge ends at a node
+or only passes it.
+When saving ink or low ambiguity comes first, the baselines are the better choice.
+This advice rests on one clustered dataset.
 
 \paragraph{Fewer intrusions, less ink saved.}
 Our field has no term that pulls edges together, so edges merge only where they share a cheap
@@ -53,7 +54,7 @@ for S-EPB on the same CPU and \Res{EurosisCubuTimeSec}\,s for CUBu on a GPU.
 We routed edges as least-time light paths through a refractive field induced by the nodes alone,
 and measured intrusion into unrelated nodes with the number of crossed Voronoi cells, checked
 against a bulging control.
-With every method tuned for the goal of its own paper, our method made fewer edges cross
+With every method tuned for ink reduction, our method made fewer edges cross
 unrelated cells than CUBu, EPB and S-EPB on eurosis, while saving less ink, making more nodes
 appear falsely connected, and, like all baselines, making more edges worse than straight lines
 than better.

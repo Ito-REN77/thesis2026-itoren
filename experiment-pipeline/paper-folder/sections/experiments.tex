@@ -22,9 +22,8 @@ We ran the authors' code: the Python code of EPB and S-EPB~\cite{wallinger2021ep
 CUDA code of CUBu~\cite{telea2026cubucode} with a command-line driver added in place of its
 interactive interface.
 FFTEB~\cite{lhuillier2017ffteb} was left out because its code is no longer available.
-Each method was tuned on airlines for the goal of its own paper: maximum ink reduction for CUBu
-and our method, and for EPB and S-EPB maximum ink reduction without higher ambiguity than their
-default parameters.
+Each method was tuned on airlines for maximum ink reduction; for EPB and S-EPB, only settings
+with no higher ambiguity than their default parameters were allowed.
 Settings whose curves extend beyond the bounding box of the nodes by more than 25\% of its longer
 side were excluded.
 We tried \Tune{CubuTrials} settings for CUBu, \Tune{EpbTrials} for EPB, \Tune{SepbTrials} for
