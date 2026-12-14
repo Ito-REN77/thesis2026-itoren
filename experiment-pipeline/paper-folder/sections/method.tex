@@ -68,13 +68,13 @@ on a starting curve and may pass a cluster on either side.
     Each node's mass is split among the four nearest grid cells in proportion to its
     closeness to them, and the sum of $K$ over all nodes is then obtained for every cell at
     once by a convolution computed with the FFT.
-  \item For each edge we cut out an axis-aligned window around the segment
-    $\overline{q_sq_t}$, enlarged on every side by
-    $\max(\mu\lVert q_t-q_s\rVert,\ \mu_0\dnn)$ so that detours fit, and subtract the
-    endpoint terms analytically to obtain $n_{st}$.
-    Cells where $n_{st}<1$ remains due to the mismatch between the gridded and exact
-    values of $K$ are reset to $1$.
-  \item In the window, the fast marching method~\cite{sethian1996fmm} computes the
+  \item For each edge, the computation is limited to a rectangle: the axis-parallel rectangle
+    with $q_s$ and $q_t$ as opposite corners, enlarged on every side by
+    $\max(\mu\lVert q_t-q_s\rVert,\ \mu_0\dnn)$ so that the path can go around clusters.
+    In this rectangle we subtract the terms of $q_s$ and $q_t$ from $n$ to obtain $n_{st}$.
+    Because the sum on the grid is not exact, a few cells can end up with $n_{st}<1$; we set
+    them to $1$.
+  \item In this rectangle, the fast marching method~\cite{sethian1996fmm} computes the
     travel time $T$ from $q_s$ with speed $1/n_{st}$, i.e.\ it solves
     $\lVert\nabla T\rVert = n_{st}$.
     The path is recovered by descending $\nabla T$ from $q_t$ back to $q_s$.

@@ -29,7 +29,7 @@ $\VCC$ は edge-path bundling~\cite{wallinger2022epb}の曖昧さを補うもの
 \paragraph{限界}
 エッジ同士は独立ではないので、$p$ 値はエッジ単位の比較の確かさを過大に見せる。
 評価したデータセットは 2 つだけである。
-経路が最も速いと言えるのはグリッドの解像度の範囲までであり、各エッジについて窓の中で Fast Marching を 1 回解く必要がある。eurosis の描画には、デスクトップ CPU の \Res{EurosisFermatWorkers} プロセスで \Res{EurosisFermatTimeSec} 秒かかった（同じ CPU で S-EPB は \Res{EurosisSepbTimeSec} 秒、GPU で CUBu は \Res{EurosisCubuTimeSec} 秒）。
+経路が最も速いと言えるのはグリッドの解像度の範囲までであり、各エッジについてその長方形の中で Fast Marching を 1 回解く必要がある。eurosis の描画には、デスクトップ CPU の \Res{EurosisFermatWorkers} プロセスで \Res{EurosisFermatTimeSec} 秒かかった（同じ CPU で S-EPB は \Res{EurosisSepbTimeSec} 秒、GPU で CUBu は \Res{EurosisCubuTimeSec} 秒）。
 
 \section{おわりに}
 \label{sec:conclusion}
