@@ -19,3 +19,4 @@
 | 12 | [12_epb_ambiguity.md](12_epb_ambiguity.md) | EPB の曖昧さを著者の実装どおりに実装し（著者の値を再現）、EPB・S-EPB の調整基準をそれに替えた。関連研究に評価手法の段落を足した | （review-fixes の PR） |
 | 13 | [13_review2_fixes.md](13_review2_fixes.md) | 二回目のレビューの指摘（循環、位置づけと題名、Ink 比較の言いすぎ、下界違反の診断、CUBu の忠実さ、表の見出しなど）を直した | （review2 の PR） |
 | 14 | [14_dedup_edges.md](14_dedup_edges.md) | 両方向に重複して載っていたエッジを 1 本にまとめ、調整・本番・評価・トレードオフ・本文をすべてやり直した | （dedup-edges の PR） |
+| 15 | [15_refs_ja.md](15_refs_ja.md) | 引用文献 27 本の日本語要約の一覧（書誌・要旨の訳・本論文での使い方）を作り、30 本すべての実在を Crossref で確かめた | （refs-ja の PR） |
