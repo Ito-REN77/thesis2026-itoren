@@ -3,9 +3,11 @@ eurosis の 1 本のエッジについて、直線と提案手法の曲線が通
 
     python experiments/make_vcc_figure.py        # → <PAPER_DIR>/figures/vcc_example.pdf / .png
 
-例のエッジの選び方（結果を見て選び直さないよう、規則で決める）:
-  直線の VCC が全エッジの中央値に等しく、提案手法の VCC が直線より小さいエッジのうち、
-  提案手法の VCC がその中の中央値に等しいもの。複数あれば最も短いもの。
+例のエッジの選び方（2026-12-15、伊藤の指示「束になってるやつ」）:
+  提案手法の VCC が直線より小さいエッジのうち、曲線の中ほどに沿って走る他のエッジの数（束の太さ）が
+  多い 8 本を描いて見比べ、束に合流する様子が最もよく見えるものを目で選んだ（EDGE）。
+  代表的な例ではない。全エッジでの比較は本文 6 節。
+  前の版は「直線の VCC が中央値」の規則で選んだエッジ 495（4 → 3）だった。
 """
 from __future__ import annotations
 
@@ -17,6 +19,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
+from matplotlib.collections import LineCollection
 import numpy as np
 from scipy.spatial import Delaunay, Voronoi, cKDTree
 
@@ -27,6 +30,7 @@ import evaluate as ev  # noqa: E402
 
 DATASET = "eurosis"
 RUN = "eurosis-fermat-8ffd04ea49"     # 論文の提案手法の run（results/eval/eurosis-a214f70fcc と同じ）
+EDGE = 2038                          # 例のエッジ（データセットでの順番）
 
 
 def crossed_cells(P, tree, path, s, t, step):
@@ -53,12 +57,7 @@ def main() -> int:
     c_str = ev.voronoi_crossing_counts_exact(P, src, tgt, straight, tri)
     c_our = ev.voronoi_crossing_counts_exact(P, src, tgt, ours, tri)
 
-    med = np.median(c_str)
-    cand = np.where((c_str == med) & (c_our < c_str))[0]
-    med2 = np.median(c_our[cand])
-    cand = cand[c_our[cand] == np.floor(med2)]
-    L = np.linalg.norm(P[tgt[cand]] - P[src[cand]], axis=1)
-    j = int(cand[np.argmin(L)])
+    j = EDGE
     s, t = int(src[j]), int(tgt[j])
 
     tree = cKDTree(P)
@@ -70,27 +69,25 @@ def main() -> int:
     vor = Voronoi(P)
     pts = np.concatenate([straight[j], ours[j]])
     lo, hi = pts.min(0), pts.max(0)
-    pad = 0.25 * (hi - lo).max() + 2 * dnn
     c = (lo + hi) / 2
-    half = (hi - lo).max() / 2 + pad
+    half = (hi - lo).max() / 2 + 2.5 * dnn
     box = (c - half, c + half)
+    ridges = [vor.vertices[[a, b]] for a, b in vor.ridge_vertices if a >= 0 and b >= 0]
 
     fig, axes = plt.subplots(1, 2, figsize=(3.4, 1.85))
-    for ax, path, cells, title in [(axes[0], straight[j], cs, "Straight"),
-                                   (axes[1], ours[j], co, "Ours")]:
+    for ax, path, ctx, cells, title in [(axes[0], straight[j], straight, cs, "Straight"),
+                                        (axes[1], ours[j], ours, co, "Ours")]:
         for v in cells:
             reg = vor.regions[vor.point_region[v]]
             if -1 in reg or not reg:
                 continue
             ax.add_patch(Polygon(vor.vertices[reg], closed=True, facecolor="#f2b5a7",
                                  edgecolor="none", zorder=1))
-        for a, b in vor.ridge_vertices:
-            if a >= 0 and b >= 0:
-                q = vor.vertices[[a, b]]
-                ax.plot(q[:, 0], q[:, 1], color="#9a9a9a", lw=0.3, zorder=2)
-        ax.scatter(P[:, 0], P[:, 1], s=2.5, c="#333333", linewidths=0, zorder=3)
-        ax.scatter(P[[s, t], 0], P[[s, t], 1], s=10, c="#1f4e9a", linewidths=0, zorder=5)
-        ax.plot(path[:, 0], path[:, 1], color="#1f4e9a", lw=1.0, zorder=4)
+        ax.add_collection(LineCollection(ctx, colors="#1f4e9a", linewidths=0.3, alpha=0.18, zorder=2))
+        ax.add_collection(LineCollection(ridges, colors="#555555", linewidths=0.35, zorder=3))
+        ax.scatter(P[:, 0], P[:, 1], s=2.5, c="#222222", linewidths=0, zorder=4)
+        ax.plot(path[:, 0], path[:, 1], color="#c0392b", lw=1.1, zorder=5)
+        ax.scatter(P[[s, t], 0], P[[s, t], 1], s=10, c="#c0392b", linewidths=0, zorder=6)
         ax.set_title(f"{title}: $\\mathrm{{VCC}}={len(cells)}$", fontsize=7, pad=2)
         ax.set_xlim(box[0][0], box[1][0]); ax.set_ylim(box[0][1], box[1][1])
         ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
