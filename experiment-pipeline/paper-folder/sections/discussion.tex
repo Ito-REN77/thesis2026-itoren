@@ -5,37 +5,33 @@
 \paragraph{What the results support.}
 On eurosis, against every baseline, our method crossed fewer unrelated cells on more edges than
 it crossed more.
-On airlines this held against EPB and S-EPB but not against CUBu.
+On airlines this held against EPB and S-EPB, but the difference from CUBu was not significant.
 The results do not show that our method intrudes less than an unbundled drawing.
+Among the bundling methods we compared, ours is therefore the choice when edges should cross few
+cells of unrelated nodes, and the baselines are the better choice when saving ink or low
+ambiguity comes first.
 
-\paragraph{When to use our method.}
-Among the bundling methods we compared, ours is the choice when edges should cross few cells of
-unrelated nodes.
-When saving ink or low ambiguity comes first, the baselines are the better choice.
-
-\paragraph{Metric.}
-$\VCC$ and our method share one idea, that edges should keep away from unrelated clusters, so a
-low $\VCC$ is expected by construction and our win on it is not independent evidence of
-readability.
-We therefore also report the measures on which we lose: ink reduction, ambiguity, and
-straight lines.
-Whether fewer crossed cells actually helps readers tell where edges end remains to be shown in a
-user study.
-$\VCC$ counts cells of unrelated nodes but not how deep a curve enters them or how close it
-passes to a node.
-It is also lower for curves that leave the convex hull, which is why we report the curve length
-outside the hull.
-$\VCC$ complements the ambiguity of edge-path bundling~\cite{wallinger2022epb}: that measure
-asks which nodes appear connected through other edges, ours asks which nodes an edge appears to
-pass through.
-On our data the two measures disagree: the baselines have lower ambiguity than our method but
-make more edges cross unrelated cells.
+\paragraph{Two kinds of false connection.}
+An edge that passes over a node can look as if it ends there; $\VCC$ counts such cases.
+Ambiguity~\cite{wallinger2022epb} counts another kind: nodes that appear connected through nearly
+parallel curves.
+On eurosis our method has fewer of the first kind than the baselines, but on both datasets it has
+the most of the second, so it does not reduce false connections in general.
 Reducing both at once, for example by routing edges through our field only along graph paths, is
 left for future work.
 
+\paragraph{What $\VCC$ does not show.}
+$\VCC$ and our method share one idea, that edges should keep away from unrelated nodes, so a
+low $\VCC$ is expected by construction and our win on it is not independent evidence of
+readability.
+Whether fewer crossed cells actually helps readers tell where edges end remains to be shown in a
+user study.
+$\VCC$ counts cells of unrelated nodes but not how deep a curve enters them or how close it
+passes to a node, and it is lower for curves that leave the convex hull.
+
 \paragraph{Limitations.}
 Edges are not independent, so the $p$-values overstate the certainty of the per-edge comparison.
-We evaluated on two datasets only.
+We evaluated on two datasets only, with one parameter setting per method.
 Paths are the fastest only up to the grid resolution, and every edge requires one fast
 marching solve in its rectangle: drawing eurosis took \Res{EurosisFermatTimeSec}\,s with
 \Res{EurosisFermatWorkers} worker processes on a desktop CPU, against \Res{EurosisSepbTimeSec}\,s
