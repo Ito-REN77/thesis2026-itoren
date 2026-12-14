@@ -40,11 +40,11 @@ EPB と S-EPB はどちらのデータでも対照に勝たず、CUBu は airlin
 
 \paragraph{インクと曖昧さ}
 節約できるインクは、eurosis（提案手法 \Res{EurosisFermatInk}、比較手法 \Res{EurosisSepbInk}〜\Res{EurosisCubuInk}）でも airlines でも提案手法が最も少ない。
-$\mathrm{Amb}_1$ はどちらのデータでも提案手法が最も高い（eurosis で \Res{EurosisFermatAmbOne}、比較手法は \Res{EurosisSepbAmbOne}〜\Res{EurosisEpbAmbOne}）。
+曖昧さはどちらのデータでも提案手法が最も高い（eurosis で \Res{EurosisFermatAmbOne}、比較手法は \Res{EurosisSepbAmbOne}〜\Res{EurosisEpbAmbOne}）。
 通り道を共有するエッジはほぼ平行に走るので、この指標では偽のつながりの候補として数えられる。
 
 \begin{table}[tb]
-  \caption{eurosis の結果。Ink: Ink Reduction、Dist.: 歪み（曲線長と直線長の比）、Amb$_1$・Amb$_2$: $\delta=1,2$ の曖昧さ、$>$Str.: 直線より多くの領域を通過するエッジの割合、$<$Bulge: 同じ歪みの膨らみ対照より $\VCC$ が低いこと、Out: 曲線長のうち凸包の外にある割合。}
+  \caption{eurosis の結果。Ink: Ink Reduction（大きいほど良い）、Dist.: 歪み（曲線長と直線長の比）、Amb.: 曖昧さ、VCC: エッジあたりの無関係な領域の通過数の平均（この 3 つは小さいほど良い）、$<$Bulge: 同じ歪みの膨らみの対照より $\VCC$ が低いか（\cref{sec:metric}）、Out: 曲線長のうちノードの凸包の外にある割合。}
   \label{tab:res-eurosis-ja}
   \small\centering
   \ResultTable{eurosis}

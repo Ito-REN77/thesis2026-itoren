@@ -41,9 +41,9 @@ fewer, the same number of, or more cells than a baseline, and apply a two-sided 
 Holm correction ($\alpha=0.05$).
 As secondary metrics we report ink reduction, distortion and ambiguity as defined for
 EPB~\cite{wallinger2022epb}, and the fraction of curve length outside the convex hull of the nodes.
-Ambiguity $\mathrm{Amb}_\delta$ is the fraction of nodes that appear connected to a node through
-nearly parallel curves but are more than $\delta$ hops away from it, averaged over nodes
-($\delta=1, 2$); we compute it with the authors' code~\cite{wallinger2021epbcode}.
+Ambiguity is the fraction of nodes that appear connected to a node through nearly parallel
+curves but are not its neighbours, averaged over nodes; we compute it with the authors'
+code~\cite{wallinger2021epbcode}.
 All drawings are resampled to 100 points per edge.
 
 % 2 段抜きの図は置いた位置より後のページにしか出ないので、ここ（結果の節の前）に置く

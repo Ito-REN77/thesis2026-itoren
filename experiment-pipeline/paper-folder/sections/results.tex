@@ -2,7 +2,7 @@
 \label{sec:results}
 % 数値はすべて \Res{...}（tables/numbers.tex のマクロ）。手で書かない。
 % マクロ名は make_tables.py の規則: \Res{<Dataset><Method><Key>}
-%   Key = Ink, Dist, AmbOne, AmbTwo, Vcc, WorseStraightPct, BetterStraightPct, PStraight, OutLenPct, BulgeVcc
+%   Key = Ink, Dist, AmbOne, Vcc, WorseStraightPct, BetterStraightPct, PStraight, OutLenPct, BulgeVcc
 %   対比較: \Res{<Dataset>Vs{PHolm,BetterPct,TiePct,WorsePct,MedianDiff}<Method>}
 % 主指標で負けた点も必ず書く。日本語版 sections_ja/results.tex も合わせて直す。
 % 評価は eurosis、調整は airlines
@@ -61,16 +61,17 @@ around the layout.
 \paragraph{Ink and ambiguity.}
 Our method saves the least ink on eurosis (\Res{EurosisFermatInk}, against
 \Res{EurosisSepbInk}--\Res{EurosisCubuInk} for the baselines) and on airlines.
-Its $\mathrm{Amb}_1$ is the highest of all methods on both datasets
+Its ambiguity is the highest of all methods on both datasets
 (\Res{EurosisFermatAmbOne} on eurosis, against \Res{EurosisSepbAmbOne}--\Res{EurosisEpbAmbOne}).
 Edges that share a corridor run nearly parallel, which the measure counts as possible false
 connections.
 
 \begin{table}[tb]
-  \caption{Results on eurosis. Ink: ink reduction; Dist.: distortion (curve length over
-    straight-line length); Amb$_1$, Amb$_2$: ambiguity for $\delta=1,2$; $>$Str.: fraction of edges that cross more
-    cells than with straight lines; $<$Bulge: $\VCC$ is lower than that of the bulging control
-    with the same distortion; Out: fraction of curve length outside the convex hull.}
+  \caption{Results on eurosis. Ink: ink reduction (higher is better); Dist.: distortion, curve
+    length over straight-line length; Amb.: ambiguity; VCC: mean number of unrelated cells crossed
+    per edge (lower is better for these three); $<$Bulge: whether $\VCC$ is lower than that of the
+    bulging control with the same distortion (\cref{sec:metric}); Out: fraction of curve length
+    outside the convex hull of the nodes.}
   \label{tab:res-eurosis}
   \scriptsize\centering
   \resizebox{\columnwidth}{!}{\ResultTable{eurosis}}

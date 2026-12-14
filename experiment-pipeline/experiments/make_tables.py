@@ -130,11 +130,12 @@ def main() -> int:
 
         # ---- LaTeX 表
         sa = {int(k): v for k, v in summary["Straight"]["ambiguity_epb"].items()}
-        lines = [r"\setlength{\tabcolsep}{2pt}", r"\begin{tabular}{lrrrrrrcr}", r"\toprule",
-                 r"Method & Ink$\uparrow$ & Dist.$\downarrow$ & Amb$_1\downarrow$ & Amb$_2\downarrow$ & "
-                 r"VCC$\downarrow$ & $>$Str. & $<$Bulge & Out \\", r"\midrule",
-                 f"Straight & -- & 1.000 & {sa[1]:.3f} & {sa[2]:.3f} & "
-                 f"{base_ex:.3f} & -- & -- & 0.0\\% \\\\"]
+        # 列: 良い向き（大きいほど良い／小さいほど良い）は矢印でなく説明文に書く（伊藤の指示, 2026-12-14）。
+        # 曖昧さは δ=1 だけ、直線より悪いエッジの割合は本文に書くので表には入れない
+        lines = [r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{lrrrrcr}", r"\toprule",
+                 r"Method & Ink & Dist. & Amb. & VCC & $<$Bulge & Out \\", r"\midrule",
+                 f"Straight & -- & 1.000 & {sa[1]:.3f} & "
+                 f"{base_ex:.3f} & -- & 0.0\\% \\\\"]
         for i, r in enumerate(rows):
             if r["role"] == "reference" and (i == 0 or rows[i - 1]["role"] != "reference"):
                 lines.append(r"\midrule")         # 原論文の推奨値で走らせた参考の行（検定には入れない）
@@ -142,8 +143,8 @@ def main() -> int:
             if r["role"] == "proposed":
                 nm = rf"\textbf{{{nm}}}"
             mark = r"\checkmark" if r["beats_bulge"] else r"$\times$"
-            lines.append(f"{nm} & {r['ink']:.3f} & {r['dist']:.3f} & {r['amb_epb'][1]:.3f} & {r['amb_epb'][2]:.3f} & "
-                         f"{r['vcc_ex']:.3f} & {r['worse_straight'] * 100:.1f}\\% & {mark} & {r['out_len'] * 100:.1f}\\% \\\\")
+            lines.append(f"{nm} & {r['ink']:.3f} & {r['dist']:.3f} & {r['amb_epb'][1]:.3f} & "
+                         f"{r['vcc_ex']:.3f} & {mark} & {r['out_len'] * 100:.1f}\\% \\\\")
         lines += [r"\bottomrule", r"\end{tabular}"]
         (PAPER_TABLES / f"results_{stem}.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
