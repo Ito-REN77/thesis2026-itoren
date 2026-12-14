@@ -3,7 +3,7 @@
 
 \paragraph{データセット}
 すべてのパラメータは、FDEB~\cite{holten2009fdeb} 以降のバンドリングの論文で使われてきた米国の航空路線網 \emph{airlines}（ノード \Data{AirlinesNodes}、エッジ \Data{AirlinesEdges}）で調整し、\emph{eurosis}（ノード \Data{EurosisNodes}、エッジ \Data{EurosisEdges}。欧州 12 か国の「科学と社会」に関わる組織のウェブ上のつながりを調べた研究のデータで、Gephi~\cite{bastian2009gephi} のサンプルとして配布されている\footnote{\url{https://github.com/gephi/gephi.github.io/tree/master/datasets}}）で評価する。両方のデータで同じパラメータ値を使う。
-どちらのファイルも多くのノードの組を向きを変えて 2 回載せているので、両方のグラフを無向として扱い、組ごとにエッジを 1 本だけ残した。上のエッジ数はその後の数である。
+どちらのファイルも多くのノードの組を向きを変えて 2 回載せているので、両方のグラフを無向として扱い、組ごとにエッジを 1 本だけ残した。スコアに与える影響をすべてのエッジで等しくするためである。上のエッジ数はその後の数である。
 eurosis は提案手法が狙うクラスタ構造の強いデータで、Louvain 法でコミュニティに分けたときのモジュラリティは \Data{EurosisModularity}（airlines は \Data{AirlinesModularity}）である。
 
 \paragraph{比較手法}

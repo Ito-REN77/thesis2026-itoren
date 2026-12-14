@@ -10,7 +10,8 @@ FDEB~\cite{holten2009fdeb} and later bundling papers (\Data{AirlinesNodes} nodes
 distributed with Gephi~\cite{bastian2009gephi}\footnote{\url{https://github.com/gephi/gephi.github.io/tree/master/datasets}},
 using the same parameter values for both.
 Both files list many node pairs twice, once in each direction; we treat both graphs as undirected
-and keep one edge per pair, which gives the edge counts above.
+and keep one edge per pair, so that every edge has the same weight in the scores.
+The edge counts above are after this step.
 Eurosis has the strong cluster structure that our method targets: Louvain community detection
 yields a modularity of \Data{EurosisModularity}, against \Data{AirlinesModularity} for airlines.
 
