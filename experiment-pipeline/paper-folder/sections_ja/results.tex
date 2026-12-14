@@ -10,12 +10,12 @@ airlines では EPB と S-EPB に対しては同じだが、CUBu との差は有
 どの比較手法とも、同じ値のエッジが多い。
 
 \begin{table}[tb]
-  \caption{$\VCC$ のエッジごとの比較。提案手法の通過数が比較手法より少ない（良い）・同じ・多い（悪い）エッジの割合と、符号検定の Holm 補正後の $p$ 値。}
+  \caption{比較手法とのエッジごとの比較。各エッジについて、提案手法の描画と比較手法の描画のそれぞれで、そのエッジが通過する無関係なノードの領域の数（$\VCC$）を数えて比べた。少ない・同じ・多い：提案手法のほうが通過数が少ない・同じ・多いエッジの割合。$p$：「少ない」と「多い」の割合に差があるかの符号検定（Holm 補正後）。}
   \label{tab:pairs-ja}
   \small\centering
   \begin{tabular}{llrrrr}
     \toprule
-    データ & 比較手法 & 良い & 同じ & 悪い & $p$ \\
+    データ & 比較手法 & 少ない & 同じ & 多い & $p$ \\
     \midrule
     eurosis & CUBu & \Res{EurosisVsBetterPctCubu}\% & \Res{EurosisVsTiePctCubu}\% & \Res{EurosisVsWorsePctCubu}\% & \Res{EurosisVsPHolmCubu} \\
             & EPB & \Res{EurosisVsBetterPctEpb}\% & \Res{EurosisVsTiePctEpb}\% & \Res{EurosisVsWorsePctEpb}\% & \Res{EurosisVsPHolmEpb} \\

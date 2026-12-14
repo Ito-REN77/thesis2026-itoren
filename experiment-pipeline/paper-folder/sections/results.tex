@@ -17,14 +17,15 @@ On airlines, it does so against EPB and S-EPB, but the difference from CUBu is n
 Many edges tie with every baseline.
 
 \begin{table}[tb]
-  \caption{Per-edge comparison of $\VCC$: fraction of edges on which our method crosses fewer
-    (better), the same number of (tie) or more (worse) cells than each baseline, and the
-    Holm-corrected $p$-value of the sign test.}
+  \caption{Edge-by-edge comparison with each baseline. For every edge we count the unrelated
+    cells it crosses ($\VCC$) in our drawing and in the baseline's drawing. Fewer, Same, More:
+    percentage of edges for which our drawing crosses fewer, the same number of, or more cells.
+    $p$: sign test of whether Fewer and More differ, Holm-corrected.}
   \label{tab:pairs}
   \scriptsize\centering
   \begin{tabular}{llrrrr}
     \toprule
-    Data & Baseline & Better & Tie & Worse & $p$ \\
+    Data & Baseline & Fewer & Same & More & $p$ \\
     \midrule
     eurosis & CUBu & \Res{EurosisVsBetterPctCubu}\% & \Res{EurosisVsTiePctCubu}\% & \Res{EurosisVsWorsePctCubu}\% & \Res{EurosisVsPHolmCubu} \\
             & EPB & \Res{EurosisVsBetterPctEpb}\% & \Res{EurosisVsTiePctEpb}\% & \Res{EurosisVsWorsePctEpb}\% & \Res{EurosisVsPHolmEpb} \\
