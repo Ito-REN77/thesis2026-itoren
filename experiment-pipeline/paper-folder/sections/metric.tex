@@ -1,49 +1,36 @@
 \section{Measuring Intrusion into Unrelated Nodes}
 \label{sec:metric}
-% 実装: evaluate.py（delaunay_hop_bound, voronoi_crossing_counts, make_bulge_edges,
-% match_bulge_distortion, voronoi_metrics）。証明の詳細は voronoi_metric_pros_cons.md 定理 4。
+% 実装: evaluate.py（voronoi_crossing_counts_exact, make_bulge_edges,
+% match_bulge_distortion, voronoi_metrics）。2026-12-14 から標本化せず正確に数え、下界は引かない（reports/16）。
 
 We want to count how often a drawn edge enters the territory of a node it is not
 incident to.
 We define the territory of node $v$ as its Voronoi cell~\cite{aurenhammer1991voronoi}.
-Because Voronoi cells tile the plane, a curve cannot slip between nodes unpenalized as it
-could with, e.g., fixed-radius discs around nodes.
 
 \paragraph{Crossing count.}
 For an edge $e=(s,t)$ drawn as curve $\gamma_e$, let $C(e)$ be the set of nodes
 $v\notin\{s,t\}$ whose Voronoi cell $\gamma_e$ intersects.
-We evaluate it by sampling $\gamma_e$ in arc length at spacing $\sigma$ and assigning every
-sample to its nearest node.
-
-\paragraph{Lower bound and excess.}
-For nodes in general position (no four on a common circle), two Voronoi cells share a
-boundary segment exactly when their nodes are adjacent in the Delaunay triangulation; cells that
-touch only at a vertex occur only in degenerate configurations.
-The cells visited by a continuous curve from $q_s$ to $q_t$ therefore form a connected
-set in the Delaunay graph containing $s$ and $t$, so
-$|C(e)| \ge d_\mathrm{Del}(s,t) - 1$, where $d_\mathrm{Del}$ is the hop distance in the
-Delaunay graph.
-No drawing can do better.
-We therefore report the \emph{excess crossing count}
+We report the \emph{Voronoi cell crossing count}
 \begin{equation}
-  \VCCex(e) = |C(e)| - \bigl(d_\mathrm{Del}(s,t) - 1\bigr) \;\ge 0,
+  \VCC(e) = |C(e)|,
   \label{eq:vccex}
 \end{equation}
-averaged over edges; $0$ means every edge crosses as few cells as possible.
+for every edge (\cref{fig:vcc}).
 
-\paragraph{Bulging control.}
-The cells of nodes on the convex hull are unbounded, so a curve that leaves the hull
-crosses few cells.
-A low $\VCCex$ could thus come from pushing edges outward rather than from avoiding nodes.
-For each method we build a control drawing that ignores the nodes entirely: every edge
-is bent by $a\lVert q_t-q_s\rVert\sin(\pi u)$ ($u\in[0,1]$) perpendicular to itself, away
-from the layout centroid, with $a$ found by bisection so that the control has the same
-distortion as the method.
-A method is credited with avoiding nodes only if its $\VCCex$ is lower than its
-control's.
-We also report the fraction of curve length outside the convex hull.
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/vcc_map_ours_eurosis}
+  \caption{Our drawing of eurosis with each Voronoi cell coloured by $c(v)$, the number of edges
+    not incident to its node $v$ that cross it (log scale). The sum of $c(v)$ over all nodes is
+    $\sum\VCC$ in \cref{tab:res-eurosis}. Bottom: the region around the cell with the
+    largest $c(v)$.}
+  \label{fig:vcc}
+\end{figure}
+Part of this count cannot be avoided by any drawing of a long edge, but that part depends only on
+the endpoints and is the same for every method, so it cancels in the per-edge comparisons.
 
-\paragraph{Numerical checks.}
-The sampling spacing $\sigma$ is one eighth of the median nearest-neighbour distance.
-For each drawing we check the lower bound on every edge and recount all drawings at
-spacing $\sigma/4$ (\cref{sec:results}).
+\paragraph{Curves outside the layout.}
+Bending edges outward lowers $\VCC$ even without avoiding any node: the cells of nodes on the
+outer boundary of the layout extend without limit, so a curve outside the layout crosses few
+cells.
+We therefore also report the fraction of curve length outside the convex hull of the nodes.

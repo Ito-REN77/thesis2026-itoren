@@ -31,8 +31,7 @@ LOG_PATH = EXP_DIR / "LOG.md"
 
 # 手法ごとに「結果に影響するコード」。ここに挙げたファイルが変わると exp_id が変わり、再実行される
 CODE_FILES = {
-    "fermat_grid": ["fermat_grid_eb.py", "gravity_lens_eb.py",
-                    "schwarzschild_eb.py", "fermat_grid_path.py"],
+    "fermat_grid": ["fermat_grid_eb.py"],   # 2026-12-15 から 1 ファイルで完結（reports/19）
 }
 
 

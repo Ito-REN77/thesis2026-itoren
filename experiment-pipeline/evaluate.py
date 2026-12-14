@@ -485,9 +485,8 @@ def distance_threshold_fractions(dist, thresholds=DIST_THRESHOLDS):
 #   ボロノイ領域は平面を隙間なく覆うので、専有円板ベースの指標と違って
 #   「罰されずにクラスタを縫って通る抜け道」が存在しない。
 #   詳細と証明は voronoi_metric_pros_cons.md を参照。
-VCC_SAMPLE_DIV = 8   # サンプリング間隔 h = median(最近傍ノード距離) / VCC_SAMPLE_DIV。
-                     # これは数値計算の細かさであって指標の定義に入るパラメータではない
-                     # （hを半分にしても値が変わらないことを _h_check で毎回確認して出力する）
+VCC_SAMPLE_DIV = 8   # 凸包の外にある曲線長の割合を測る標本の間隔 h = median(最近傍ノード距離) / VCC_SAMPLE_DIV。
+                     # 通過数そのものは 2026-12-14 から標本化せず正確に数える（voronoi_crossing_counts_exact）
 
 
 def node_index_arrays(nodes_dict, node_id_list, edge_keys):
@@ -534,6 +533,71 @@ def delaunay_hop_bound(P, src, tgt):
     uniq, inv = np.unique(src, return_inverse=True)
     hops = dijkstra(A, directed=False, unweighted=True, indices=uniq)[inv, tgt]
     return hops - 1.0, tri
+
+
+def voronoi_crossing_counts_exact(P, src, tgt, edge_list, tri, max_steps=100000):
+    """エッジごとのボロノイ領域通過数 |C(e)| を、標本化せずに正確に数える（2026-12-14、reports/16）。
+    どの手法の曲線も折れ線なので、線分ごとに「今いる領域から出る点」を解析的に求めて隣の領域へ移る。
+      線分 x(t) = a + t (b - a)（0 <= t <= 1）が領域 c の中にいるとき、隣のノード j との二等分線の条件
+        f_j(t) = |x(t) - q_j|^2 - |x(t) - q_c|^2 = 2 x(t)·(q_c - q_j) + |q_j|^2 - |q_c|^2
+      は t の 1 次式で、領域 c の中では f_j >= 0。f_j が減って 0 になる t が、j の領域へ移る点である。
+      ボロノイ領域の隣はドロネー三角形分割の隣だけなので、調べる j はドロネーの隣接ノードでよい。
+    全線分を同時に（ベクトル化して）1 歩ずつ進める。各線分の出発点の領域は最も近いノード（ボロノイ領域の定義）。
+    曲線がボロノイ頂点をちょうど通る場合（測度 0）は、頂点で接する領域を数えない。
+    戻り値: エッジごとの、端点以外のノードの領域の数 (E,)"""
+    A, B, eid = [], [], []
+    for i, pl in enumerate(edge_list):
+        pl = np.asarray(pl, dtype=float)
+        if len(pl) < 2:
+            pl = np.stack([pl[0], pl[0]])
+        A.append(pl[:-1])
+        B.append(pl[1:])
+        eid.append(np.full(len(pl) - 1, i))
+    A, B, eid = np.concatenate(A), np.concatenate(B), np.concatenate(eid)
+    D = B - A
+    indptr, indices = tri.vertex_neighbor_vertices
+    deg = np.diff(indptr)
+    K = int(deg.max())
+    nbr = np.full((len(P), K), -1, dtype=np.int64)
+    for v in range(len(P)):
+        nbr[v, :deg[v]] = indices[indptr[v]:indptr[v + 1]]
+    sq = np.einsum("ij,ij->i", P, P)
+
+    cur = cKDTree(P).query(A, k=1)[1].astype(np.int64)
+    t0 = np.zeros(len(A))
+    rec_e, rec_v = [eid], [cur.copy()]
+    act = np.arange(len(A))
+    for _ in range(max_steps):
+        if len(act) == 0:
+            break
+        c = cur[act]
+        nb = nbr[c]                                   # (m, K)
+        valid = nb >= 0
+        nbc = np.where(valid, nb, 0)
+        w = P[c][:, None, :] - P[nbc]                 # q_c - q_j
+        f0 = 2.0 * np.einsum("mkd,md->mk", w, A[act]) + sq[nbc] - sq[c][:, None]
+        slope = 2.0 * np.einsum("mkd,md->mk", w, D[act])
+        with np.errstate(divide="ignore", invalid="ignore"):
+            tj = -f0 / slope
+        ok = valid & (slope < 0) & (tj > t0[act][:, None] + 1e-12)
+        tj = np.where(ok, tj, np.inf)
+        k = np.argmin(tj, axis=1)
+        tmin = tj[np.arange(len(act)), k]
+        move = tmin < 1.0
+        mv = act[move]
+        cur[mv] = nb[move, k[move]]
+        t0[mv] = tmin[move]
+        rec_e.append(eid[mv])
+        rec_v.append(cur[mv].copy())
+        act = mv
+    else:
+        raise RuntimeError("voronoi_crossing_counts_exact: 歩数の上限に達しました")
+    e = np.concatenate(rec_e).astype(np.int64)
+    v = np.concatenate(rec_v)
+    foreign = (v != src[e]) & (v != tgt[e])          # 端点自身の領域は数えない
+    N, E = len(P), len(src)
+    key = np.unique(e[foreign] * N + v[foreign])
+    return np.bincount(key // N, minlength=E).astype(float)
 
 
 def voronoi_crossing_counts(P, src, tgt, edge_list, tri, h):
@@ -608,33 +672,22 @@ def match_bulge_distortion(straight_edges, centroid, target_distortion, iters=30
     return a, e, distortion(e, straight_edges)
 
 
-def voronoi_metrics(P, src, tgt, edge_list, tri, bound, h, check_h=True):
-    """VCC関連の指標をまとめて返す。
-      vcc            通過したボロノイ領域の数（エッジ1本あたりの平均）
-      vcc_excess     余剰通過数 = vcc - 下界。0なら全エッジが理論上の最良の描き方
-      vcc_inside     凸包の内側だけで数えた通過数
-      vcc_outside_share  通過数のうち、凸包の外側でしか触れていない領域の割合
-      len_outside_frac   曲線長のうち凸包の外側にある割合
-      bound_violations   下界を下回ったエッジの本数（定理4より0が正しい。
-                         0でなければサンプリングの取りこぼしを疑う）
-      _h_check       サンプリング間隔hを半分にしたときのvccの相対変化（0に近ければ精度は十分）"""
-    c_all, c_in, len_out = voronoi_crossing_counts(P, src, tgt, edge_list, tri, h)
-    excess = c_all - bound
-    out = {
+def voronoi_metrics(P, src, tgt, edge_list, tri, bound, h):
+    """VCC関連の指標をまとめて返す（2026-12-14 から、通過数は標本化せず正確に数える。reports/16）。
+      vcc                通過したボロノイ領域の数（エッジ1本あたりの平均。端点の領域は数えない）
+      vcc_median         その中央値
+      len_outside_frac   曲線長のうち凸包の外側にある割合（長さの割合なので間隔 h の標本で測る）
+      bound_violations   ドロネー下界 d_Del(s,t)-1 を下回ったエッジの本数。正確に数えれば必ず 0
+                         （数え方の誤りを見つけるための確認。論文の指標には下界を使わない）"""
+    c_all = voronoi_crossing_counts_exact(P, src, tgt, edge_list, tri)
+    len_out = voronoi_crossing_counts(P, src, tgt, edge_list, tri, h)[2]
+    return {
         "vcc": float(np.mean(c_all)),
-        "vcc_excess": float(np.mean(excess)),
-        "vcc_excess_median": float(np.median(excess)),
-        "vcc_inside": float(np.mean(c_in)),
-        "vcc_outside_share": float(1.0 - np.sum(c_in) / max(np.sum(c_all), 1e-12)),
+        "vcc_median": float(np.median(c_all)),
         "len_outside_frac": len_out,
-        "bound_violations": int(np.sum(excess < -1e-9)),
+        "bound_violations": int(np.sum(c_all < bound - 1e-9)),
         "vcc_per_edge": c_all.tolist(),
-        "vcc_excess_per_edge": excess.tolist(),
     }
-    if check_h:
-        c2 = voronoi_crossing_counts(P, src, tgt, edge_list, tri, h / 2)[0]
-        out["_h_check"] = float(np.mean(c2) / max(out["vcc"], 1e-12) - 1.0)
-    return out
 
 
 # -----------------------------
@@ -690,14 +743,13 @@ def main():
 
     all_dists = {}
     all_confusion = {}
-    all_vcc_excess = {}
+    all_vcc = {}
     summary = {}
 
     def eval_voronoi(name, edges_of_method, into):
         """VCC関連の指標を計算し、エッジ単位の生データだけ別に取り分けて要約をintoに入れる"""
         v = voronoi_metrics(P_nodes, src_idx, tgt_idx, edges_of_method, delaunay_tri, vcc_bound, vcc_h)
-        all_vcc_excess[name] = np.array(v.pop("vcc_excess_per_edge"))
-        v.pop("vcc_per_edge")
+        all_vcc[name] = np.array(v.pop("vcc_per_edge"))
         into.update(v)
         return v
 
@@ -751,7 +803,7 @@ def main():
         eval_voronoi(f"Bulge({path})", bulge, ctrl)
         summary[path]["bulge_control"] = {
             "amplitude": amp, "distortion": bulge_dis,
-            "vcc": ctrl["vcc"], "vcc_excess": ctrl["vcc_excess"],
+            "vcc": ctrl["vcc"],
             "len_outside_frac": ctrl["len_outside_frac"],
         }
 
@@ -773,41 +825,36 @@ def main():
               f"{r['ambiguity']:>10.4f} {r['node_edge_dist_min']:>13.2f} {r_thresh} "
               f"{r['confusion_score_sum']:>16.2e}")
 
-    # ボロノイ領域通過数(VCC)の表。生のVCCは「どう描いても避けられない分」が大半を占めて
-    # 手法差が薄まるので、下界を引いた余剰通過数(VCC_ex)を主に見る。
-    # Bulge_ex は、同じdistortionまでクラスタを見ずに外へ膨らませただけの描画の余剰通過数。
-    # VCCは曲線を凸包の外へ逃がすほど安くなるため、VCC_ex < Bulge_ex でなければ
+    # ボロノイ領域通過数(VCC)の表（正確に数えた通過数。下界は引かない）。
+    # Bulge は、同じdistortionまでクラスタを見ずに外へ膨らませただけの描画の通過数。
+    # VCCは曲線を凸包の外へ逃がすほど安くなるため、VCC < Bulge でなければ
     # 「クラスタを避けたから良かった」とは言えない（膨らみだけで説明できてしまう）。
-    print("\n=== ボロノイ領域通過数 (エッジ1本あたり) ===")
-    print(f"避けられない通過数(下界)の平均 = {float(np.mean(vcc_bound)):.3f}  "
-          f"/ サンプリング間隔 h = {vcc_h:.2f}px")
-    vh = (f"{'File':<28} {'VCC':>8} {'VCC_ex':>8} {'ratio':>7} {'Bulge_ex':>9} {'判定':>12} "
-          f"{'OutLen%':>8} {'Out share%':>11} {'hを半分に':>10} {'下界違反':>8} {'p値':>9}")
+    print("\n=== ボロノイ領域通過数 (エッジ1本あたり、正確に数えた値) ===")
+    vh = (f"{'File':<28} {'VCC':>8} {'ratio':>7} {'Bulge':>9} {'判定':>12} "
+          f"{'OutLen%':>8} {'下界違反':>8} {'p値':>9}")
     print(vh)
     print("-" * len(vh))
-    base_ex = summary["Straight"]["vcc_excess"]
+    base = summary["Straight"]["vcc"]
     for l in labels:
         r = summary[l]
-        ratio = r["vcc_excess"] / base_ex if base_ex > 1e-12 else float("nan")
+        ratio = r["vcc"] / base if base > 1e-12 else float("nan")
         b = r.get("bulge_control")
         if b is None:
             bulge_s, verdict = f"{'--':>9}", f"{'(基準)':>12}"
         else:
-            bulge_s = f"{b['vcc_excess']:>9.3f}"
-            verdict = f"{'◯ 膨らみ以上' if r['vcc_excess'] < b['vcc_excess'] else '× 膨らみで説明可':>12}"
+            bulge_s = f"{b['vcc']:>9.3f}"
+            verdict = f"{'◯ 膨らみ以上' if r['vcc'] < b['vcc'] else '× 膨らみで説明可':>12}"
         if l == "Straight":
             p_s = f"{'--':>9}"
         else:
-            d = all_vcc_excess[l] - all_vcc_excess["Straight"]
+            d = all_vcc[l] - all_vcc["Straight"]
             p_s = (f"{wilcoxon(d)[1]:>9.2e}" if np.any(d != 0) else f"{'1.0':>9}")
-        print(f"{l:<28} {r['vcc']:>8.3f} {r['vcc_excess']:>8.3f} {ratio:>7.3f} {bulge_s} {verdict} "
-              f"{r['len_outside_frac'] * 100:>7.2f}% {r['vcc_outside_share'] * 100:>10.2f}% "
-              f"{r['_h_check']:>+10.4f} {r['bound_violations']:>8d} {p_s}")
-    print("ratio: 直線描画の余剰通過数に対する比（1未満なら直線より良い）")
-    print("OutLen%: 曲線長のうちノード群の凸包の外にある割合 / Out share%: 通過数のうち凸包の外でしか触れていない領域の割合")
-    print("hを半分に: サンプリング間隔を半分にしたときのVCCの相対変化（0に近ければ数値精度は十分）")
-    print("下界違反: 定理4より0が正しい。0でなければサンプリングの取りこぼしを疑う")
-    print("p値: 直線描画に対するエッジ単位の余剰通過数の差（Wilcoxon符号付き順位検定・両側）")
+        print(f"{l:<28} {r['vcc']:>8.3f} {ratio:>7.3f} {bulge_s} {verdict} "
+              f"{r['len_outside_frac'] * 100:>7.2f}% {r['bound_violations']:>8d} {p_s}")
+    print("ratio: 直線描画の通過数に対する比（1未満なら直線より良い）")
+    print("OutLen%: 曲線長のうちノード群の凸包の外にある割合")
+    print("下界違反: ドロネー下界を下回ったエッジ数。正確に数えているので 0 でなければ数え方の誤り")
+    print("p値: 直線描画に対するエッジ単位の通過数の差（Wilcoxon符号付き順位検定・両側）")
 
     # 指標のサマリーをJSONとして保存（他ツールでの再利用・比較のため）
     result_json_path = out_dir / f"{label}evaluate_result.json"
@@ -815,9 +862,9 @@ def main():
         json.dump(summary, f, indent=2, ensure_ascii=False)
     print(f"\n{result_json_path} に保存しました。")
 
-    # エッジ単位の余剰通過数を保存（手法どうしの対応のある検定を後から行うため）
-    per_edge_path = out_dir / f"{label}per_edge_vcc_excess.npz"
-    np.savez(per_edge_path, labels=np.array(labels), **{f"m{i}": all_vcc_excess[l] for i, l in enumerate(labels)})
+    # エッジ単位の通過数を保存（手法どうしの対応のある検定を後から行うため）
+    per_edge_path = out_dir / f"{label}per_edge_vcc.npz"
+    np.savez(per_edge_path, labels=np.array(labels), **{f"m{i}": all_vcc[l] for i, l in enumerate(labels)})
     print(f"{per_edge_path} に保存しました。")
 
     # ノード-エッジ最短距離のECDF（経験累積分布関数）。x軸をlogにすることで、
@@ -862,13 +909,13 @@ def main():
     plt.close(fig)
     print(f"{confusion_boxplot_path} に保存しました。")
 
-    # 余剰通過数のエッジ単位の分布。平均だけでなく分布を見ることで、
+    # 通過数のエッジ単位の分布。平均だけでなく分布を見ることで、
     # 「一部のエッジだけが極端に悪い」のか「全体的に少し悪い」のかを区別する。
     fig, ax = plt.subplots(figsize=(2.5 + 2 * len(labels), 8))
-    ax.boxplot([all_vcc_excess[l] for l in labels], showfliers=True, widths=0.5)
+    ax.boxplot([all_vcc[l] for l in labels], showfliers=True, widths=0.5)
     ax.set_xticks(range(1, len(labels) + 1), labels)
-    ax.set_ylabel("Excess Voronoi cell crossings per edge")
-    ax.set_title("Excess Voronoi Cell Crossings\n(0 = theoretically optimal route; higher = passes more unrelated node cells)")
+    ax.set_ylabel("Voronoi cell crossings per edge")
+    ax.set_title("Voronoi Cell Crossings\n(higher = passes more unrelated node cells)")
     ax.grid(True, axis="y", alpha=0.3)
     plt.setp(ax.get_xticklabels(), rotation=20, ha="right")
     fig.tight_layout()

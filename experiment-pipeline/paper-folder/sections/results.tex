@@ -2,120 +2,48 @@
 \label{sec:results}
 % 数値はすべて \Res{...}（tables/numbers.tex のマクロ）。手で書かない。
 % マクロ名は make_tables.py の規則: \Res{<Dataset><Method><Key>}
-%   Key = Ink, Dist, Amb, VccEx, Ratio, RatioPct, PStraight, OutLenPct, BoundViol, BulgeVccEx
-%   対比較: \Res{<Dataset>VsPHolm<Method>}, \Res{<Dataset>VsBetterPct<Method>}
+%   Key = Ink, Dist, AmbOne, Vcc, WorseStraightPct, BetterStraightPct, PStraight, OutLenPct, BulgeVcc
+%   対比較: \Res{<Dataset>Vs{P,BetterPct,TiePct,WorsePct,MedianDiff}<Method>}
 % 主指標で負けた点も必ず書く。日本語版 sections_ja/results.tex も合わせて直す。
 % 評価は eurosis、調整は airlines
 
-\Cref{tab:res-eurosis,tab:res-airlines} list all metrics, \cref{fig:teaser} shows the drawings
-on eurosis, and \cref{fig:tradeoff} shows the trade-off with ink reduction.
+\Cref{tab:res-eurosis,tab:res-airlines} list all metrics, and \cref{fig:teaser,fig:airlines} show
+the drawings.
 
 \paragraph{Comparison with bundling methods.}
-On both datasets our method has the lowest $\VCCex$ of all bundling methods.
-On eurosis it is \Res{EurosisFermatVccEx}, against \Res{EurosisSepbVccEx} for S-EPB,
-\Res{EurosisEpbVccEx} for EPB, \Res{EurosisCubuVccEx} for CUBu and \Res{EurosisFftebVccEx} for
-FFTEB.
-Against the image-based methods the advantage holds on almost every edge: our method has fewer
-excess crossings than CUBu on \Res{EurosisVsBetterPctCubu}\% of the edges and more on
-\Res{EurosisVsWorsePctCubu}\% (median difference $\Res{EurosisVsMedianDiffCubu}$), and similarly
-against FFTEB (\Res{EurosisVsBetterPctFfteb}\% vs.\ \Res{EurosisVsWorsePctFfteb}\%).
-Against the graph-based methods the effect is smaller: most edges tie (median difference
-$\Res{EurosisVsMedianDiffSepb}$), and our method is better on \Res{EurosisVsBetterPctSepb}\% and
-worse on \Res{EurosisVsWorsePctSepb}\% of the edges compared with S-EPB
-(EPB: \Res{EurosisVsBetterPctEpb}\% vs.\ \Res{EurosisVsWorsePctEpb}\%).
-All four differences are significant after Holm correction
-($p=\Res{EurosisVsPHolmSepb}$, \Res{EurosisVsPHolmEpb}, \Res{EurosisVsPHolmCubu},
-\Res{EurosisVsPHolmFfteb}), which with thousands of edges mainly reflects their consistency.
-With the settings recommended by their authors, CUBu and FFTEB intrude less than when tuned for
-ink, but still far more than our method (\Res{EurosisCubuDefaultVccEx} and
-\Res{EurosisFftebDefaultVccEx}).
-On airlines, the tuning dataset, the values are \Res{AirlinesFermatVccEx} for our method,
-\Res{AirlinesSepbVccEx} for S-EPB, \Res{AirlinesEpbVccEx} for EPB, \Res{AirlinesCubuVccEx} for
-CUBu and \Res{AirlinesFftebVccEx} for FFTEB, again with all differences significant.
-The image-based methods intrude most: they pull edges into a few thick trunks that run across
-the clusters, while the graph-based methods keep edges closer to their own paths.
+On eurosis, against every baseline our method crosses fewer unrelated cells on significantly
+more edges than it crosses more; on airlines this holds against EPB and S-EPB, but the difference
+from CUBu is not significant ($p=$\,\Res{AirlinesVsPCubu}).
 
 \paragraph{Comparison with straight lines.}
-On eurosis every bundling method, including ours, crosses more cells of unrelated nodes than
-straight lines do: the ratio to straight lines is \Res{EurosisFermatRatio} for our method
-($p=\Res{EurosisFermatPStraight}$) against \Res{EurosisSepbRatio}--\Res{EurosisFftebRatio} for
-the baselines.
-Our method therefore does not reduce intrusion below an unbundled drawing; it is the bundling
-method that adds the least.
-On airlines its ratio is \Res{AirlinesFermatRatio}, not significantly different from straight
-lines ($p=\Res{AirlinesFermatPStraight}$), while the baselines range from
-\Res{AirlinesSepbRatio} to \Res{AirlinesFftebRatio}.
+On both datasets every bundling method, including ours, has more edges that cross more cells
+than straight lines than edges that cross fewer.
 
-\paragraph{Validity checks.}
-On both datasets our method beats its bulging control
-(\Res{EurosisFermatVccEx} vs.\ \Res{EurosisFermatBulgeVccEx} on eurosis,
-\Res{AirlinesFermatVccEx} vs.\ \Res{AirlinesFermatBulgeVccEx} on airlines), so its advantage over
-the baselines is not explained by bending edges outward alone; EPB and S-EPB lose to their
-controls on both datasets.
-This test is a weak bar, however: on eurosis every bulging control crosses more cells than
-straight lines, CUBu and FFTEB beat their controls on eurosis only because those controls have very large
-distortion and cross many cells themselves, and they lose to their controls on airlines.
-Our curves also leave the convex hull more than the baselines' (\Res{EurosisFermatOutLenPct}\% of
-their length on eurosis and \Res{AirlinesFermatOutLenPct}\% on airlines, against none for the
-baselines), so part of our result on airlines, where we match straight lines, may come from edges
-routed around the outside of the layout.
-On eurosis, \Res{EurosisFermatBoundViol} edges of our method violate the lower bound.
-In every case, the curve clips the corner of a Voronoi cell between two samples; at a quarter of the
-sampling step the cell is found and no edge of any method violates the bound.
-The counts have not fully converged, however: at a quarter of the step every method's mean
-$\VCCex$ rises, by \Samp{EurosisMinRelChangePct}--\Samp{EurosisMaxRelChangePct}\% on eurosis
-and \Samp{AirlinesMinRelChangePct}--\Samp{AirlinesMaxRelChangePct}\% on airlines (ours:
-\Samp{EurosisFermatVccExFine} and \Samp{AirlinesFermatVccExFine}).
-Our method remains below every baseline on both datasets, and the order of the methods does not
-change.
+\paragraph{Curves outside the layout.}
+The curves of the baselines stay inside the convex hull of the nodes, while
+\Res{EurosisFermatOutLenPct}\% of our curve length lies outside it on eurosis and
+\Res{AirlinesFermatOutLenPct}\% on airlines.
+On eurosis this fraction is small, but part of our result on airlines may come from edges routed
+around the layout.
 
-\paragraph{Trade-off with ink.}
-Our method reduces ink by \Res{EurosisFermatInk} on eurosis and \Res{AirlinesFermatInk} on
-airlines.
-On eurosis this is less than all baselines (S-EPB \Res{EurosisSepbInk}, EPB \Res{EurosisEpbInk},
-CUBu \Res{EurosisCubuInk}, FFTEB \Res{EurosisFftebInk}).
-This is the trade-off we expected: our field has no edge--edge attraction, so it merges edges
-less than the baselines even when tuned for ink reduction.
+\paragraph{Ink and ambiguity.}
+Our method saves the least ink on eurosis (\Res{EurosisFermatInk}, against
+\Res{EurosisSepbInk}--\Res{EurosisCubuInk} for the baselines) and on airlines.
+Its ambiguity is the highest of all methods on both datasets
+(\Res{EurosisFermatAmbOne} on eurosis, against \Res{EurosisSepbAmbOne}--\Res{EurosisEpbAmbOne}).
 
-\paragraph{Ambiguity.}
-In ambiguity our method lies between the two families of baselines.
-On eurosis its $\mathrm{Amb}_1$ is \Res{EurosisFermatAmbOne}, lower than CUBu
-(\Res{EurosisCubuAmbOne}) and FFTEB (\Res{EurosisFftebAmbOne}) but higher than EPB
-(\Res{EurosisEpbAmbOne}), S-EPB (\Res{EurosisSepbAmbOne}) and straight lines
-(\Res{EurosisStraightAmbOne}); $\mathrm{Amb}_2$ shows the same order
-(\Res{EurosisFermatAmbTwo} for ours, \Res{EurosisSepbAmbTwo} for S-EPB), and so does airlines.
-Edges that share a low-index corridor run nearly parallel, which the measure counts as possible
-false connections, whereas the edge-path methods bundle an edge only along a path in the graph.
-
-\paragraph{Equal-ink comparison.}
-\Cref{fig:tradeoff} shows every setting tried during tuning.
-On both datasets, none of the baseline settings we tried has a lower $\VCCex$ than our selected
-setting.
-Straight lines, the limit of no bundling at all, do cross fewer cells.
-Among the settings that save at least as much ink as ours, the lowest $\VCCex$ on eurosis is
-\Trade{EurosisFftebMinVccAtInk} for FFTEB, \Trade{EurosisSepbMinVccAtInk} for S-EPB,
-\Trade{EurosisCubuMinVccAtInk} for CUBu and \Trade{EurosisEpbMinVccAtInk} for EPB, against
-\Trade{EurosisFermatVccEx} for ours (airlines: \Trade{AirlinesCubuMinVccAtInk} at best against
-\Trade{AirlinesFermatVccEx}).
-Within the settings tried, the advantage therefore does not come from bundling less.
-Conversely, our settings that bundle less than the selected one can cross fewer cells than straight
-lines: \Trade{EurosisFermatNBelowStraight} of our \Trade{EurosisFermatN} settings do so on eurosis,
-with ink reductions up to \Trade{EurosisFermatMaxInkBelowStraight}.
-Because these settings were not selected in advance, we report this only as a description of the
-trade-off.
 \begin{table}[tb]
-  \caption{Results on eurosis. Ink: ink reduction; Dist.: distortion (curve length over
-    straight-line length); Amb$_1$, Amb$_2$: ambiguity for $\delta=1,2$; vs.\ Str.: $\VCCex$
-    divided by that of straight lines; $<$Bulge: $\VCCex$ is lower than that of the bulging control
-    with the same distortion; Out: fraction of curve length outside the convex hull. Rows below the
-    second rule use the authors' recommended settings.}
+  \caption{Results on eurosis. Ink: ink reduction (higher is better); Dist.: distortion, curve
+    length over straight-line length; Amb.: ambiguity (lower is better for these two); $\sum\VCC$: $\VCC$ of
+    \cref{eq:vccex} summed over all edges (methods are compared edge by edge in the text); Out:
+    fraction of curve length outside the convex hull of the nodes.}
   \label{tab:res-eurosis}
   \scriptsize\centering
   \resizebox{\columnwidth}{!}{\ResultTable{eurosis}}
 \end{table}
 
 \begin{table}[tb]
-  \caption{Results on airlines (all parameters were tuned on this dataset); columns as in \cref{tab:res-eurosis}.}
+  \caption{Results on airlines; columns as in \cref{tab:res-eurosis}.}
   \label{tab:res-airlines}
   \scriptsize\centering
   \resizebox{\columnwidth}{!}{\ResultTable{airlines}}

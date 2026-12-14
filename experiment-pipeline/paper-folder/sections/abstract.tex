@@ -2,20 +2,14 @@
 Edge bundling reduces clutter in node-link diagrams, but bundles frequently run across
 dense groups of nodes they are not connected to, which makes it hard to tell whether an
 edge ends at a node or merely passes it.
-We propose an edge routing method based on Fermat's principle that avoids unrelated nodes and,
-as a side effect, bundles edges.
+We propose an edge bundling method, inspired by gravitational lensing, that steers bundles
+around unrelated clusters.
 The nodes induce a refractive-index field, and each edge is drawn as the least-time
-light path between its endpoints in that field, computed as a global minimum on a grid with
-the fast marching method.
+light path between its endpoints in that field, computed with the fast marching method.
 The field is built from the nodes alone, without any edge--edge attraction.
-To measure how much a drawing intrudes on unrelated nodes, we count the Voronoi cells
-of non-incident nodes that each edge crosses and subtract a Delaunay lower bound, yielding the
-excess crossing count $\VCCex$, and compare against a control that only bulges edges outward.
-Every method was tuned on a separate dataset for the goal of its original paper, never for
-$\VCCex$.
-On a clustered dataset, our method crosses fewer unrelated cells on average than CUBu, FFTEB,
-edge-path bundling and its spanner variant: by a wide margin against the first two, and on nearly
-twice as many edges as it loses against the edge-path methods, with most edges tied.
-Among all settings tried, no baseline setting with equal ink reduction crosses fewer cells.
-Our method saves less ink, makes more nodes appear falsely connected than the edge-path methods,
-and still crosses slightly more cells than straight lines.
+To measure how much a drawing intrudes on unrelated nodes, we count
+the Voronoi cells of non-incident nodes that each edge crosses ($\VCC$).
+On a clustered dataset, our method crossed fewer unrelated cells than CUBu, edge-path bundling
+and S-EPB on more edges than it crossed more, with many edges tied.
+It saves less ink, makes more nodes appear falsely connected, and, like all baselines, makes more
+edges cross more cells than straight lines than fewer.

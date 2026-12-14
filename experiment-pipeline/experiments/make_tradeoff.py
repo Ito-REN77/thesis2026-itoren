@@ -1,16 +1,16 @@
-"""Ink Reduction と VCC_ex のトレードオフの図と数値マクロ（tradeoff.py の結果から）。
+"""Ink Reduction と VCC のトレードオフの図と数値マクロ（tradeoff.py の結果から）。
 
     python experiments/make_tradeoff.py
 
 出力:
-    <EB_PAPER_DIR>/figures/tradeoff.png / .pdf（論文は .png を読む。.pdf は git に入れない）  … データセットごとの散布図（横 Ink↑、縦 VCC_ex↓）
+    <EB_PAPER_DIR>/figures/tradeoff.png / .pdf（論文は .png を読む。.pdf は git に入れない）  … データセットごとの散布図（横 Ink↑、縦 VCC↓）
     <EB_PAPER_DIR>/tables/tradeoff_numbers.tex  … 本文用マクロ（\\Trade...）
     results/tradeoff/SUMMARY.md                 … PR に貼る要約
 
 各点は airlines の調整で試した 1 組。大きい縁取りの点が、表に使った（airlines で選んだ）組。
 同じ Ink で比べるための数値:
-  ・提案手法の選んだ組の Ink を x0 とし、各比較手法について「Ink >= x0 の組の中で VCC_ex が最小の値」
-  ・その値が提案手法の VCC_ex より小さい組があるかどうか
+  ・提案手法の選んだ組の Ink を x0 とし、各比較手法について「Ink >= x0 の組の中で VCC が最小の値」
+  ・その値が提案手法の VCC より小さい組があるかどうか
 パラメータを選び直すものではない（tradeoff.py の注記）。
 """
 from __future__ import annotations
@@ -69,11 +69,11 @@ def find(rows: list[dict], params: dict) -> dict | None:
 def straight_vcc(ds: str) -> float:
     d = EVAL_DIR / json.load(open(EVAL_DIR / f"{ds}-latest.json"))["dir"]
     label = json.load(open(d / "manifest.json"))["label"]
-    return json.load(open(d / f"{label}evaluate_result.json"))["Straight"]["vcc_excess"]
+    return json.load(open(d / f"{label}evaluate_result.json"))["Straight"]["vcc"]
 
 
 def main() -> int:
-    macros, md = [], ["# Ink と VCC_ex のトレードオフ（make_tradeoff.py が自動生成）", "",
+    macros, md = [], ["# Ink と VCC のトレードオフ（make_tradeoff.py が自動生成）", "",
                       "各点は airlines の調整で試した 1 組。パラメータは選び直していない。", ""]
     fig, axes = plt.subplots(1, len(DATASETS), figsize=(7.0, 2.3))
     for ax, ds in zip(axes, DATASETS):
@@ -87,12 +87,12 @@ def main() -> int:
         ax.text(0.99, base, "straight lines", color="#666666", fontsize=6.5,
                 ha="right", va="bottom", transform=ax.get_yaxis_transform())
         ours = find(data["fermat"], chosen_params("fermat"))
-        x0, y0 = ours["ink_reduction"], ours["vcc_excess"]
+        x0, y0 = ours["ink_reduction"], ours["vcc"]
         D = macro_part(ds)
         macros += [rf"\newcommand{{\Trade{D}FermatInk}}{{{x0:.3f}}}",
-                   rf"\newcommand{{\Trade{D}FermatVccEx}}{{{y0:.3f}}}"]
-        md += [f"## {ds}", "", f"提案手法（選んだ組）: Ink {x0:.3f}, VCC_ex {y0:.3f}。直線の VCC_ex {base:.3f}", "",
-               "| 手法 | 組の数 | Ink >= 提案の組の数 | その中の VCC_ex 最小 | 提案より小さい組 |",
+                   rf"\newcommand{{\Trade{D}FermatVcc}}{{{y0:.3f}}}"]
+        md += [f"## {ds}", "", f"提案手法（選んだ組）: Ink {x0:.3f}, VCC {y0:.3f}。直線の VCC {base:.3f}", "",
+               "| 手法 | 組の数 | Ink >= 提案の組の数 | その中の VCC 最小 | 提案より小さい組 |",
                "|---|---|---|---|---|"]
         for m, (label, color, marker) in STYLE.items():
             rows = data[m]
@@ -100,12 +100,12 @@ def main() -> int:
                 print(f"[{ds}] {m} の結果がまだありません")
                 continue
             x = np.array([r["ink_reduction"] for r in rows])
-            y = np.array([r["vcc_excess"] for r in rows])
+            y = np.array([r["vcc"] for r in rows])
             ax.scatter(x, y, s=10, c=color, marker=marker, alpha=0.55, linewidths=0, zorder=2,
                        label=label)
             c = find(rows, chosen_params(m))
             if c is not None:
-                ax.scatter([c["ink_reduction"]], [c["vcc_excess"]], s=42, c=color, marker=marker,
+                ax.scatter([c["ink_reduction"]], [c["vcc"]], s=42, c=color, marker=marker,
                            edgecolors="#191919", linewidths=0.9, zorder=4)
             M = macro_part(m)
             macros.append(rf"\newcommand{{\Trade{D}{M}N}}{{{len(rows)}}}")
@@ -114,7 +114,7 @@ def main() -> int:
                 macros += [rf"\newcommand{{\Trade{D}FermatNBelowStraight}}{{{len(below)}}}",
                            rf"\newcommand{{\Trade{D}FermatMaxInkBelowStraight}}{{{below.max():.3f}}}" if len(below)
                            else rf"\newcommand{{\Trade{D}FermatMaxInkBelowStraight}}{{--}}"]
-                md.append(f"| (提案手法で直線より VCC_ex が小さい組) | {len(below)} | その最大 Ink "
+                md.append(f"| (提案手法で直線より VCC が小さい組) | {len(below)} | その最大 Ink "
                           f"{below.max() if len(below) else float('nan'):.3f} | | |")
                 continue
             macros.append(rf"\newcommand{{\Trade{D}{M}NBelowAny}}{{{int((y < y0).sum())}}}")
@@ -130,7 +130,7 @@ def main() -> int:
         ax.axvline(x0, color="#257de0", lw=0.6, ls=":", zorder=1)
         ax.set_title(TITLE[ds], fontsize=8)
         ax.set_xlabel("ink reduction (higher = more bundled)", fontsize=7)
-        ax.set_ylabel(r"$\mathrm{VCC}_\mathrm{ex}$ (lower is better)", fontsize=7)
+        ax.set_ylabel(r"VCC (lower is better)", fontsize=7)
         ax.set_yscale("log")
         ticks = [1, 1.5, 2, 3, 4, 6, 10, 15, 20, 30, 40, 60]
         ax.yaxis.set_major_locator(matplotlib.ticker.FixedLocator(ticks))

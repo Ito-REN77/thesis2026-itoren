@@ -30,9 +30,9 @@ from common_io import load_dataset  # noqa: E402
 
 LABEL = {"fermat": "Ours", "fdeb": "FDEB", "kdeeb": "KDEEB", "epb": "EPB", "sepb": "S-EPB",
          "cubu": "CUBu", "ffteb": "FFTEB",
-         "cubu_default": "CUBu (paper defaults)", "ffteb_default": "FFTEB (paper defaults)", "mingle": "MINGLE", "winding_roads": "Winding Roads"}
-# 並び: Straight → 提案手法 → グラフ型 → 画像型（調整した値・原論文の推奨値）。7 枚以上は 2 段に並べる
-ORDER = ["fermat", "epb", "sepb", "cubu", "cubu_default", "ffteb", "ffteb_default",
+ "mingle": "MINGLE", "winding_roads": "Winding Roads"}
+# 並び: Straight → 提案手法 → グラフ型 → 画像型
+ORDER = ["fermat", "epb", "sepb", "cubu",
          "fdeb", "kdeeb", "mingle", "winding_roads"]
 
 
@@ -72,15 +72,19 @@ def main() -> int:
             with open(f) as fh:
                 panels.append((LABEL.get(c["name"], c["name"]), [np.asarray(p) for p in json.load(fh)]))
 
-        ncol = len(panels) if len(panels) <= 6 else int(np.ceil(len(panels) / 2))
+        # 4 枚までは 1 行、それより多いときは 2 行に分けて 1 枚を大きくする
+        ncol = len(panels) if len(panels) <= 4 else int(np.ceil(len(panels) / 2))
         nrow = int(np.ceil(len(panels) / ncol))
-        fig, axes = plt.subplots(nrow, ncol, figsize=(2.2 * ncol, 2.4 * nrow), squeeze=False)
-        for ax in axes.flat[len(panels):]:
-            ax.axis("off")
         # 描画範囲は全手法の線がすべて収まる大きさにそろえる（はみ出した線を切って隠さない）
         allpts = np.concatenate([np.concatenate(p) for _, p in panels] + [pos])
         lo, hi = allpts.min(axis=0), allpts.max(axis=0)
         pad = 0.02 * (hi - lo).max()
+        # パネルの高さをデータの縦横比に合わせる（横長のレイアウトで上下に余白が出ないように）
+        aspect = (hi[1] - lo[1] + 2 * pad) / (hi[0] - lo[0] + 2 * pad)
+        fig, axes = plt.subplots(nrow, ncol, figsize=(2.2 * ncol, (2.2 * aspect + 0.25) * nrow),
+                                 squeeze=False)
+        for ax in axes.flat[len(panels):]:
+            ax.axis("off")
         for ax, (title, paths) in zip(axes.flat, panels):
             draw(ax, paths, pos, title)
             ax.set_xlim(lo[0] - pad, hi[0] + pad)

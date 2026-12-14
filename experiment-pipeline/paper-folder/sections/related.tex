@@ -14,6 +14,12 @@ makes this real-time on the GPU.
 In all of these, bundles are shaped by the edges, and nodes enter only as endpoints.
 Edge-path bundling~\cite{wallinger2022epb,wallinger2023sepb} instead routes an edge along a
 path in the graph itself to reduce independent-edge ambiguity.
+Two bundling methods route edges on a structure built from the drawing.
+Winding Roads~\cite{lambert2010winding} computes the routes on a grid built from the graph, and
+Pupyrev et al.~\cite{pupyrev2016ordered} route the edges to minimize a weighted sum of their
+total length and ink, so that edges share routes, and draw them without crossing nodes.
+In our method the nodes alone define a continuous refractive-index field, and each edge is routed
+independently with no term that rewards sharing a route.
 
 \paragraph{Evaluating bundled drawings.}
 Graph drawings are traditionally assessed with aesthetic metrics such as the number of edge
@@ -21,49 +27,28 @@ crossings~\cite{purchase2002metrics}, and crossings at shallow angles are known 
 readability~\cite{huang2008crossing}.
 Bundled drawings are usually compared by ink reduction and
 distortion~\cite{gansner2011mingle,wallinger2022epb}.
-Faithfulness asks whether a drawing represents the underlying graph
-unambiguously~\cite{nguyen2013faithfulness}; building on it, Wallinger et
-al.~\cite{wallinger2022epb} defined the ambiguity of a bundled drawing as the fraction of false
+Wallinger et al.~\cite{wallinger2022epb} defined the ambiguity of a bundled drawing as the fraction of false
 neighbours that a reader could reach by following nearly parallel or shallowly crossing curves.
 Luo et al.~\cite{luo2012ambiguityfree} proposed an ambiguity-free bundling for the local
 detailed view of an interactive interface.
-More recently, a set of edge-, bundle- and global-level metrics was proposed together with a
-benchmark of 115 datasets~\cite{wallinger2026metrics}, and a qualitative study found that people
-prefer bundled drawings but follow false connections in tightly bundled
-ones~\cite{wallinger2025perceive}.
+A qualitative study found that people prefer bundled drawings but follow false connections in
+tightly bundled ones~\cite{wallinger2025perceive}.
 Most of these measures concern how edges relate to each other or to their straight-line drawing;
 our metric (\cref{sec:metric}) instead counts the territories of unrelated nodes that an edge
 passes through, and we report it alongside ink, distortion and ambiguity.
 
-\paragraph{Edge routing around nodes.}
-Edge routing draws edges as curves that avoid node obstacles.
-Dwyer and Nachmanson~\cite{dwyer2010routing} route edges around node boundaries quickly,
-Pupyrev et al.~\cite{pupyrev2016ordered} combine routing with ordered bundles, and
-Bouts and Speckmann~\cite{bouts2015clustered} build a sparse routing graph so that edges
-are bundled while avoiding obstacles.
-Winding Roads~\cite{lambert2010winding} routes edges through a grid built from the node
-layout and bundles them by updating edge weights along shared routes.
-Like these methods we use the nodes to decide routes, but we neither build a discrete
-routing graph nor treat nodes as hard obstacles: the nodes define a smooth cost field
-and each edge is its continuous least-time path.
-
-\paragraph{Gravitational lensing and lenses in visualization.}
-Our field is borrowed from gravitational lensing.
-In the weak-field limit, a mass acts on light like a medium whose refractive index exceeds one
-by an amount proportional to $1/r$, and the images of a lensed source are the stationary points
-of the light travel time, i.e.\ they follow Fermat's
-principle~\cite{schneider1992lenses,blandford1986fermat,perlick2004lensing}.
-\Cref{eq:field} starts from this $1/r$ form for every node, softens it at the node and screens it
-beyond a length $R$.
-With the screening length selected in our experiments (\cref{tab:params}), the field is
-effectively short-ranged, so the analogy lies in the variational principle, not in the shape of
-the potential.
-A lens produces one image for every stationary point, including saddles and
-maxima~\cite{blandford1986fermat}; we draw only the global minimum, so each edge has exactly one
-curve.
-In visualization, a lens usually denotes an interactive tool that alters a region of the
-view~\cite{tominski2017lenses}.
-EdgeLens~\cite{wong2003edgelens} is the closest such tool: it bends edges away from a focus point
-so that nodes there are no longer covered.
-Our method applies a similar idea to every node at once, as a static drawing without
-interaction.
+\paragraph{Gravitational lensing.}
+In gravitational lensing, light from a distant source that passes a galaxy is slowed down near
+its mass.
+In the weak-field limit this acts like a medium whose refractive index exceeds one by an amount
+proportional to $1/r$, and the light that reaches an observer follows paths whose travel time is
+stationary, i.e.\ Fermat's principle~\cite{schneider1992lenses,blandford1986fermat,perlick2004lensing}.
+Light that would pass through the mass takes long, so the observer sees images of the source beside
+the galaxy rather than behind it.
+We borrow two parts of this: every node slows light down around it, and an edge is the
+least-time path of light between two fixed points, its endpoints.
+We change three parts.
+The $1/r$ form is softened at the node and cut off at a distance (\cref{sec:method}); the
+endpoints of an edge do not slow down their own edge; and whereas a lens produces one image for
+every stationary point, including saddles and maxima~\cite{blandford1986fermat}, we draw only the
+fastest path, so each edge has exactly one curve.

@@ -13,17 +13,6 @@
   pages     = {345--405},
 }
 
-@inproceedings{bouts2015clustered,
-  title     = {Clustered edge routing},
-  doi       = {10.1109/pacificvis.2015.7156356},
-  booktitle = {2015 IEEE Pacific Visualization Symposium (PacificVis)},
-  publisher = {IEEE},
-  author    = {Bouts, Quirijn W. and Speckmann, Bettina},
-  year      = {2015},
-  month     = apr,
-  pages     = {55--62},
-}
-
 @article{cui2008gbec,
   title     = {Geometry-Based Edge Clustering for Graph Visualization},
   volume    = {14},
@@ -35,18 +24,6 @@
   year      = {2008},
   month     = nov,
   pages     = {1277--1284},
-}
-
-@inproceedings{dwyer2010routing,
-  title     = {Fast Edge-Routing for Large Graphs},
-  doi       = {10.1007/978-3-642-11805-0_15},
-  booktitle = {Graph Drawing (GD 2009)},
-  series    = {Lecture Notes in Computer Science},
-  volume    = {5849},
-  publisher = {Springer Berlin Heidelberg},
-  author    = {Dwyer, Tim and Nachmanson, Lev},
-  year      = {2010},
-  pages     = {147--158},
 }
 
 @article{ersoy2011skeleton,
@@ -112,19 +89,6 @@
   pages     = {865--874},
 }
 
-@article{lambert2010winding,
-  title     = {Winding Roads: Routing edges into bundles},
-  volume    = {29},
-  doi       = {10.1111/j.1467-8659.2009.01700.x},
-  number    = {3},
-  journal   = {Computer Graphics Forum},
-  publisher = {Wiley},
-  author    = {Lambert, A. and Bourqui, R. and Auber, D.},
-  year      = {2010},
-  month     = jun,
-  pages     = {853--862},
-}
-
 @article{lhuillier2017star,
   title     = {State of the Art in Edge and Trail Bundling Techniques},
   volume    = {36},
@@ -136,18 +100,6 @@
   year      = {2017},
   month     = jun,
   pages     = {619--645},
-}
-
-@article{pupyrev2016ordered,
-  title     = {Edge routing with ordered bundles},
-  volume    = {52},
-  doi       = {10.1016/j.comgeo.2015.10.005},
-  journal   = {Computational Geometry},
-  publisher = {Elsevier BV},
-  author    = {Pupyrev, Sergey and Nachmanson, Lev and Bereg, Sergey and Holroyd, Alexander E.},
-  year      = {2016},
-  month     = feb,
-  pages     = {18--33},
 }
 
 @article{sethian1996fmm,
@@ -207,6 +159,7 @@
   volume    = {42},
   doi       = {10.1111/cgf.14789},
   number    = {6},
+  pages     = {e14789},
   journal   = {Computer Graphics Forum},
   publisher = {Wiley},
   author    = {Wallinger, Markus and Archambault, Daniel and Auber, David and N{\"o}llenburg, Martin and Peltonen, Jaakko},
@@ -248,50 +201,6 @@
   pages     = {9},
 }
 
-@inproceedings{wong2003edgelens,
-  title     = {{EdgeLens}: an interactive method for managing edge congestion in graphs},
-  doi       = {10.1109/infvis.2003.1249008},
-  booktitle = {IEEE Symposium on Information Visualization 2003},
-  publisher = {IEEE},
-  author    = {Wong, N. and Carpendale, S. and Greenberg, S.},
-  year      = {2003},
-  pages     = {51--58},
-}
-
-@article{tominski2017lenses,
-  title     = {Interactive Lenses for Visualization: An Extended Survey},
-  volume    = {36},
-  doi       = {10.1111/cgf.12871},
-  number    = {6},
-  journal   = {Computer Graphics Forum},
-  publisher = {Wiley},
-  author    = {Tominski, C. and Gladisch, S. and Kister, U. and Dachselt, R. and Schumann, H.},
-  year      = {2017},
-  pages     = {173--200},
-}
-
-@inproceedings{lhuillier2017ffteb,
-  title     = {{FFTEB}: Edge bundling of huge graphs by the Fast Fourier Transform},
-  doi       = {10.1109/pacificvis.2017.8031594},
-  booktitle = {2017 IEEE Pacific Visualization Symposium (PacificVis)},
-  publisher = {IEEE},
-  author    = {Lhuillier, Antoine and Hurter, Christophe and Telea, Alexandru},
-  year      = {2017},
-  month     = apr,
-  pages     = {190--199},
-}
-
-@inproceedings{nguyen2013faithfulness,
-  title     = {On the Faithfulness of Graph Visualizations},
-  doi       = {10.1109/pacificvis.2013.6596147},
-  booktitle = {2013 IEEE Pacific Visualization Symposium (PacificVis)},
-  publisher = {IEEE},
-  author    = {Nguyen, Quan and Eades, Peter and Hong, Seok-Hee},
-  year      = {2013},
-  month     = feb,
-  pages     = {209--216},
-}
-
 @inproceedings{huang2008crossing,
   title     = {Effects of Crossing Angles},
   doi       = {10.1109/pacificvis.2008.4475457},
@@ -328,16 +237,6 @@
   pages     = {1--14},
 }
 
-@article{wallinger2026metrics,
-  title     = {Quantitative Metrics for Edge Bundling of Network Visualizations},
-  doi       = {10.1111/cgf.70443},
-  journal   = {Computer Graphics Forum},
-  publisher = {Wiley},
-  author    = {Wallinger, M. and Miller, J. and Maftei, A. and Kobourov, S. G.},
-  year      = {2026},
-  month     = jun,
-}
-
 @article{luo2012ambiguityfree,
   title     = {Ambiguity-Free Edge-Bundling for Interactive Graph Visualization},
   volume    = {18},
@@ -362,4 +261,46 @@
   year      = {2009},
   month     = mar,
   pages     = {361--362},
+}
+
+% 比較に使った公式の実装（OSF の DOI と GitHub のコミットで確認, 2026-12-14）
+@misc{wallinger2021epbcode,
+  author       = {Markus Wallinger},
+  title        = {Edge-Path Bundling},
+  howpublished = {Open Science Framework},
+  year         = {2021},
+  doi          = {10.17605/OSF.IO/T4H6J}
+}
+
+@misc{telea2026cubucode,
+  author       = {Alexandru Telea},
+  title        = {{CUBu}: {CUDA} Bundling Software},
+  howpublished = {\url{https://github.com/AlexTelea/CUBu}, commit 6b7a073},
+  url          = {https://github.com/AlexTelea/CUBu},
+  year         = {2026}
+}
+
+@article{lambert2010winding,
+  title     = {Winding Roads: Routing edges into bundles},
+  volume    = {29},
+  doi       = {10.1111/j.1467-8659.2009.01700.x},
+  number    = {3},
+  journal   = {Computer Graphics Forum},
+  publisher = {Wiley},
+  author    = {Lambert, A. and Bourqui, R. and Auber, D.},
+  year      = {2010},
+  month     = jun,
+  pages     = {853--862},
+}
+
+@article{pupyrev2016ordered,
+  title     = {Edge routing with ordered bundles},
+  volume    = {52},
+  doi       = {10.1016/j.comgeo.2015.10.005},
+  journal   = {Computational Geometry},
+  publisher = {Elsevier BV},
+  author    = {Pupyrev, Sergey and Nachmanson, Lev and Bereg, Sergey and Holroyd, Alexander E.},
+  year      = {2016},
+  month     = feb,
+  pages     = {18--33},
 }

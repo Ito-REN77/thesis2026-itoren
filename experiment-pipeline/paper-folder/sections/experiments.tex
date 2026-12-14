@@ -3,78 +3,50 @@
 % 日本語版 sections_ja/experiments.tex も合わせて直す
 
 \paragraph{Datasets.}
-We tuned all parameters on \emph{airlines}, the US airline network used by
+We use two datasets: \emph{airlines}, the US airline network used by
 FDEB~\cite{holten2009fdeb} and later bundling papers (\Data{AirlinesNodes} nodes,
-\Data{AirlinesEdges} edges), and evaluate on \emph{eurosis} (\Data{EurosisNodes} nodes,
+\Data{AirlinesEdges} edges), and \emph{eurosis} (\Data{EurosisNodes} nodes,
 \Data{EurosisEdges} edges), a web-mapping study of science-in-society actors in 12 European countries
 distributed with Gephi~\cite{bastian2009gephi}\footnote{\url{https://github.com/gephi/gephi.github.io/tree/master/datasets}},
 using the same parameter values for both.
-Both files list many node pairs twice, once in each direction; we treat both graphs as undirected
-and keep one edge per pair, which gives the edge counts above.
+Both files list many node pairs in both directions; we keep one undirected edge per pair so that
+every edge has the same weight in the scores.
 Eurosis has the strong cluster structure that our method targets: Louvain community detection
 yields a modularity of \Data{EurosisModularity}, against \Data{AirlinesModularity} for airlines.
 
 \paragraph{Baselines.}
-We compare with straight lines and four established bundling methods: two image-based methods,
-CUBu~\cite{vanderzwan2016cubu} and FFTEB~\cite{lhuillier2017ffteb}, which move edges toward a
-kernel density of the edges, and two graph-based methods, edge-path bundling
-(EPB)~\cite{wallinger2022epb} and its spanner-based variant
-S-EPB~\cite{wallinger2023sepb}, which route an edge along a path in the graph.
-All four were implemented by us on the CPU following the original papers.
-To give the baselines their best chance, we tuned each of them on airlines for the goal of its own
-paper rather than for our metric: maximum ink reduction for CUBu and FFTEB, and maximum ink
-reduction for EPB and S-EPB without increasing ambiguity (below) beyond that of the published
-default parameters.
-Parameters that the original papers leave unspecified, such as the rate at which the kernel
-shrinks, were included in the tuning.
-Our method was tuned with the same criterion as CUBu and FFTEB, maximum ink reduction, so
-$\VCCex$ was never used to choose any parameter.
-For all methods tuned for ink, settings whose curves extend beyond the bounding box of the nodes by
-more than 25\% of its longer side were excluded.
-We tried \Tune{CubuTrials} settings for CUBu, \Tune{FftebTrials} for FFTEB, \Tune{EpbTrials} for
-EPB, \Tune{SepbTrials} for S-EPB and \Tune{FermatTrials} for our method; all trials are reported
-in the supplemental material.
-Because maximal ink reduction makes the image-based methods much more aggressive than in their
-papers, we also report CUBu and FFTEB with the settings recommended by their authors
-(CUBu: kernel radius 5\% of the image and 15 iterations; FFTEB: kernel radius 10\% and 10
-iterations; the kernel decay rate, which neither paper gives, is the tuned one).
-These reference rows are shown in the tables and \cref{fig:teaser} but are not part of the
-statistical comparison.
-
-\paragraph{Equal-ink comparison.}
-Tuned settings differ in how much they bundle, and bundling more tends to cross more cells.
-To compare methods at equal ink reduction, we reran every setting tried during tuning on both
-datasets and recorded $\VCCex$ for each.
-This only describes the trade-off; no parameter was re-selected from it.
+We compare with straight lines and three bundling methods: the image-based
+CUBu~\cite{vanderzwan2016cubu} and the graph-based edge-path bundling (EPB)~\cite{wallinger2022epb}
+and S-EPB~\cite{wallinger2023sepb}, its faster variant using graph spanners.
+We ran the authors' code: the Python code of EPB and S-EPB~\cite{wallinger2021epbcode}, and the
+CUDA code of CUBu~\cite{telea2026cubucode} with a command-line driver added in place of its
+interactive interface.
+We used $k=\Tune{EpbK}$ and $d=\Tune{EpbD}$ for EPB, $t=\Tune{SepbT}$ and $\rho=\Tune{SepbRho}$
+for S-EPB, an initial kernel radius of \Tune{CubuPR} of the image width and \Tune{CubuIterations}
+iterations for CUBu, and $m=\Tune{FermatRgRel}\,\dnn$, $\varepsilon=\Tune{FermatEpsRel}\,\dnn$,
+$R=\Tune{FermatScreenRel}\,\dnn$ and $h=0.25\,\dnn$ for our method.
 
 \paragraph{Metrics and test.}
-The primary metric is $\VCCex$ (\cref{eq:vccex}).
-For each baseline we apply a two-sided Wilcoxon signed-rank test to the per-edge
-differences in $\VCCex$ between our method and the baseline, and correct the $p$-values
-for the number of baselines with the Holm method at $\alpha=0.05$.
-Edges in a bundled drawing are not independent of each other and there are thousands of them, so
-we treat the $p$-values as descriptive and base our conclusions on effect sizes: the mean
-$\VCCex$, its ratio to straight lines, the median per-edge difference, and the fractions of edges
-on which our method is better and worse.
-As secondary metrics, used for description but not for deciding the comparison, we
-report ink reduction, distortion and ambiguity as defined for edge-path
-bundling~\cite{wallinger2022epb}, and the fraction of curve length outside the convex hull.
-Ambiguity $\mathrm{Amb}_\delta$ is the fraction of nodes that appear connected to a node through
-nearly parallel curves but are more than $\delta$ hops away from it in the graph, averaged over
-nodes; we report $\delta=1$ and $2$.
-We compute it as in the authors' published implementation~\cite{wallinger2023sepb} (a grid
-400 pixels wide, an angle threshold of $10^\circ$), which reproduces their values for straight
-lines on airlines.
-All drawings are resampled to 100 points per edge before computing the metrics.
+The primary metric is $\VCC$ (\cref{eq:vccex}).
+It counts cells, but the size of the count does not directly measure how hard an edge is to
+read: an edge that crosses twice as many cells is not necessarily twice as hard to read.
+We therefore compare methods edge by edge only by which count is smaller, and test the
+difference with a sign test ($\alpha=0.05$).
+The tables report the total number of crossings over all edges, i.e.\ how many times an edge
+crosses the cell of an unrelated node.
+As secondary metrics we report ink reduction, distortion and ambiguity as defined for
+EPB~\cite{wallinger2022epb}, and the fraction of curve length outside the convex hull of the nodes.
+Ambiguity is the fraction of nodes that appear connected to a node through nearly parallel
+curves but are not its neighbours, averaged over nodes; we compute it with the authors'
+code~\cite{wallinger2021epbcode}.
+All drawings are resampled to 100 points per edge.
 
 % 2 段抜きの図は置いた位置より後のページにしか出ないので、ここ（結果の節の前）に置く
 \begin{figure*}[tb]
   \centering
-  \Figure{tradeoff.png}{0.9\textwidth}{Ink reduction vs. VCC\_ex for every setting tried in tuning}
-  \caption{Ink reduction and $\VCCex$ (log scale) of every parameter setting tried during tuning,
-    rerun on both datasets. Outlined markers are the settings selected on airlines and used in
-    \cref{tab:res-eurosis,tab:res-airlines}; the dotted line marks the ink reduction of our selected
-    setting and the dashed line $\VCCex$ of straight lines. Ink here is measured per drawing, so it
-    differs slightly from the tables.}
-  \label{fig:tradeoff}
+  \Figure{compare_airlines.png}{0.9\textwidth}{Airlines: Straight / Ours / EPB / S-EPB / CUBu}
+  \caption{The airlines graph drawn as in \cref{fig:teaser}.
+    Our method routes part of the edges around the outside of the layout
+    (\Res{AirlinesFermatOutLenPct}\% of its curve length lies outside the convex hull of the nodes).}
+  \label{fig:airlines}
 \end{figure*}

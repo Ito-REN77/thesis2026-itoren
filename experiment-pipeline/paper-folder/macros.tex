@@ -6,7 +6,7 @@
 \newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: \JP{#1}]}}}
 
 % 実験結果の数値は make_tables.py が tables/numbers.tex に書き出す（手で書かない）。
-% \Res{EurosisFermatVccEx} → \ResEurosisFermatVccEx。未生成なら赤い ?? を出してビルドは通す。
+% \Res{EurosisFermatVcc} → \ResEurosisFermatVcc。未生成なら赤い ?? を出してビルドは通す。
 \IfFileExists{tables/numbers.tex}{\input{tables/numbers.tex}}{}
 \newcommand{\Res}[1]{%
   \ifcsname Res#1\endcsname\csname Res#1\endcsname
@@ -22,17 +22,6 @@
   \ifcsname Data#1\endcsname\csname Data#1\endcsname
   \else\textcolor{red}{\textbf{??}}\fi}
 
-% 標本化の確認（\CheckEurosisFermatViolFine など。check_sampling.py が出す）。本文では \Samp{EurosisFermatViolFine} と書く（\Check は amsmath と衝突するので使わない）。未生成なら赤い ??
-\IfFileExists{tables/check_numbers.tex}{\input{tables/check_numbers.tex}}{}
-\newcommand{\Samp}[1]{%
-  \ifcsname Check#1\endcsname\csname Check#1\endcsname
-  \else\textcolor{red}{\textbf{??}}\fi}
-
-% Ink と VCC_ex のトレードオフ（\TradeEurosisCubuMinVccAtInk など。make_tradeoff.py が出す）。未生成なら赤い ??
-\IfFileExists{tables/tradeoff_numbers.tex}{\input{tables/tradeoff_numbers.tex}}{}
-\newcommand{\Trade}[1]{%
-  \ifcsname Trade#1\endcsname\csname Trade#1\endcsname
-  \else\textcolor{red}{\textbf{??}}\fi}
 
 % 自動生成の表。無ければ枠だけ出す
 \newcommand{\ResultTable}[1]{%
@@ -46,6 +35,5 @@
 
 % 記法
 \newcommand{\VCC}{\mathrm{VCC}}
-\newcommand{\VCCex}{\mathrm{VCC}_\mathrm{ex}}
 \newcommand{\dnn}{d}
 
