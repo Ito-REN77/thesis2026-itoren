@@ -48,6 +48,30 @@ exec(_src.replace("def voronoi_crossing_counts_exact", "def crossing_pairs").rep
 crossing_pairs = _ns["crossing_pairs"]
 
 
+def cell_polygons(P):
+    """描画用のボロノイ領域の多角形。有界でない領域は、ノード群の外接矩形を 10% 広げた範囲で
+    格子点の最近傍から近似する（描画のためだけ。数え方には使わない）"""
+    from scipy.spatial import ConvexHull
+    vor = Voronoi(P)
+    lo, hi = P.min(0), P.max(0)
+    span = (hi - lo).max()
+    far = np.concatenate([lo - 0.1 * span, hi + 0.1 * span])
+    polys = []
+    for i in range(len(P)):
+        reg = vor.regions[vor.point_region[i]]
+        polys.append(None if (-1 in reg or not reg) else np.clip(vor.vertices[reg], far[:2], far[2:]))
+    gx, gy = np.meshgrid(np.linspace(far[0], far[2], 800), np.linspace(far[1], far[3], 800))
+    G = np.stack([gx.ravel(), gy.ravel()], 1)
+    own = cKDTree(P).query(G)[1]
+    for i in range(len(P)):
+        if polys[i] is None:
+            q = G[own == i]
+            if len(q) >= 3:
+                polys[i] = q[ConvexHull(q).vertices]
+    ridges = [vor.vertices[[x, y]] for x, y in vor.ridge_vertices if x >= 0 and y >= 0]
+    return polys, ridges
+
+
 def latest_eval(ds: str) -> Path:
     cands = [p for p in (REPO_ROOT / "results" / "eval").glob(f"{ds}-*")
              if (p / "manifest.json").exists() and not (p / "INVALID.md").exists()]
@@ -78,30 +102,10 @@ def main() -> int:
         _, v = crossing_pairs(P, src, tgt, paths, tri)
         loads.append(np.bincount(v, minlength=len(P)))
 
-    vor = Voronoi(P)
+    polys, ridges = cell_polygons(P)
     d = np.median(cKDTree(P).query(P, k=2)[0][:, 1])
     lo, hi = P.min(0), P.max(0)
     span = (hi - lo).max()
-    # 有界でない領域は、ノード群の外接矩形を 10% 広げた範囲で切る
-    far = np.concatenate([lo - 0.1 * span, hi + 0.1 * span])
-    polys = []
-    for i in range(len(P)):
-        reg = vor.regions[vor.point_region[i]]
-        if -1 in reg or not reg:
-            # 有界でない領域：近くの点を格子で取り、最も近いノードが i の点の凸包で近似する
-            polys.append(None)
-        else:
-            polys.append(np.clip(vor.vertices[reg], far[:2], far[2:]))
-    # 有界でない領域の近似（描画のためだけ）
-    gx, gy = np.meshgrid(np.linspace(far[0], far[2], 500), np.linspace(far[1], far[3], 500))
-    G = np.stack([gx.ravel(), gy.ravel()], 1)
-    own = cKDTree(P).query(G)[1]
-    from scipy.spatial import ConvexHull
-    for i in range(len(P)):
-        if polys[i] is None:
-            q = G[own == i]
-            if len(q) >= 3:
-                polys[i] = q[ConvexHull(q).vertices]
     ok = [i for i in range(len(P)) if polys[i] is not None]
 
     T = cKDTree(P)
@@ -120,7 +124,6 @@ def main() -> int:
     vmax = max(l.max() for l in loads)
     norm = LogNorm(vmin=1, vmax=vmax)
     cmap = plt.get_cmap("Oranges")
-    ridges = [vor.vertices[[x, y]] for x, y in vor.ridge_vertices if x >= 0 and y >= 0]
 
     n = len(panels)
     asp = (hi[1] - lo[1]) / (hi[0] - lo[0])

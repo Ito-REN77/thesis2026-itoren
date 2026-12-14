@@ -14,7 +14,7 @@ params:
   exclusion: true
   exclusion_hops: 0
   margin_rel: 1.0
-  min_margin_rel: 8.0
+  min_margin_rel: 0.0   # 長方形の各辺はエッジの長さだけ広げる（最低値 8d は 2026-12-15 に伊藤の指示でなくした。調整し直しても同じ組: fermat-nomin-20261214T200422Z。reports/18）
   n_samples: 100
   smooth_iters: 8
   smooth_lambda: 0.25

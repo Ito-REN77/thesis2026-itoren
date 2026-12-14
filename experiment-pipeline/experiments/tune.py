@@ -103,7 +103,7 @@ GRID7 = {
 }
 # fermat の固定パラメータ（調整しない）
 FERMAT_FIXED = {"grid_rel": 0.25, "rg_mode": "uniform", "exclusion": True, "exclusion_hops": 0,
-                "margin_rel": 1.0, "min_margin_rel": 8.0, "n_samples": 100,
+                "margin_rel": 1.0, "min_margin_rel": 0.0, "n_samples": 100,  # 最低値 8d は 2026-12-15 になくした（reports/18）
                 "smooth_iters": 8, "smooth_lambda": 0.25}
 COMMAND = {
     "fdeb": "python baselines/fdeb.py --dataset {dataset} --out {out} --K {K} --S0 {S0} --threshold {threshold}",

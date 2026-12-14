@@ -140,3 +140,8 @@
 - 2026-12-14T19:24:27.412645+00:00 OK   eurosis-fermat-fullgrid-e247076735 (251s, 6462 edges) config=experiments\configs\explore\fermat_fullgrid_eurosis.yaml
 - 2026-12-14T19:59:48.394668+00:00 OK   airlines-fermat-nomin-588858cb7f (9s, 1297 edges) config=experiments\configs\explore\fermat_nomin_airlines.yaml
 - 2026-12-14T19:59:57.974775+00:00 OK   eurosis-fermat-nomin-c1d80ff9eb (23s, 6462 edges) config=experiments\configs\explore\fermat_nomin_eurosis.yaml
+- 2026-12-14T20:21:40.459433+00:00 OK   explore_diseasome-fermat-diseasome-be986530dd (13s, 2738 edges) config=experiments\configs\explore\fermat_diseasome.yaml
+- 2026-12-14T20:29:46.271408+00:00 OK   airlines-fermat-7ba74ba5e6 (14s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\fermat.yaml
+- 2026-12-14T20:30:00.289839+00:00 OK   eurosis-fermat-0297914c90 (40s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\fermat.yaml
+- EVAL OK airlines (4 methods) → airlines-fa827d992e
+- EVAL OK eurosis (4 methods) → eurosis-2de8340400
