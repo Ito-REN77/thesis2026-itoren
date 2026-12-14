@@ -20,22 +20,10 @@ the most of the second, so it does not reduce false connections in general.
 Reducing both at once, for example by routing edges through our field only along graph paths, is
 left for future work.
 
-\paragraph{What $\VCC$ does not show.}
-$\VCC$ and our method share one idea, that edges should keep away from unrelated nodes, so a
-low $\VCC$ is expected by construction and our win on it is not independent evidence of
-readability.
-Whether fewer crossed cells actually helps readers tell where edges end remains to be shown in a
-user study.
-$\VCC$ counts cells of unrelated nodes but not how deep a curve enters them or how close it
-passes to a node, and it is lower for curves that leave the convex hull.
-
 \paragraph{Limitations.}
 Edges are not independent, so the $p$-values overstate the certainty of the per-edge comparison.
 We evaluated on two datasets only, with one parameter setting per method.
-Paths are the fastest only up to the grid resolution, and every edge requires one fast
-marching solve in its rectangle: drawing eurosis took \Res{EurosisFermatTimeSec}\,s with
-\Res{EurosisFermatWorkers} worker processes on a desktop CPU, against \Res{EurosisSepbTimeSec}\,s
-for S-EPB on the same CPU and \Res{EurosisCubuTimeSec}\,s for CUBu on a GPU.
+Paths are the fastest only up to the grid resolution.
 
 \section{Conclusion}
 \label{sec:conclusion}
