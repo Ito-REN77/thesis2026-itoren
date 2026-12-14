@@ -11,12 +11,12 @@ Among the bundling methods we compared, ours is therefore the choice when edges 
 cells of unrelated nodes, and the baselines are the better choice when saving ink or low
 ambiguity comes first.
 
-\paragraph{Two kinds of false connection.}
+\paragraph{$\VCC$ and ambiguity.}
 An edge that passes over a node can look as if it ends there; $\VCC$ counts such cases.
-Ambiguity~\cite{wallinger2022epb} counts another kind: nodes that appear connected through nearly
-parallel curves.
-On eurosis our method has fewer of the first kind than the baselines, but on both datasets it has
-the most of the second, so it does not reduce false connections in general.
+Ambiguity~\cite{wallinger2022epb} counts nodes that appear connected through nearly parallel
+curves.
+On eurosis our method crosses fewer unrelated cells than the baselines, but on both datasets its
+ambiguity is the highest, so it does not reduce false connections in general.
 Reducing both at once is left for future work.
 
 \paragraph{Limitations.}
