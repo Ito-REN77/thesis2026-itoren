@@ -11,32 +11,17 @@
 the drawings.
 
 \paragraph{Comparison with bundling methods.}
-On eurosis, our method crosses fewer unrelated cells than each baseline on more edges than it
-crosses more (\cref{tab:pairs}), and all three differences are significant.
-On airlines, it does so against EPB and S-EPB, but the difference from CUBu is not significant.
-Many edges tie with every baseline.
-
-\begin{table}[tb]
-  \caption{Edge-by-edge comparison with each baseline. For every edge we count the unrelated
-    cells it crosses ($\VCC$) in our drawing and in the baseline's drawing. Fewer, Same, More:
-    percentage of edges for which our drawing crosses fewer, the same number of, or more cells.
-    $p$: sign test of whether Fewer and More differ, Holm-corrected.}
-  \label{tab:pairs}
-  \scriptsize\centering
-  \begin{tabular}{llrrrr}
-    \toprule
-    Data & Baseline & Fewer & Same & More & $p$ \\
-    \midrule
-    eurosis & CUBu & \Res{EurosisVsBetterPctCubu}\% & \Res{EurosisVsTiePctCubu}\% & \Res{EurosisVsWorsePctCubu}\% & \Res{EurosisVsPHolmCubu} \\
-            & EPB & \Res{EurosisVsBetterPctEpb}\% & \Res{EurosisVsTiePctEpb}\% & \Res{EurosisVsWorsePctEpb}\% & \Res{EurosisVsPHolmEpb} \\
-            & S-EPB & \Res{EurosisVsBetterPctSepb}\% & \Res{EurosisVsTiePctSepb}\% & \Res{EurosisVsWorsePctSepb}\% & \Res{EurosisVsPHolmSepb} \\
-    \midrule
-    airlines & CUBu & \Res{AirlinesVsBetterPctCubu}\% & \Res{AirlinesVsTiePctCubu}\% & \Res{AirlinesVsWorsePctCubu}\% & \Res{AirlinesVsPHolmCubu} \\
-             & EPB & \Res{AirlinesVsBetterPctEpb}\% & \Res{AirlinesVsTiePctEpb}\% & \Res{AirlinesVsWorsePctEpb}\% & \Res{AirlinesVsPHolmEpb} \\
-             & S-EPB & \Res{AirlinesVsBetterPctSepb}\% & \Res{AirlinesVsTiePctSepb}\% & \Res{AirlinesVsWorsePctSepb}\% & \Res{AirlinesVsPHolmSepb} \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+On eurosis, our method crosses fewer unrelated cells than CUBu on
+\Res{EurosisVsBetterPctCubu}\% of the edges and more on \Res{EurosisVsWorsePctCubu}\%;
+against EPB the fractions are \Res{EurosisVsBetterPctEpb}\% and \Res{EurosisVsWorsePctEpb}\%,
+and against S-EPB \Res{EurosisVsBetterPctSepb}\% and \Res{EurosisVsWorsePctSepb}\%.
+The remaining edges tie, and all three differences are significant
+after Holm correction.
+On airlines, our method is better on \Res{AirlinesVsBetterPctEpb}\% and worse on
+\Res{AirlinesVsWorsePctEpb}\% of the edges against EPB, and \Res{AirlinesVsBetterPctSepb}\% and
+\Res{AirlinesVsWorsePctSepb}\% against S-EPB, but against CUBu (\Res{AirlinesVsBetterPctCubu}\%
+and \Res{AirlinesVsWorsePctCubu}\%) the difference is not significant
+($p=$\,\Res{AirlinesVsPHolmCubu}).
 
 \paragraph{Comparison with straight lines.}
 On both datasets every bundling method, including ours, has more edges that cross more cells
