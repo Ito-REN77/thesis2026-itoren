@@ -14,6 +14,12 @@ makes this real-time on the GPU.
 In all of these, bundles are shaped by the edges, and nodes enter only as endpoints.
 Edge-path bundling~\cite{wallinger2022epb,wallinger2023sepb} instead routes an edge along a
 path in the graph itself to reduce independent-edge ambiguity.
+Two bundling methods route edges on a structure built from the drawing.
+Winding Roads~\cite{lambert2010winding} computes the routes on a grid built from the graph, and
+Pupyrev et al.~\cite{pupyrev2016ordered} route the edges to minimize a weighted sum of their
+total length and ink, so that edges share routes, and draw them without crossing nodes.
+In our method the nodes alone define a continuous refractive-index field, and each edge is routed
+independently with no term that rewards sharing a route.
 
 \paragraph{Evaluating bundled drawings.}
 Graph drawings are traditionally assessed with aesthetic metrics such as the number of edge
