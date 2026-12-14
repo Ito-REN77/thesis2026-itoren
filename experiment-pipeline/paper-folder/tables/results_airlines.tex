@@ -1,16 +1,14 @@
 \setlength{\tabcolsep}{2pt}
 \begin{tabular}{lrrrrrrcr}
 \toprule
-Method & Ink$\uparrow$ & Dist.$\downarrow$ & Amb$_1\downarrow$ & Amb$_2\downarrow$ & VCC$\downarrow$ & vs.\ Str. & $<$Bulge & Out \\
+Method & Ink$\uparrow$ & Dist.$\downarrow$ & Amb$_1\downarrow$ & Amb$_2\downarrow$ & VCC$\downarrow$ & $>$Str. & $<$Bulge & Out \\
 \midrule
-Straight & -- & 1.000 & 0.636 & 0.024 & 8.320 & 1.000 & -- & 0.0\% \\
-\textbf{Ours} & 0.294 & 1.354 & 0.822 & 0.055 & 8.303 & 0.998 & \checkmark & 14.6\% \\
-CUBu & 0.709 & 2.540 & 0.948 & 0.216 & 11.873 & 1.427 & $\times$ & 0.0\% \\
-EPB & 0.455 & 1.084 & 0.789 & 0.048 & 9.495 & 1.141 & $\times$ & 0.0\% \\
-FFTEB & 0.886 & 2.521 & 0.947 & 0.213 & 11.855 & 1.425 & $\times$ & 0.0\% \\
-S-EPB & 0.431 & 1.082 & 0.785 & 0.046 & 9.412 & 1.131 & $\times$ & 0.0\% \\
+Straight & -- & 1.000 & 0.636 & 0.024 & 8.320 & -- & -- & 0.0\% \\
+\textbf{Ours} & 0.294 & 1.354 & 0.822 & 0.055 & 8.303 & 38.6\% & \checkmark & 14.6\% \\
+CUBu & 0.540 & 1.068 & 0.797 & 0.059 & 8.592 & 39.2\% & \checkmark & 0.0\% \\
+EPB & 0.434 & 1.073 & 0.777 & 0.046 & 9.402 & 44.3\% & $\times$ & 0.0\% \\
+S-EPB & 0.430 & 1.082 & 0.785 & 0.046 & 9.412 & 46.3\% & $\times$ & 0.0\% \\
 \midrule
-CUBu (paper) & 0.652 & 1.744 & 0.938 & 0.128 & 11.056 & 1.329 & $\times$ & 0.0\% \\
-FFTEB (paper) & 0.837 & 2.145 & 0.946 & 0.179 & 11.989 & 1.441 & $\times$ & 0.0\% \\
+CUBu (paper) & 0.518 & 1.121 & 0.819 & 0.063 & 8.961 & 49.3\% & $\times$ & 0.0\% \\
 \bottomrule
 \end{tabular}

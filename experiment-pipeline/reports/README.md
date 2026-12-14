@@ -20,3 +20,4 @@
 | 13 | [13_review2_fixes.md](13_review2_fixes.md) | 二回目のレビューの指摘（循環、位置づけと題名、Ink 比較の言いすぎ、下界違反の診断、CUBu の忠実さ、表の見出しなど）を直した | （review2 の PR） |
 | 14 | [14_dedup_edges.md](14_dedup_edges.md) | 両方向に重複して載っていたエッジを 1 本にまとめ、調整・本番・評価・トレードオフ・本文をすべてやり直した | （dedup-edges の PR） |
 | 16 | [16_exact_vcc.md](16_exact_vcc.md) | 伊藤のコメントに対応し（惑星のたとえ、迂回の条件、変数の説明、ルーティングの段落とパラメータ表の移動）、通過数を標本化せず正確に数え、ドロネー下界をやめた | （review3 の PR） |
+| 17 | [17_official_baselines.md](17_official_baselines.md) | 比較手法を著者の公式の実装（EPB・S-EPB は OSF の Python、CUBu は GitHub の CUDA）に替え、FFTEB を外し、検定を符号検定（順序尺度）にして本文を書き直した | （official-baselines の PR） |

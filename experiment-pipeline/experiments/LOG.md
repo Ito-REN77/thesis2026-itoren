@@ -117,3 +117,18 @@
 - 20261214T085452Z TRADEOFF epb on airlines: 12 settings (12 ok) → results/tradeoff/airlines/epb-20261214T085452Z/trials.csv
 - 20261214T085521Z TRADEOFF ffteb on airlines: 104 settings (104 ok) → results/tradeoff/airlines/ffteb-20261214T085521Z/trials.csv
 - 20261214T090141Z TRADEOFF cubu on airlines: 77 settings (77 ok) → results/tradeoff/airlines/cubu-20261214T090141Z/trials.csv
+- 20261214T125914Z TUNE epb on airlines: 12 trials (12 ok) → results/tuning/airlines/epb-20261214T125914Z/chosen.json
+- 20261214T130007Z TUNE sepb on airlines: 20 trials (20 ok) → results/tuning/airlines/sepb-20261214T130007Z/chosen.json
+- 2026-12-14T13:01:37.976404+00:00 OK   airlines-epb-8ea7b122d9 (4s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\epb.yaml
+- 2026-12-14T13:01:42.099842+00:00 OK   airlines-sepb-d1a8311804 (4s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\sepb.yaml
+- 2026-12-14T13:01:45.839054+00:00 OK   eurosis-epb-ea54c819d4 (25s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\epb.yaml
+- 2026-12-14T13:02:11.304337+00:00 OK   eurosis-sepb-31ceb83ddc (24s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\sepb.yaml
+- EVAL OK airlines (7 methods) → airlines-0bee51ec91
+- EVAL OK eurosis (7 methods) → eurosis-202fc3ca15
+- 20261214T133736Z TUNE cubu on airlines: 30 trials (30 ok) → results/tuning/airlines/cubu-20261214T133736Z/chosen.json
+- 2026-12-14T13:38:44.756484+00:00 OK   airlines-cubu-6651594b3e (3s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\cubu.yaml
+- 2026-12-14T13:38:49.452029+00:00 OK   airlines-cubu_default-2043e8d368 (3s, 1297 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\airlines\cubu_default.yaml
+- 2026-12-14T13:38:52.933838+00:00 OK   eurosis-cubu-1bec88f41f (6s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\cubu.yaml
+- 2026-12-14T13:38:59.277832+00:00 OK   eurosis-cubu_default-24f1060fa1 (8s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\cubu_default.yaml
+- EVAL OK airlines (5 methods) → airlines-8d13c03fab
+- EVAL OK eurosis (5 methods) → eurosis-9a44b75c91

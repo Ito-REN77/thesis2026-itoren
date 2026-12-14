@@ -9,9 +9,12 @@
 
 本文に数値を手で書かず、必ずこのマクロを使うこと（CLAUDE.md のルール）。
 
-検定:
-  ・各手法 vs 直線: エッジ単位の通過数の差に Wilcoxon 符号付き順位検定（両側）
-  ・提案手法 vs 各ベースライン: 同じく対応のある Wilcoxon。比較の数だけ Holm 補正
+検定（2026-12-14 から順序だけを使う。reports/17）:
+  通過数は読みやすさの指標としては順序尺度とみなし、差の大きさや比には意味を持たせない
+  （「2 倍多く通過する」は「2 倍読みにくい」を意味しない）。そこでエッジごとに良い・同じ・悪いだけを数え、
+  ・各手法 vs 直線: 符号検定（両側の二項検定、同じ値のエッジは除く）
+  ・提案手法 vs 各ベースライン: 同じく符号検定。比較の数だけ Holm 補正
+  平均の通過数は記述として表に残すが、直線との比は出さない
 """
 from __future__ import annotations
 
@@ -21,7 +24,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import wilcoxon
+from scipy.stats import binomtest
 
 from common import EVAL_DIR, PAPER_TABLES, RUNS_DIR as RUNS, resolve
 
@@ -56,10 +59,13 @@ def holm(pvals: list[float]) -> list[float]:
 
 
 def paired_test(a: np.ndarray, b: np.ndarray) -> dict:
+    """符号検定。a が b より少なく通過するエッジ（良い）と多く通過するエッジ（悪い）の数だけを使う"""
     d = a - b
-    p = float(wilcoxon(d)[1]) if np.any(d != 0) else 1.0
+    nb, nw = int(np.sum(d < 0)), int(np.sum(d > 0))
+    p = float(binomtest(nb, nb + nw, 0.5).pvalue) if nb + nw > 0 else 1.0
     return {"p": p, "median_diff": float(np.median(d)),
-            "frac_better": float(np.mean(d < 0)), "frac_worse": float(np.mean(d > 0))}
+            "frac_better": float(np.mean(d < 0)), "frac_worse": float(np.mean(d > 0)),
+            "frac_tie": float(np.mean(d == 0))}
 
 
 def fmt_p(p: float) -> str:
@@ -97,7 +103,9 @@ def main() -> int:
                 "ink": s["ink_reduction"], "dist": s["distortion"], "amb": s["ambiguity"],
                 # 原論文（EPB）の曖昧さ。δ ごと（JSON のキーは文字列）
                 "amb_epb": {int(k): v for k, v in s["ambiguity_epb"].items()},
-                "vcc_ex": s["vcc"], "ratio": s["vcc"] / base_ex if base_ex > 0 else float("nan"),
+                "vcc_ex": s["vcc"],
+                # 直線と比べて多く通過する（悪い）・少なく通過する（良い）エッジの割合
+                "worse_straight": vs_straight["frac_worse"], "better_straight": vs_straight["frac_better"],
                 "bulge_ex": bulge, "beats_bulge": s["vcc"] < bulge,
                 "p_straight": vs_straight["p"], "out_len": s["len_outside_frac"],
                 "bound_viol": s["bound_violations"],
@@ -124,9 +132,9 @@ def main() -> int:
         sa = {int(k): v for k, v in summary["Straight"]["ambiguity_epb"].items()}
         lines = [r"\setlength{\tabcolsep}{2pt}", r"\begin{tabular}{lrrrrrrcr}", r"\toprule",
                  r"Method & Ink$\uparrow$ & Dist.$\downarrow$ & Amb$_1\downarrow$ & Amb$_2\downarrow$ & "
-                 r"VCC$\downarrow$ & vs.\ Str. & $<$Bulge & Out \\", r"\midrule",
+                 r"VCC$\downarrow$ & $>$Str. & $<$Bulge & Out \\", r"\midrule",
                  f"Straight & -- & 1.000 & {sa[1]:.3f} & {sa[2]:.3f} & "
-                 f"{base_ex:.3f} & 1.000 & -- & 0.0\\% \\\\"]
+                 f"{base_ex:.3f} & -- & -- & 0.0\\% \\\\"]
         for i, r in enumerate(rows):
             if r["role"] == "reference" and (i == 0 or rows[i - 1]["role"] != "reference"):
                 lines.append(r"\midrule")         # 原論文の推奨値で走らせた参考の行（検定には入れない）
@@ -135,7 +143,7 @@ def main() -> int:
                 nm = rf"\textbf{{{nm}}}"
             mark = r"\checkmark" if r["beats_bulge"] else r"$\times$"
             lines.append(f"{nm} & {r['ink']:.3f} & {r['dist']:.3f} & {r['amb_epb'][1]:.3f} & {r['amb_epb'][2]:.3f} & "
-                         f"{r['vcc_ex']:.3f} & {r['ratio']:.3f} & {mark} & {r['out_len'] * 100:.1f}\\% \\\\")
+                         f"{r['vcc_ex']:.3f} & {r['worse_straight'] * 100:.1f}\\% & {mark} & {r['out_len'] * 100:.1f}\\% \\\\")
         lines += [r"\bottomrule", r"\end{tabular}"]
         (PAPER_TABLES / f"results_{stem}.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -166,8 +174,8 @@ def main() -> int:
             for key, val, fmt in [("Ink", r["ink"], ".3f"), ("Dist", r["dist"], ".3f"),
                                   ("Ovl", r["amb"], ".3f"), ("Vcc", r["vcc_ex"], ".3f"),
                                   *[(f"Amb{DIGITS[k]}", v, ".3f") for k, v in r["amb_epb"].items()],
-                                  ("Ratio", r["ratio"], ".3f"),
-                                  ("RatioPct", (1 - r["ratio"]) * 100, ".1f")]:
+                                  ("WorseStraightPct", r["worse_straight"] * 100, ".1f"),
+                                  ("BetterStraightPct", r["better_straight"] * 100, ".1f")]:
                 macros.append(rf"\newcommand{{\Res{D}{M}{key}}}{{{val:{fmt}}}}")
             macros.append(rf"\newcommand{{\Res{D}{M}PStraight}}{{{fmt_p(r['p_straight'])}}}")
             macros.append(rf"\newcommand{{\Res{D}{M}OutLenPct}}{{{r['out_len'] * 100:.1f}}}")
@@ -180,26 +188,27 @@ def main() -> int:
             macros.append(rf"\newcommand{{\Res{D}VsPHolm{V}}}{{{fmt_p(pr['p_holm'])}}}")
             macros.append(rf"\newcommand{{\Res{D}VsBetterPct{V}}}{{{pr['frac_better'] * 100:.1f}}}")
             macros.append(rf"\newcommand{{\Res{D}VsWorsePct{V}}}{{{pr['frac_worse'] * 100:.1f}}}")
+            macros.append(rf"\newcommand{{\Res{D}VsTiePct{V}}}{{{pr['frac_tie'] * 100:.1f}}}")
             macros.append(rf"\newcommand{{\Res{D}VsMedianDiff{V}}}{{{pr['median_diff']:+.0f}}}")
 
         # ---- PR 用の要約
         md += [f"## {stem}", "", f"評価フォルダ: `results/eval/{d.name}`", "",
-               "| 手法 | role | Ink↑ | Dist↓ | Overlap↓ | Amb δ1↓ | Amb δ2↓ | VCC↓ | 直線比 | Bulge | 膨らみに勝つ | p(vs直線) | 凸包外の長さ | 下界違反（確認用） |",
-               "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
-               f"| Straight | - | - | 1.000 | {summary['Straight']['ambiguity']:.3f} | {sa[1]:.3f} | {sa[2]:.3f} | {base_ex:.3f} | 1.000 | - | - | - | - | - |"]
+               "| 手法 | role | Ink↑ | Dist↓ | Overlap↓ | Amb δ1↓ | Amb δ2↓ | VCC↓（平均） | 直線より悪いエッジ | 直線より良いエッジ | Bulge | 膨らみに勝つ | p(vs直線, 符号検定) | 凸包外の長さ | 下界違反（確認用） |",
+               "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+               f"| Straight | - | - | 1.000 | {summary['Straight']['ambiguity']:.3f} | {sa[1]:.3f} | {sa[2]:.3f} | {base_ex:.3f} | - | - | - | - | - | - | - |"]
         for r in rows:
             md.append(f"| {r['name']} | {r['role']} | {r['ink']:.3f} | {r['dist']:.3f} | {r['amb']:.3f} | "
                       f"{r['amb_epb'][1]:.3f} | {r['amb_epb'][2]:.3f} | "
-                      f"{r['vcc_ex']:.3f} | {r['ratio']:.3f} | {r['bulge_ex']:.3f} | "
+                      f"{r['vcc_ex']:.3f} | {r['worse_straight'] * 100:.1f}% | {r['better_straight'] * 100:.1f}% | {r['bulge_ex']:.3f} | "
                       f"{'◯' if r['beats_bulge'] else '×'} | {r['p_straight']:.2e} | "
                       f"{r['out_len'] * 100:.1f}% | {r['bound_viol']} |")
         if pair_rows:
-            md += ["", f"提案手法 `{proposed[0]['name']}` vs 各手法（エッジ単位の通過数, Wilcoxon, Holm 補正）", "",
-                   "| 相手 | 差の中央値 | 提案が良いエッジ | 提案が悪いエッジ | p | p(Holm) |",
-                   "|---|---|---|---|---|---|"]
+            md += ["", f"提案手法 `{proposed[0]['name']}` vs 各手法（エッジ単位の通過数, 符号検定, Holm 補正）", "",
+                   "| 相手 | 差の中央値 | 提案が良いエッジ | 同じエッジ | 提案が悪いエッジ | p | p(Holm) |",
+                   "|---|---|---|---|---|---|---|"]
             for pr in pair_rows:
                 md.append(f"| {pr['vs']} | {pr['median_diff']:+.3f} | {pr['frac_better'] * 100:.1f}% | "
-                          f"{pr['frac_worse'] * 100:.1f}% | {pr['p']:.2e} | {pr['p_holm']:.2e} |")
+                          f"{pr['frac_tie'] * 100:.1f}% | {pr['frac_worse'] * 100:.1f}% | {pr['p']:.2e} | {pr['p_holm']:.2e} |")
         warn = [r["name"] for r in rows if r["bound_viol"] > 0]
         if warn:
             md += ["", f"⚠ 数え方の誤りの疑い: {', '.join(warn)}（正確に数えているのに下界を下回った）"]
@@ -208,8 +217,14 @@ def main() -> int:
     # ---- パラメータ調整（tune.py）の記録。開発データの、手法ごとに最新の chosen.json を使う
     from tune import DEV_DATASET, tuning_dir
     latest: dict[str, Path] = {}
+    used = {m["name"] for ptr in pointers
+            for m in json.load(open(EVAL_DIR / json.load(open(ptr))["dir"] / "manifest.json"))["methods"]}
     for f in sorted(tuning_dir(DEV_DATASET).glob("*/chosen.json")):
-        latest[f.parent.name.rsplit("-", 1)[0]] = f       # 名前は <method>-<UTC時刻> なので後が新しい
+        if (f.parent / "INVALID.md").exists():
+            continue
+        name = f.parent.name.rsplit("-", 1)[0]
+        if name in used:                                   # 今の比較に使っている手法だけ
+            latest[name] = f                               # 名前は <method>-<UTC時刻> なので後が新しい
     if latest:
         md += [f"## パラメータ調整（{DEV_DATASET} のみ）", "",
                "| 手法 | 試行 | 成功 | 基準 | 選んだ値 |", "|---|---|---|---|---|"]

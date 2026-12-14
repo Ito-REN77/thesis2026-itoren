@@ -62,7 +62,9 @@ GRID = {
     "fermat": {"rg_rel": [1.0, 2.0, 4.0], "screen_rel": [1.0, 1.5, 3.0], "eps_rel": [0.3, 0.6]},
     # 2026-12-13 に比較手法を新しめのものへ入れ替えた（伊藤の指示、reports/10）。airlines で 1 回目から調整する
     "sepb": {"t": [1.5, 2.0, 2.5, 3.0, 4.0], "rho": [1.0, 1.5, 2.0, 3.0]},
-    "cubu": {"pR": [0.03, 0.05, 0.08, 0.1], "decay": [0.8, 0.9, 0.95], "iterations": [10, 15, 20]},
+    # CUBu は公式の実装（reports/17）。核を縮める率は公式のコードで固定（h から 2 px まで一定比）なので調整しない。
+    # 核の半径の上限は公式の MAX_KERNEL_LENGTH（半径 128 px）。画像 1024 px では pR <= 0.125
+    "cubu": {"pR": [0.02, 0.03, 0.05, 0.08, 0.1, 0.12], "iterations": [5, 10, 15, 20, 30]},
     "ffteb": {"h0": [0.05, 0.1, 0.15], "decay": [0.7, 0.8, 0.9], "step_rel": [0.1, 0.25, 0.5, 1.0],
               "iterations": [10, 15]},
 }
@@ -74,14 +76,12 @@ GRID2 = {
               "smooth": [0.6, 0.8]},
     "fermat": {"rg_rel": [0.5, 1.0], "screen_rel": [1.5, 2.0, 3.0, 5.0], "eps_rel": [0.6, 1.0]},
     # 新しい比較手法（airlines）：1 回目で端だった軸を広げる（CUBu は iterations、FFTEB は h0 の上側と decay の下側）
-    "cubu": {"pR": [0.05, 0.08, 0.1], "decay": [0.85, 0.9, 0.95], "iterations": [25, 30]},
     "ffteb": {"h0": [0.15, 0.2, 0.25], "decay": [0.5, 0.6, 0.7], "step_rel": [0.25, 0.5], "iterations": [10, 15]},
 }
 # 3 回目（--round 3）：2 回目でも端だった軸をさらに広げる
 GRID3 = {
     "fermat": {"rg_rel": [0.5, 1.0, 2.0], "screen_rel": [1.5, 2.0, 3.0], "eps_rel": [1.5, 2.0]},
     # CUBu：2 回目でも端だった pR と iterations の上側を広げる
-    "cubu": {"pR": [0.1, 0.12, 0.15], "decay": [0.85, 0.9, 0.95], "iterations": [30, 40, 50]},
 }
 # 4 回目（--round 4）：提案手法の選ぶ基準を Ink Reduction 最大に変えた（下の SELECT の注記）ため、
 # その基準で端になった軸（screen_rel と eps_rel の下側）を広げる
@@ -109,9 +109,11 @@ COMMAND = {
     "fdeb": "python baselines/fdeb.py --dataset {dataset} --out {out} --K {K} --S0 {S0} --threshold {threshold}",
     "kdeeb": ("python baselines/kdeeb.py --dataset {dataset} --out {out} --h0 {h0} --decay {decay} "
               "--iterations {iterations} --smooth {smooth}"),
-    "epb": "python baselines/epb.py --dataset {dataset} --out {out} --k {k} --d {d}",
-    "sepb": "python baselines/sepb.py --dataset {dataset} --out {out} --t {t} --rho {rho}",
-    "cubu": "python baselines/cubu.py --dataset {dataset} --out {out} --pR {pR} --decay {decay} --iterations {iterations}",
+    # EPB / S-EPB は著者の公式の実装（osf.io/t4h6j、baselines/epb_official.py から呼ぶ。reports/17）。
+    # 引数名は前の自前の実装のまま: EPB の k = 迂回の上限 t、d = 重みの指数 κ。S-EPB の rho = κ
+    "epb": "python baselines/epb_official.py --method epb --dataset {dataset} --out {out} --t {k} --kappa {d}",
+    "sepb": "python baselines/epb_official.py --method sepb --dataset {dataset} --out {out} --t {t} --kappa {rho}",
+    "cubu": "python baselines/cubu_official.py --dataset {dataset} --out {out} --pR {pR} --iterations {iterations}",
     "ffteb": ("python baselines/ffteb.py --dataset {dataset} --out {out} --h0 {h0} --decay {decay} "
               "--step-rel {step_rel} --iterations {iterations}"),
 }
@@ -215,13 +217,24 @@ def select(method: str, rows: list[dict]) -> tuple[dict | None, str]:
     return (max(cand, key=lambda r: r["ink_reduction"]) if cand else None), why
 
 
-DEPENDS = {"sepb": ["baselines/epb.py"], "cubu": ["baselines/kdeeb.py"], "ffteb": ["baselines/kdeeb.py"]}
+DEPENDS = {"cubu": ["baselines/kdeeb.py"], "ffteb": ["baselines/kdeeb.py"]}
+# 公式の実装を呼ぶ手法は、ラッパーと公式のコードそのもののハッシュで試行を区別する
+OFFICIAL_EPB = ["baselines/epb_official.py", "baselines/common_io.py",
+                "baselines/_shims/nx2ipe/nx2ipe.py", "baselines/_shims/cmcrameri/__init__.py",
+                "external/sepb_osf/code/epb.py", "external/sepb_osf/code/sepb.py",
+                "external/sepb_osf/code/abstractBundling.py"]
+OFFICIAL_CUBU = ["baselines/cubu_official.py", "baselines/common_io.py",
+                 "baselines/cubu_official/cubu_batch.cpp", "baselines/cubu_official/Dockerfile",
+                 "external/cubu/cpubundling.cpp", "external/cubu/gpubundling.cu",
+                 "external/cubu/gdrawing.cpp", "external/cubu/polyline.cpp"]
+CODE_OVERRIDE = {"epb": OFFICIAL_EPB, "sepb": OFFICIAL_EPB, "cubu": OFFICIAL_CUBU}
 
 
 def code_sha(method: str) -> str:
     """試行に使ったコードのハッシュ（CRLF/LF の違いは無視）"""
     files = (CODE_FILES["fermat_grid"] if method == "fermat"
-             else [f"baselines/{method}.py", "baselines/common_io.py", *DEPENDS.get(method, [])])
+             else CODE_OVERRIDE.get(method)
+             or [f"baselines/{method}.py", "baselines/common_io.py", *DEPENDS.get(method, [])])
     h = hashlib.sha256()
     for f in files:
         h.update(sha256_text(CODE_DIR / f).encode())
@@ -235,7 +248,7 @@ def previous_trials(method: str, dataset: str = DEV_DATASET) -> list[dict]:
         if (f.parent / "INVALID.md").exists():      # 無効にした調整（理由はそのファイル）
             continue
         for r in csv.DictReader(open(f, encoding="utf-8")):
-            if method == "fermat" and r.get("code_sha") != code_sha(method):
+            if method in ("fermat", *CODE_OVERRIDE) and r.get("code_sha") != code_sha(method):
                 continue                             # 別のコードで行った試行は比べない
             for k, v in r.items():
                 if k not in ("method", "status", "code_sha") and v not in ("", None):
@@ -305,14 +318,14 @@ def main() -> int:
                          "そこで試した全組（失敗も含む）を同じ基準で走らせ直す。データを直したとき用")
     a = ap.parse_args()
     if a.rerun:
-        for m in (["fermat", "cubu", "ffteb", "epb", "sepb"] if a.method == "all" else [a.method]):
+        for m in (["fermat", "cubu", "epb", "sepb"] if a.method == "all" else [a.method]):
             keys = list(GRID[m])
             dirs = [d for d in sorted(tuning_dir(DEV_DATASET).glob(f"{m}-*"))
                     if (d / "trials.csv").exists() and not (d / "INVALID.md").exists()]
             combos = []
             for d in dirs:
                 for r in csv.DictReader(open(d / "trials.csv", encoding="utf-8")):
-                    if m == "fermat" and r.get("code_sha") != code_sha(m):
+                    if m in ("fermat", *CODE_OVERRIDE) and r.get("code_sha") != code_sha(m):
                         continue
                     if all(r.get(k) not in ("", None) for k in keys):
                         combos.append(tuple(float(r[k]) for k in keys))

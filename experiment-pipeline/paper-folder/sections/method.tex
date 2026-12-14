@@ -46,8 +46,10 @@ path length
   L(\gamma) = \int_\gamma n_{st}(p)\,\mathrm{d}s .
   \label{eq:optical}
 \end{equation}
-We compute its global minimum on a grid rather than relaxing an initial curve, so the
-solution does not depend on initialization and may pass a cluster on either side.
+Methods that start from the straight line and move it step by step can stay stuck in a
+cluster that the straight line crosses.
+We instead compute the fastest path among all paths on a grid, so the result does not depend
+on a starting curve and may pass a cluster on either side.
 \begin{enumerate}
   \item The field $n$ of \cref{eq:field} is rasterized once on a global grid of cell
     width $h$ by depositing node masses with cloud-in-cell and convolving with $K$ via FFT.

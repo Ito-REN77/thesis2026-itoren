@@ -3,21 +3,14 @@
 % 日本語版 sections_ja/discussion.tex も合わせて直す
 
 \paragraph{What the results support.}
-Among the bundling methods we compared, routing edges through a node-induced field intrudes least
-on unrelated nodes, and this holds after all methods were tuned for the goal of their own paper
-rather than for our metric.
-The margin is large against the image-based methods, at both tuned and recommended settings, and
-small against the edge-path methods, where most edges tie.
-The results do not support the stronger claim that our method intrudes less than an unbundled
-drawing: bundling in general concentrates edges, and concentrated edges pass more nodes.
+On the clustered eurosis, with every method tuned for the goal of its own paper, our method made
+fewer edges pass through unrelated nodes than any baseline.
+On airlines this held against EPB and S-EPB but not against CUBu.
+The results do not show that our method intrudes less than an unbundled drawing.
 
 \paragraph{When to use our method.}
 For clustered graphs, we recommend our method when it matters whether an edge ends at a node or
-only passes it, and saving ink matters less.
-The bundles of the image-based methods run across clusters, and the gap to them was much wider on
-the clustered eurosis than on airlines.
-Against the edge-path methods the gap was small on both datasets, and they make fewer nodes
-appear falsely connected, so they remain a reasonable choice when ambiguity matters more.
+only passes it, and saving ink and ambiguity matter less.
 This recommendation rests on one clustered dataset.
 
 \paragraph{Fewer intrusions, less ink saved.}
@@ -28,7 +21,7 @@ The ink-tuned setting turns nodes into strong, short-range obstacles, and edges 
 around nodes and clusters (\cref{fig:teaser}).
 
 \paragraph{Metric.}
-$\VCC$ and our method share one idea, that edges should keep away from unrelated nodes, so a
+$\VCC$ and our method share one idea, that edges should keep away from unrelated clusters, so a
 low $\VCC$ is expected by construction and our win on it is not independent evidence of
 readability.
 We limited this circularity by never using $\VCC$ to choose parameters and by reporting the measures on which we lose: ink reduction, ambiguity, and
@@ -42,35 +35,28 @@ that beat the bulging control, and why we report the curve length outside the hu
 $\VCC$ complements the ambiguity of edge-path bundling~\cite{wallinger2022epb}: that measure
 asks which nodes appear connected through other edges, ours asks which nodes an edge appears to
 pass through.
-On our data the two measures disagree for the edge-path methods, which have the lowest ambiguity
-but cross more unrelated cells than our method; our method crosses fewer cells but makes more
-nodes appear falsely connected.
+On our data the two measures disagree: the baselines have lower ambiguity than our method but
+make more edges cross unrelated cells.
 Reducing both at once, for example by routing edges through our field only along graph paths, is
 left for future work.
 
 \paragraph{Limitations.}
-For CUBu and FFTEB, maximal ink reduction yields strongly simplified, tree-like drawings; the
-settings recommended by their authors intrude less but remain tree-like in our CPU
-implementations, which we could only check against the figures of the original papers.
-Our CUBu, at both the tuned and the recommended settings, yields fewer and thicker bundles than
-the airlines figure in the CUBu paper~\cite{vanderzwan2016cubu}; we could not identify the cause.
 Edges are not independent, so the $p$-values overstate the certainty of the per-edge comparison.
 We evaluated on two datasets only.
-Paths are global minima only up to the grid resolution, and every edge requires one fast
+Paths are the fastest only up to the grid resolution, and every edge requires one fast
 marching solve in its window: drawing eurosis took \Res{EurosisFermatTimeSec}\,s with
-\Res{EurosisFermatWorkers} worker processes on a desktop CPU, against
-\Res{EurosisSepbTimeSec}--\Res{EurosisCubuTimeSec}\,s for our CPU implementations of
-the baselines.
+\Res{EurosisFermatWorkers} worker processes on a desktop CPU, against \Res{EurosisSepbTimeSec}\,s
+for S-EPB on the same CPU and \Res{EurosisCubuTimeSec}\,s for CUBu on a GPU.
 
 \section{Conclusion}
 \label{sec:conclusion}
 We routed edges as least-time light paths through a refractive field induced by the nodes alone,
 and measured intrusion into unrelated nodes with an exact count of crossed Voronoi cells, checked
 against a bulging control.
-With every method tuned for the goal of its own paper, our method crossed fewer unrelated cells
-than CUBu, FFTEB, EPB and S-EPB, by a wide margin against the image-based methods and a small one
-against the edge-path methods, while saving less ink, making more nodes appear falsely connected
-than the edge-path methods, and, on eurosis, crossing more cells than straight lines, as all baselines did.
+With every method tuned for the goal of its own paper, our method made fewer edges cross
+unrelated cells than CUBu, EPB and S-EPB on eurosis, while saving less ink, making more nodes
+appear falsely connected, and, like all baselines, making more edges worse than straight lines
+than better.
 For clustered graphs in which edges should not appear to pass through unrelated nodes, we
 therefore recommend our method.
 Whether fewer crossed cells helps readers remains to be tested with users.

@@ -72,7 +72,8 @@ def main() -> int:
             with open(f) as fh:
                 panels.append((LABEL.get(c["name"], c["name"]), [np.asarray(p) for p in json.load(fh)]))
 
-        ncol = len(panels) if len(panels) <= 6 else int(np.ceil(len(panels) / 2))
+        # 4 枚までは 1 行、それより多いときは 2 行に分けて 1 枚を大きくする
+        ncol = len(panels) if len(panels) <= 4 else int(np.ceil(len(panels) / 2))
         nrow = int(np.ceil(len(panels) / ncol))
         # 描画範囲は全手法の線がすべて収まる大きさにそろえる（はみ出した線を切って隠さない）
         allpts = np.concatenate([np.concatenate(p) for _, p in panels] + [pos])
