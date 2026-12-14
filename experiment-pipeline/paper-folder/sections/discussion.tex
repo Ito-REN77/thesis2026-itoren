@@ -11,6 +11,15 @@ small against the edge-path methods, where most edges tie.
 The results do not support the stronger claim that our method intrudes less than an unbundled
 drawing: bundling in general concentrates edges, and concentrated edges pass more nodes.
 
+\paragraph{When to use our method.}
+For clustered graphs, we recommend our method when it matters whether an edge ends at a node or
+only passes it, and saving ink matters less.
+The bundles of the image-based methods run across clusters, and the gap to them was much wider on
+the clustered eurosis than on airlines.
+Against the edge-path methods the gap was small on both datasets, and they make fewer nodes
+appear falsely connected, so they remain a reasonable choice when ambiguity matters more.
+This recommendation rests on one clustered dataset.
+
 \paragraph{Fewer intrusions, less ink saved.}
 Our field has no term that pulls edges together, so edges merge only where they share a cheap
 corridor, and ink reduction stays below that of the baselines.
@@ -62,6 +71,8 @@ With every method tuned for the goal of its own paper, our method crossed fewer 
 than CUBu, FFTEB, EPB and S-EPB, by a wide margin against the image-based methods and a small one
 against the edge-path methods, while saving less ink, making more nodes appear falsely connected
 than the edge-path methods, and, on eurosis, crossing more cells than straight lines, as all baselines did.
+For clustered graphs in which edges should not appear to pass through unrelated nodes, we
+therefore recommend our method.
 Whether fewer crossed cells helps readers remains to be tested with users.
 Future work includes evaluation on further clustered datasets, a faster path solver, and
 comparison with further bundling and routing methods.
