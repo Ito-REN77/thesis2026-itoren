@@ -132,3 +132,5 @@
 - 2026-12-14T13:38:59.277832+00:00 OK   eurosis-cubu_default-24f1060fa1 (8s, 6462 edges) config=C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\configs\eurosis\cubu_default.yaml
 - EVAL OK airlines (5 methods) → airlines-8d13c03fab
 - EVAL OK eurosis (5 methods) → eurosis-9a44b75c91
+- EVAL OK airlines (4 methods) → airlines-ab4034ed7c
+- EVAL OK eurosis (4 methods) → eurosis-a214f70fcc

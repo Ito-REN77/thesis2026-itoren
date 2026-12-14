@@ -5,6 +5,6 @@ name: cubu
 role: baseline
 dataset: eurosis.json
 runner: command
-command: python baselines/run_cubu.py --dataset {dataset} --out {out}   # TODO
+command: python baselines/cubu_official.py --dataset {dataset} --out {out}   # TODO: --pR と --iterations
 # source: <原論文 / 実装のURL / コミット>
 # params: <原論文の推奨値と、その記載箇所>

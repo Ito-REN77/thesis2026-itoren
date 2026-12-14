@@ -11,41 +11,51 @@ $\dnn$ sets the unit of every length parameter, so the method is invariant to th
 the layout.
 
 \paragraph{Refractive field.}
+The refractive index $n(p)$ states how slowly light travels at a point $p$: $n=1$ is empty
+space, and where the index is $n$, light is $n$ times slower.
 Following the planet analogy, every node is a lens of the same mass $m$, which sets how
 strongly a node slows light down.
-The refractive index $n$ states how slowly light travels at a point: $n=1$ is empty space, and
-where the index is $n$, light is $n$ times slower.
-We set
+A node of unit mass raises the index at distance $r$ from it by
 \begin{equation}
-  n(p) = 1 + \sum_{i\in V} m\,K(\lVert p-q_i\rVert), \qquad
-  K(r) = \frac{e^{-r/R}}{\sqrt{r^2+\varepsilon^2}} .
+  K(r) = \frac{\exp(-r/R)}{\sqrt{r^2+\varepsilon^2}} ,
+  \label{eq:kernel}
+\end{equation}
+where $\varepsilon$ and $R$ are two lengths.
+For $\varepsilon=0$ and $R=\infty$, $K$ is $1/r$, which is how a mass slows light in
+gravitational lensing.
+The two lengths change this shape near the node and far from it.
+Near the node, $1/r$ grows without bound; $\varepsilon$ rounds off this peak to the height
+$1/\varepsilon$, and its width and height can be set apart from $m$.
+Far from the node, $1/r$ decreases slowly, and the slow tails of all nodes add up to a broad,
+smooth bowl over the whole layout in which paths hardly bend however large $m$ is.
+The factor $\exp(-r/R)$ makes the effect of a node vanish within a few multiples of $R$.
+With the value of $R$ chosen in our experiments (\Tune{FermatScreenRel}\,$\dnn$), each node
+affects only its close surroundings, so our method shares with gravitational lensing the
+least-time principle rather than the shape of the field.
+Summing over all nodes gives the field
+\begin{equation}
+  n(p) = 1 + \sum_{i\in V} m\,K(\lVert p-q_i\rVert) .
   \label{eq:field}
 \end{equation}
-where the kernel $K(r)$ is how much a node of unit mass raises the index at distance $r$ from it.
-Like the effect of a gravitating mass, it falls off as $1/r$, except near the node and far
-from it.
-The softening radius $\varepsilon$ keeps $n$ finite at the nodes and is set
-independently of $m$, so that the width and the height of a node's peak can be tuned
-separately.
-The screening length $R$ cuts off the long $1/r$ tail.
-Without it, the tails of all nodes add up to a broad smooth bowl over the whole layout
-in which the relative gradient $\nabla n/n$ is small, and paths hardly bend no matter
-how large $m$ is.
 The field depends on the nodes only: there is no term that attracts edges to each other.
 
 \paragraph{Per-edge field.}
-For an edge $(s,t)$ the endpoints must not repel their own edge, so we subtract their
-contributions,
-$n_{st}(p) = n(p) - m\,K(\lVert p-q_s\rVert) - m\,K(\lVert p-q_t\rVert)$.
-Otherwise each endpoint would sit at the top of its own peak of $n$.
+An edge must not be repelled by its own endpoints, which would otherwise sit at the top of their
+own peaks of $n$.
+For an edge between nodes $s$ and $t$ we therefore use the field without their contributions,
+\begin{equation}
+  n_{st}(p) = n(p) - m\,K(\lVert p-q_s\rVert) - m\,K(\lVert p-q_t\rVert) .
+  \label{eq:fieldst}
+\end{equation}
 
 \paragraph{Least-time path.}
-The edge is drawn as the curve $\gamma$ from $q_s$ to $q_t$ that minimizes the optical
-path length
+The edge is drawn as the curve $\gamma$ from $q_s$ to $q_t$ along which light takes the least
+time in the field $n_{st}$, that is, the curve that minimizes
 \begin{equation}
-  L(\gamma) = \int_\gamma n_{st}(p)\,\mathrm{d}s .
+  L(\gamma) = \int_\gamma n_{st}(p)\,\mathrm{d}s ,
   \label{eq:optical}
 \end{equation}
+where $\mathrm{d}s$ is the length element along $\gamma$.
 Methods that start from the straight line and move it step by step can stay stuck in a
 cluster that the straight line crosses.
 We instead compute the fastest path among all paths on a grid, so the result does not depend
@@ -57,8 +67,8 @@ on a starting curve and may pass a cluster on either side.
     $\overline{q_sq_t}$, enlarged on every side by
     $\max(\mu\lVert q_t-q_s\rVert,\ \mu_0\dnn)$ so that detours fit, and subtract the
     endpoint terms analytically to obtain $n_{st}$.
-    Cells where $n_{st}<1$ remains due to the mismatch between the gridded and analytic
-    kernels are reset to $1$.
+    Cells where $n_{st}<1$ remains due to the mismatch between the gridded and exact
+    values of $K$ are reset to $1$.
   \item In the window, the fast marching method~\cite{sethian1996fmm} computes the
     travel time $T$ from $q_s$ with speed $1/n_{st}$, i.e.\ it solves
     $\lVert\nabla T\rVert = n_{st}$.

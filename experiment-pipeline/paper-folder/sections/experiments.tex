@@ -18,8 +18,9 @@ yields a modularity of \Data{EurosisModularity}, against \Data{AirlinesModularit
 We compare with straight lines and three bundling methods: the image-based
 CUBu~\cite{vanderzwan2016cubu} and the graph-based edge-path bundling (EPB)~\cite{wallinger2022epb}
 and S-EPB~\cite{wallinger2023sepb}, its faster variant using graph spanners.
-We ran the authors' code: the Python code released with S-EPB for EPB and S-EPB, and the CUDA code
-of CUBu with a command-line driver added in place of its interactive interface.
+We ran the authors' code: the Python code of EPB and S-EPB~\cite{wallinger2021epbcode}, and the
+CUDA code of CUBu~\cite{telea2026cubucode} with a command-line driver added in place of its
+interactive interface.
 FFTEB~\cite{lhuillier2017ffteb} was left out because its code is no longer available.
 Each method was tuned on airlines for the goal of its own paper: maximum ink reduction for CUBu
 and our method, and for EPB and S-EPB maximum ink reduction without higher ambiguity than their
@@ -28,8 +29,6 @@ Settings whose curves extend beyond the bounding box of the nodes by more than 2
 side were excluded.
 We tried \Tune{CubuTrials} settings for CUBu, \Tune{EpbTrials} for EPB, \Tune{SepbTrials} for
 S-EPB and \Tune{FermatTrials} for our method.
-We also show CUBu with the settings recommended in its paper (kernel radius 5\% of the image,
-15 iterations) as a reference.
 
 \paragraph{Metrics and test.}
 The primary metric is $\VCC$ (\cref{eq:vccex}).
@@ -40,13 +39,13 @@ As secondary metrics we report ink reduction, distortion and ambiguity as define
 EPB~\cite{wallinger2022epb}, and the fraction of curve length outside the convex hull of the nodes.
 Ambiguity $\mathrm{Amb}_\delta$ is the fraction of nodes that appear connected to a node through
 nearly parallel curves but are more than $\delta$ hops away from it, averaged over nodes
-($\delta=1, 2$); we compute it with the authors' code~\cite{wallinger2023sepb}.
+($\delta=1, 2$); we compute it with the authors' code~\cite{wallinger2021epbcode}.
 All drawings are resampled to 100 points per edge.
 
 % 2 段抜きの図は置いた位置より後のページにしか出ないので、ここ（結果の節の前）に置く
 \begin{figure*}[tb]
   \centering
-  \Figure{compare_airlines.png}{0.9\textwidth}{Airlines: Straight / Ours / EPB / S-EPB / CUBu / CUBu (paper)}
+  \Figure{compare_airlines.png}{0.9\textwidth}{Airlines: Straight / Ours / EPB / S-EPB / CUBu}
   \caption{The airlines graph, on which all methods were tuned, drawn as in \cref{fig:teaser}.
     Our method routes part of the edges around the outside of the layout
     (\Res{AirlinesFermatOutLenPct}\% of its curve length lies outside the convex hull of the nodes).}

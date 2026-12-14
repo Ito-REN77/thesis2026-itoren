@@ -217,7 +217,7 @@ def select(method: str, rows: list[dict]) -> tuple[dict | None, str]:
     return (max(cand, key=lambda r: r["ink_reduction"]) if cand else None), why
 
 
-DEPENDS = {"cubu": ["baselines/kdeeb.py"], "ffteb": ["baselines/kdeeb.py"]}
+DEPENDS = {"ffteb": ["baselines/kdeeb.py"]}
 # 公式の実装を呼ぶ手法は、ラッパーと公式のコードそのもののハッシュで試行を区別する
 OFFICIAL_EPB = ["baselines/epb_official.py", "baselines/common_io.py",
                 "baselines/_shims/nx2ipe/nx2ipe.py", "baselines/_shims/cmcrameri/__init__.py",

@@ -1,9 +1,0 @@
-# CUBu を原論文 Sec. 5.1 の推奨値で走らせた参考の行。公式の実装（cubu.yaml と同じ）。
-# pR=5%、pN=15（反復）、pI=1024。ほかは公式 GUI の既定値。
-# role: reference … 表と図には載せるが、提案手法との検定（Holm 補正の数）には入れない
-name: cubu_default
-role: reference
-dataset: eurosis.json
-runner: command
-command: python baselines/cubu_official.py --dataset {dataset} --out {out} --pR 0.05 --iterations 15 --image 1024
-code: [baselines/cubu_official.py, baselines/common_io.py, baselines/cubu_official/cubu_batch.cpp, baselines/cubu_official/Dockerfile, external/cubu/cpubundling.cpp, external/cubu/gpubundling.cu, external/cubu/gdrawing.cpp, external/cubu/polyline.cpp]

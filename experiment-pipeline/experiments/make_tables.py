@@ -31,7 +31,7 @@ from common import EVAL_DIR, PAPER_TABLES, RUNS_DIR as RUNS, resolve
 
 DISPLAY = {"fermat": "Ours", "fdeb": "FDEB", "kdeeb": "KDEEB", "epb": "EPB", "sepb": "S-EPB",
            "cubu": "CUBu", "ffteb": "FFTEB",
-           "cubu_default": "CUBu (paper)", "ffteb_default": "FFTEB (paper)", "mingle": "MINGLE", "winding_roads": "Winding Roads"}
+ "mingle": "MINGLE", "winding_roads": "Winding Roads"}
 
 DIGITS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"]
 

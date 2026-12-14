@@ -30,9 +30,9 @@ from common_io import load_dataset  # noqa: E402
 
 LABEL = {"fermat": "Ours", "fdeb": "FDEB", "kdeeb": "KDEEB", "epb": "EPB", "sepb": "S-EPB",
          "cubu": "CUBu", "ffteb": "FFTEB",
-         "cubu_default": "CUBu (paper defaults)", "ffteb_default": "FFTEB (paper defaults)", "mingle": "MINGLE", "winding_roads": "Winding Roads"}
-# 並び: Straight → 提案手法 → グラフ型 → 画像型（調整した値・原論文の推奨値）。7 枚以上は 2 段に並べる
-ORDER = ["fermat", "epb", "sepb", "cubu", "cubu_default", "ffteb", "ffteb_default",
+ "mingle": "MINGLE", "winding_roads": "Winding Roads"}
+# 並び: Straight → 提案手法 → グラフ型 → 画像型
+ORDER = ["fermat", "epb", "sepb", "cubu",
          "fdeb", "kdeeb", "mingle", "winding_roads"]
 
 
