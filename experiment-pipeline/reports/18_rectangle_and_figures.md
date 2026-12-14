@@ -21,7 +21,7 @@
 
 ### 2. 長方形なしでの調整のやり直し（確認用）
 - `experiments/explore_tools/tune_fullgrid.py fullgrid`。最初の版は `if __name__ == "__main__"` がなく全試行が失敗した
-  （`results/tuning/airlines/fermat-fullgrid-20261214T19333*Z/INVALID.md`）。直した版を実行中（ログ `reports/logs/18/tune_fullgrid.log`）。
+  （`results/tuning/airlines/fermat-fullgrid-20261214T19333*Z/INVALID.md`）。直した版の結果は `results/tuning/airlines/fermat-fullgrid-20261214T202557Z/chosen.json`（ログ `reports/logs/18/tune_fullgrid.log`）。121 試行すべて ok で、選ばれた組は長方形のときと同じ（rg_rel=64, screen_rel=0.2, eps_rel=0.3）。
 
 ### 3. R=2d の試し（論文には載せない）
 - `configs/explore/fermat_R2_*.yaml`。Ink Reduction が負（直線よりインクが増える）、凸包の外が大きく増える。
