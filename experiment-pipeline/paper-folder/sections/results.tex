@@ -30,7 +30,7 @@ On airlines the two fractions are \Res{AirlinesFermatWorseStraightPct}\% and
 \Res{AirlinesFermatBetterStraightPct}\% for our method.
 
 \paragraph{Validity checks.}
-Our mean $\VCC$ is lower than that of its bulging control on both datasets, so the result is not
+Our method crosses fewer cells in total than its bulging control on both datasets, so the result is not
 explained by bending edges outward alone.
 EPB and S-EPB do not beat their controls on either dataset, and CUBu only on airlines.
 Our curves leave the convex hull more than those of the baselines
@@ -48,8 +48,8 @@ connections.
 
 \begin{table}[tb]
   \caption{Results on eurosis. Ink: ink reduction (higher is better); Dist.: distortion, curve
-    length over straight-line length; Amb.: ambiguity; VCC: mean number of unrelated cells crossed
-    per edge (lower is better for these three); Out: fraction of curve length outside the convex
+    length over straight-line length; Amb.: ambiguity; VCC: total number of cells of unrelated
+    nodes crossed by all edges (lower is better for these three); Out: fraction of curve length outside the convex
     hull of the nodes.}
   \label{tab:res-eurosis}
   \scriptsize\centering

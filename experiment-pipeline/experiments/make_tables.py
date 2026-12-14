@@ -91,6 +91,10 @@ def main() -> int:
         methods = man["methods"]
         straight_ex = per_edge["Straight"]
         base_ex = summary["Straight"]["vcc"]
+        n_edges = len(straight_ex)
+        # 表には通過の総数（全エッジの VCC の合計 = 全ノードの c(v) の合計）を載せる（伊藤の指示, 2026-12-15）。
+        # 平均は順序尺度の値の平均になるので載せない。手法の比較はエッジごとの符号検定で行う
+        base_total = int(round(straight_ex.sum()))
 
         rows = []
         for m in methods:
@@ -103,10 +107,12 @@ def main() -> int:
                 "ink": s["ink_reduction"], "dist": s["distortion"], "amb": s["ambiguity"],
                 # 原論文（EPB）の曖昧さ。δ ごと（JSON のキーは文字列）
                 "amb_epb": {int(k): v for k, v in s["ambiguity_epb"].items()},
-                "vcc_ex": s["vcc"],
+                "vcc_ex": s["vcc"], "vcc_total": int(round(ex.sum())),
                 # 直線と比べて多く通過する（悪い）・少なく通過する（良い）エッジの割合
                 "worse_straight": vs_straight["frac_worse"], "better_straight": vs_straight["frac_better"],
                 "bulge_ex": bulge, "beats_bulge": s["vcc"] < bulge,
+                # 膨らみの対照はエッジごとの値を保存していないので、平均 × エッジ数で総数にする
+                "bulge_total": int(round(bulge * n_edges)),
                 "p_straight": vs_straight["p"], "out_len": s["len_outside_frac"],
                 "bound_viol": s["bound_violations"],
             })
@@ -135,7 +141,7 @@ def main() -> int:
         lines = [r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{lrrrrr}", r"\toprule",
                  r"Method & Ink & Dist. & Amb. & VCC & Out \\", r"\midrule",
                  f"Straight & -- & 1.000 & {sa[1]:.3f} & "
-                 f"{base_ex:.3f} & 0.0\\% \\\\"]
+                 f"{base_total:,} & 0.0\\% \\\\"]
         for i, r in enumerate(rows):
             if r["role"] == "reference" and (i == 0 or rows[i - 1]["role"] != "reference"):
                 lines.append(r"\midrule")         # 原論文の推奨値で走らせた参考の行（検定には入れない）
@@ -143,7 +149,7 @@ def main() -> int:
             if r["role"] == "proposed":
                 nm = rf"\textbf{{{nm}}}"
             lines.append(f"{nm} & {r['ink']:.3f} & {r['dist']:.3f} & {r['amb_epb'][1]:.3f} & "
-                         f"{r['vcc_ex']:.3f} & {r['out_len'] * 100:.1f}\\% \\\\")
+                         f"{r['vcc_total']:,} & {r['out_len'] * 100:.1f}\\% \\\\")
         lines += [r"\bottomrule", r"\end{tabular}"]
         (PAPER_TABLES / f"results_{stem}.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -180,7 +186,10 @@ def main() -> int:
             macros.append(rf"\newcommand{{\Res{D}{M}PStraight}}{{{fmt_p(r['p_straight'])}}}")
             macros.append(rf"\newcommand{{\Res{D}{M}OutLenPct}}{{{r['out_len'] * 100:.1f}}}")
             macros.append(rf"\newcommand{{\Res{D}{M}BulgeVcc}}{{{r['bulge_ex']:.3f}}}")
+            macros.append(rf"\newcommand{{\Res{D}{M}VccTotal}}{{{r['vcc_total']:,}}}")
+            macros.append(rf"\newcommand{{\Res{D}{M}BulgeVccTotal}}{{{r['bulge_total']:,}}}")
         macros.append(rf"\newcommand{{\Res{D}StraightVcc}}{{{base_ex:.3f}}}")
+        macros.append(rf"\newcommand{{\Res{D}StraightVccTotal}}{{{base_total:,}}}")
         for k, v in sa.items():
             macros.append(rf"\newcommand{{\Res{D}StraightAmb{DIGITS[k]}}}{{{v:.3f}}}")
         for pr in pair_rows:

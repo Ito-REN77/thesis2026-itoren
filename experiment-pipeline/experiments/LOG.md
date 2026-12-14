@@ -134,3 +134,9 @@
 - EVAL OK eurosis (5 methods) → eurosis-9a44b75c91
 - EVAL OK airlines (4 methods) → airlines-ab4034ed7c
 - EVAL OK eurosis (4 methods) → eurosis-a214f70fcc
+- 2026-12-14T19:18:15.754056+00:00 OK   airlines-fermat-R2-e5288e6996 (9s, 1297 edges) config=experiments\configs\explore\fermat_R2_airlines.yaml
+- 2026-12-14T19:18:25.428999+00:00 OK   eurosis-fermat-R2-7b8e9b46d0 (22s, 6462 edges) config=experiments\configs\explore\fermat_R2_eurosis.yaml
+- 2026-12-14T19:24:12.919154+00:00 OK   airlines-fermat-fullgrid-9b6e9acfea (14s, 1297 edges) config=experiments\configs\explore\fermat_fullgrid_airlines.yaml
+- 2026-12-14T19:24:27.412645+00:00 OK   eurosis-fermat-fullgrid-e247076735 (251s, 6462 edges) config=experiments\configs\explore\fermat_fullgrid_eurosis.yaml
+- 2026-12-14T19:59:48.394668+00:00 OK   airlines-fermat-nomin-588858cb7f (9s, 1297 edges) config=experiments\configs\explore\fermat_nomin_airlines.yaml
+- 2026-12-14T19:59:57.974775+00:00 OK   eurosis-fermat-nomin-c1d80ff9eb (23s, 6462 edges) config=experiments\configs\explore\fermat_nomin_eurosis.yaml

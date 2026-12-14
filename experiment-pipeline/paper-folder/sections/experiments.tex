@@ -36,8 +36,10 @@ smoothing iterations with step 0.25.
 The primary metric is $\VCC$ (\cref{eq:vccex}).
 Only the order of its values is meaningful, not their size: an edge that crosses twice as many
 cells is not twice as bad.
-Its mean over edges is therefore not a meaningful objective, and $\VCC$ should not be used to
-choose parameters; we did not use it to tune any method.
+$\VCC$ should therefore not be used to choose parameters, and we did not use it to tune any
+method.
+The tables report the total number of crossings over all edges, i.e.\ how many times an edge
+crosses the cell of an unrelated node.
 We compare drawings edge by edge, counting the edges on which our method crosses
 fewer, the same number of, or more cells than a baseline, and apply a two-sided sign test with
 Holm correction ($\alpha=0.05$).
