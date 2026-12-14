@@ -16,11 +16,15 @@ Whether an edge \emph{appears to pass through} an unrelated node is not captured
 or by the usual ink and distortion measures of bundling.
 
 We take the opposite view and let the nodes decide where edges may go.
-Each node acts like a lens that slows light down in its neighbourhood.
+We regard each node as a planet: just as a massive body bends the light that passes it
+(gravitational lensing), each node acts as a lens that slows light down in its neighbourhood.
 An edge is drawn as the path light would take between its two endpoints, i.e.\ the
 path of least travel time (Fermat's principle).
-Light avoids regions crowded with unrelated nodes when a detour is cheap, and edges
-whose endpoints lie near each other tend to share the same low-index corridors.
+Passing close to unrelated nodes costs time because light is slow there, whereas going around
+them costs time because the path is longer.
+Light therefore goes around a group of unrelated nodes when the extra length takes less time
+than crossing the slow region, and crosses it otherwise.
+Edges whose endpoints lie near each other tend to share the same low-index corridors.
 The method is thus primarily an edge routing method; bundling arises only from shared corridors,
 and it saves less ink than dedicated bundling methods.
 
@@ -29,11 +33,12 @@ Our contributions are:
   \item an edge routing method in which a refractive-index field is built from the
     nodes only and every edge is the global least-time path on a grid, computed with
     the fast marching method~\cite{sethian1996fmm} (\cref{sec:method});
-  \item a measure of how many cells of unrelated nodes an edge crosses, i.e.\ which nodes it
-    appears to pass through, normalized by a
-    Delaunay lower bound that no drawing can beat, together with a bulging control that
+  \item a measure of how many Voronoi cells of unrelated nodes an edge crosses, i.e.\ which nodes it
+    appears to pass through, minus the number of cells that any curve between its two endpoints
+    must cross, together with a bulging control that
     separates avoidance of nodes from mere outward deformation (\cref{sec:metric});
   \item a comparison against four established bundling methods, both at their tuned settings
-    and at equal ink reduction, including the cases in which our method loses
-    (\cref{sec:experiments,sec:results}).
+    and among settings that bundle at least as strongly as ours (equal or higher ink reduction),
+    which checks that our lower crossing count is not merely a consequence of bundling less;
+    we report the cases in which our method loses as well (\cref{sec:experiments,sec:results}).
 \end{itemize}

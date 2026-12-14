@@ -5,16 +5,25 @@
 
 Let $G=(V,E)$ be a graph with node positions $q_i\in\mathbb{R}^2$, and let $\dnn$ be the
 median distance from a node to its nearest other node.
+We use the median rather than the mean or the minimum because it is not affected by a few
+isolated nodes or by nodes that almost coincide.
 $\dnn$ sets the unit of every length parameter, so the method is invariant to the scale of
 the layout.
 
 \paragraph{Refractive field.}
-Every node is a lens of equal strength $m$. The refractive index at a point $p$ is
+Following the planet analogy, every node is a lens of the same mass $m$, which sets how
+strongly a node slows light down.
+The refractive index $n$ states how slowly light travels at a point: $n=1$ is empty space, and
+where the index is $n$, light is $n$ times slower.
+We set
 \begin{equation}
   n(p) = 1 + \sum_{i\in V} m\,K(\lVert p-q_i\rVert), \qquad
   K(r) = \frac{e^{-r/R}}{\sqrt{r^2+\varepsilon^2}} .
   \label{eq:field}
 \end{equation}
+where the kernel $K(r)$ is how much a node of unit mass raises the index at distance $r$ from it.
+Like the effect of a gravitating mass, it falls off as $1/r$, except near the node and far
+from it.
 The softening radius $\varepsilon$ keeps $n$ finite at the nodes and is set
 independently of $m$, so that the width and the height of a node's peak can be tuned
 separately.
