@@ -5,9 +5,7 @@
 全指標を\cref{tab:res-eurosis-ja,tab:res-airlines-ja}に、描画を\cref{fig:teaser,fig:airlines}に示す。
 
 \paragraph{バンドリング手法との比較}
-eurosis では、提案手法のほうが通過数の少ないエッジと多いエッジの割合は、CUBu に対して \Res{EurosisVsBetterPctCubu}\% と \Res{EurosisVsWorsePctCubu}\%、EPB に対して \Res{EurosisVsBetterPctEpb}\% と \Res{EurosisVsWorsePctEpb}\%、S-EPB に対して \Res{EurosisVsBetterPctSepb}\% と \Res{EurosisVsWorsePctSepb}\% だった。
-残りのエッジは同じ値で、3 つの差はいずれも Holm 補正後も有意だった。
-airlines では、EPB に対して \Res{AirlinesVsBetterPctEpb}\% と \Res{AirlinesVsWorsePctEpb}\%、S-EPB に対して \Res{AirlinesVsBetterPctSepb}\% と \Res{AirlinesVsWorsePctSepb}\% だったが、CUBu に対しては \Res{AirlinesVsBetterPctCubu}\% と \Res{AirlinesVsWorsePctCubu}\% で、差は有意でなかった（$p=$\,\Res{AirlinesVsPHolmCubu}）。
+eurosis では、どの比較手法に対しても、提案手法のほうが通過数の少ないエッジが多いエッジより多かった（CUBu \Res{EurosisVsBetterPctCubu}\% 対 \Res{EurosisVsWorsePctCubu}\%、EPB \Res{EurosisVsBetterPctEpb}\% 対 \Res{EurosisVsWorsePctEpb}\%、S-EPB \Res{EurosisVsBetterPctSepb}\% 対 \Res{EurosisVsWorsePctSepb}\%）。airlines では EPB と S-EPB に対しては同じだったが、CUBu との差は有意でなかった（\Res{AirlinesVsBetterPctCubu}\% 対 \Res{AirlinesVsWorsePctCubu}\%、$p=$\,\Res{AirlinesVsPHolmCubu}）。
 
 \paragraph{直線との比較}
 どちらのデータでも、提案手法を含むすべてのバンドリング手法で、直線より通過数が多いエッジのほうが少ないエッジより多い。
