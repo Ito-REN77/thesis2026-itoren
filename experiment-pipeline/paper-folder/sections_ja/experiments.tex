@@ -17,7 +17,7 @@ CUBu と FFTEB は Ink Reduction 最大、EPB と S-EPB は曖昧さ（後述）
 提案手法も CUBu・FFTEB と同じ基準（Ink Reduction 最大）で調整した。したがって、どのパラメータを選ぶのにも $\VCC$ は使っていない。
 Ink Reduction で調整したどの手法でも、曲線がノードの外接矩形から長辺の 25\% を超えてはみ出す設定は除いた。
 試行は CUBu が \Tune{CubuTrials} 通り、FFTEB が \Tune{FftebTrials} 通り、EPB が \Tune{EpbTrials} 通り、S-EPB が \Tune{SepbTrials} 通り、
-提案手法が \Tune{FermatTrials} 通りで、すべて補足資料に載せる。
+提案手法が \Tune{FermatTrials} 通りである。
 Ink Reduction 最大にすると画像ベースの手法は原論文よりずっと強く束ねるので、CUBu と FFTEB は原著者の推奨値
 （CUBu: 核の半径が画像の 5\%、15 反復。FFTEB: 核の半径 10\%、10 反復。どちらの論文にもない核を縮める率は調整した値）でも報告する。
 この参考の行は表と\cref{fig:teaser}に載せるが、統計的な比較には含めない。
