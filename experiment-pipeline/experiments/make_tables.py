@@ -13,7 +13,7 @@
   通過数は読みやすさの指標としては順序尺度とみなし、差の大きさや比には意味を持たせない
   （「2 倍多く通過する」は「2 倍読みにくい」を意味しない）。そこでエッジごとに良い・同じ・悪いだけを数え、
   ・各手法 vs 直線: 符号検定（両側の二項検定、同じ値のエッジは除く）
-  ・提案手法 vs 各ベースライン: 同じく符号検定。比較の数だけ Holm 補正
+  ・提案手法 vs 各ベースライン: 同じく符号検定（補正なし。Holm 補正は 2026-12-15 に伊藤の指示でやめた。reports/18）
   平均の通過数は記述として表に残すが、直線との比は出さない
 """
 from __future__ import annotations
@@ -45,17 +45,6 @@ def macro_part(s: str) -> str:
 
 def tex_escape(s: str) -> str:
     return s.replace("_", r"\_").replace("&", r"\&").replace("%", r"\%")
-
-
-def holm(pvals: list[float]) -> list[float]:
-    m = len(pvals)
-    order = np.argsort(pvals)
-    adj = np.empty(m)
-    running = 0.0
-    for rank, i in enumerate(order):
-        running = max(running, (m - rank) * pvals[i])
-        adj[i] = min(running, 1.0)
-    return adj.tolist()
 
 
 def paired_test(a: np.ndarray, b: np.ndarray) -> dict:
@@ -120,7 +109,7 @@ def main() -> int:
         # 並び: 提案手法 → 比較手法 → 参考の行（reference）。同じ役割の中は名前順のまま
         rows.sort(key=lambda r: {"proposed": 0, "baseline": 1}.get(r["role"], 2))
 
-        # 提案手法 vs 各ベースライン（Holm 補正）
+        # 提案手法 vs 各ベースライン（符号検定、補正なし）
         proposed = [m for m in methods if m["role"] == "proposed"]
         pair_rows = []
         if len(proposed) == 1:
@@ -128,9 +117,8 @@ def main() -> int:
             # 検定の相手は比較手法（baseline）だけ。参考の行（control）は表に載せるが比較の数に入れない
             others = [m for m in methods if m["role"] == "baseline"]
             tests = [paired_test(per_edge[pm["path"]], per_edge[o["path"]]) for o in others]
-            adj = holm([t["p"] for t in tests]) if tests else []
-            for o, t, pa in zip(others, tests, adj):
-                pair_rows.append({"vs": o["name"], **t, "p_holm": pa})
+            for o, t in zip(others, tests):
+                pair_rows.append({"vs": o["name"], **t})
         elif len(proposed) > 1:
             print(f"[{stem}] role: proposed が複数あります。対比較は省略します")
 
@@ -194,7 +182,7 @@ def main() -> int:
             macros.append(rf"\newcommand{{\Res{D}StraightAmb{DIGITS[k]}}}{{{v:.3f}}}")
         for pr in pair_rows:
             V = macro_part(pr["vs"])
-            macros.append(rf"\newcommand{{\Res{D}VsPHolm{V}}}{{{fmt_p(pr['p_holm'])}}}")
+            macros.append(rf"\newcommand{{\Res{D}VsP{V}}}{{{fmt_p(pr['p'])}}}")
             macros.append(rf"\newcommand{{\Res{D}VsBetterPct{V}}}{{{pr['frac_better'] * 100:.1f}}}")
             macros.append(rf"\newcommand{{\Res{D}VsWorsePct{V}}}{{{pr['frac_worse'] * 100:.1f}}}")
             macros.append(rf"\newcommand{{\Res{D}VsTiePct{V}}}{{{pr['frac_tie'] * 100:.1f}}}")
@@ -212,12 +200,12 @@ def main() -> int:
                       f"{'◯' if r['beats_bulge'] else '×'} | {r['p_straight']:.2e} | "
                       f"{r['out_len'] * 100:.1f}% | {r['bound_viol']} |")
         if pair_rows:
-            md += ["", f"提案手法 `{proposed[0]['name']}` vs 各手法（エッジ単位の通過数, 符号検定, Holm 補正）", "",
-                   "| 相手 | 差の中央値 | 提案が良いエッジ | 同じエッジ | 提案が悪いエッジ | p | p(Holm) |",
-                   "|---|---|---|---|---|---|---|"]
+            md += ["", f"提案手法 `{proposed[0]['name']}` vs 各手法（エッジ単位の通過数, 符号検定）", "",
+                   "| 相手 | 差の中央値 | 提案が良いエッジ | 同じエッジ | 提案が悪いエッジ | p |",
+                   "|---|---|---|---|---|---|"]
             for pr in pair_rows:
                 md.append(f"| {pr['vs']} | {pr['median_diff']:+.3f} | {pr['frac_better'] * 100:.1f}% | "
-                          f"{pr['frac_tie'] * 100:.1f}% | {pr['frac_worse'] * 100:.1f}% | {pr['p']:.2e} | {pr['p_holm']:.2e} |")
+                          f"{pr['frac_tie'] * 100:.1f}% | {pr['frac_worse'] * 100:.1f}% | {pr['p']:.2e} |")
         warn = [r["name"] for r in rows if r["bound_viol"] > 0]
         if warn:
             md += ["", f"⚠ 数え方の誤りの疑い: {', '.join(warn)}（正確に数えているのに下界を下回った）"]

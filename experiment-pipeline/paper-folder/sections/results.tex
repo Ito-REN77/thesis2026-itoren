@@ -3,7 +3,7 @@
 % 数値はすべて \Res{...}（tables/numbers.tex のマクロ）。手で書かない。
 % マクロ名は make_tables.py の規則: \Res{<Dataset><Method><Key>}
 %   Key = Ink, Dist, AmbOne, Vcc, WorseStraightPct, BetterStraightPct, PStraight, OutLenPct, BulgeVcc
-%   対比較: \Res{<Dataset>Vs{PHolm,BetterPct,TiePct,WorsePct,MedianDiff}<Method>}
+%   対比較: \Res{<Dataset>Vs{P,BetterPct,TiePct,WorsePct,MedianDiff}<Method>}
 % 主指標で負けた点も必ず書く。日本語版 sections_ja/results.tex も合わせて直す。
 % 評価は eurosis、調整は airlines
 
@@ -16,7 +16,7 @@ crosses more (CUBu \Res{EurosisVsBetterPctCubu}\% vs.\ \Res{EurosisVsWorsePctCub
 \Res{EurosisVsBetterPctEpb}\% vs.\ \Res{EurosisVsWorsePctEpb}\%, S-EPB
 \Res{EurosisVsBetterPctSepb}\% vs.\ \Res{EurosisVsWorsePctSepb}\%); on airlines this holds
 against EPB and S-EPB, but not significantly against CUBu (\Res{AirlinesVsBetterPctCubu}\% vs.\
-\Res{AirlinesVsWorsePctCubu}\%, $p=$\,\Res{AirlinesVsPHolmCubu}).
+\Res{AirlinesVsWorsePctCubu}\%, $p=$\,\Res{AirlinesVsPCubu}).
 
 \paragraph{Comparison with straight lines.}
 On both datasets every bundling method, including ours, has more edges that cross more cells
