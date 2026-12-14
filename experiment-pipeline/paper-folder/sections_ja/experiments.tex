@@ -13,14 +13,14 @@ FFTEB~\cite{lhuillier2017ffteb} はコードが公開されていないので外
 各手法は airlines 上で Ink Reduction が最大になるように調整した。EPB と S-EPB では、曖昧さが既定値より高くならない設定だけを候補にした。
 曲線がノードの外接矩形から長辺の 25\% を超えてはみ出す設定は除いた。
 試行は CUBu が \Tune{CubuTrials} 通り、EPB が \Tune{EpbTrials} 通り、S-EPB が \Tune{SepbTrials} 通り、提案手法が \Tune{FermatTrials} 通りである。
-提案手法では $m=\Tune{FermatRgRel}\,\dnn$、$\varepsilon=\Tune{FermatEpsRel}\,\dnn$、$R=\Tune{FermatScreenRel}\,\dnn$ が選ばれた。$h=0.25\,\dnn$、$\mu=1$、$\mu_0=8\,\dnn$、平滑化 8 回・係数 0.25 は固定した。
+提案手法では $m=\Tune{FermatRgRel}\,\dnn$、$\varepsilon=\Tune{FermatEpsRel}\,\dnn$、$R=\Tune{FermatScreenRel}\,\dnn$ が選ばれた。$h=0.25\,\dnn$、平滑化 8 回・係数 0.25 は固定した。
 
 \paragraph{指標と検定}
 主指標は $\VCC$（\cref{eq:vccex}）である。
-$\VCC$ は順序尺度であり、意味を持つのは値の大小の順序だけで、値そのものではない。2 倍の領域を通過するエッジが 2 倍悪いわけではない。
-そのため $\VCC$ はパラメータを決めるのに使うべきではない。提案手法のパラメータも $\VCC$ ではなく Ink Reduction で選んだ。
+$\VCC$ は通過した領域の数だが、数の大きさがそのまま読みにくさを表すわけではない。2 倍の領域を通過するエッジが 2 倍読みにくいとは言えない。
+そこで手法は、エッジごとに通過数の大小だけで比べ、差があるかを符号検定（Holm 補正、$\alpha=0.05$）で調べる。
+同じ理由で、$\VCC$ を小さくするようにパラメータを決めることはしない。提案手法のパラメータも Ink Reduction で選んだ。
 表には、全エッジについての通過の総数、つまりエッジが無関係なノードの領域を通った回数を載せる。
-描画はエッジごとに比べ、提案手法の通過数が比較手法より少ない・同じ・多いエッジを数えて、両側の符号検定と Holm 補正（$\alpha=0.05$）を行う。
 副指標として、EPB~\cite{wallinger2022epb} で定義された Ink Reduction・歪み・曖昧さと、曲線長のうちノードの凸包の外にある割合を報告する。
 曖昧さは、ほぼ平行な曲線を通じてあるノードとつながって見えるノードのうち、実際には隣接していないものの割合をノードについて平均したもので、著者のコード~\cite{wallinger2021epbcode} で計算した。
 すべての描画はエッジあたり 100 点に取り直す。

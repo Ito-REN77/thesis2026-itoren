@@ -29,20 +29,19 @@ side were excluded.
 We tried \Tune{CubuTrials} settings for CUBu, \Tune{EpbTrials} for EPB, \Tune{SepbTrials} for
 S-EPB and \Tune{FermatTrials} for our method.
 For our method this chose $m=\Tune{FermatRgRel}\,\dnn$, $\varepsilon=\Tune{FermatEpsRel}\,\dnn$
-and $R=\Tune{FermatScreenRel}\,\dnn$; we fixed $h=0.25\,\dnn$, $\mu=1$, $\mu_0=8\,\dnn$ and 8
+and $R=\Tune{FermatScreenRel}\,\dnn$; we fixed $h=0.25\,\dnn$ and 8
 smoothing iterations with step 0.25.
 
 \paragraph{Metrics and test.}
 The primary metric is $\VCC$ (\cref{eq:vccex}).
-Only the order of its values is meaningful, not their size: an edge that crosses twice as many
-cells is not twice as bad.
-$\VCC$ should therefore not be used to choose parameters; the parameters of our method were also
-chosen by ink reduction, not by $\VCC$.
+It counts cells, but the size of the count does not directly measure how hard an edge is to
+read: an edge that crosses twice as many cells is not necessarily twice as hard to read.
+We therefore compare methods edge by edge only by which count is smaller, and test the
+difference with a sign test (Holm correction, $\alpha=0.05$).
+For the same reason we do not choose parameters by minimizing $\VCC$; the parameters of our
+method were chosen by ink reduction.
 The tables report the total number of crossings over all edges, i.e.\ how many times an edge
 crosses the cell of an unrelated node.
-We compare drawings edge by edge, counting the edges on which our method crosses
-fewer, the same number of, or more cells than a baseline, and apply a two-sided sign test with
-Holm correction ($\alpha=0.05$).
 As secondary metrics we report ink reduction, distortion and ambiguity as defined for
 EPB~\cite{wallinger2022epb}, and the fraction of curve length outside the convex hull of the nodes.
 Ambiguity is the fraction of nodes that appear connected to a node through nearly parallel
