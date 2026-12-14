@@ -35,18 +35,6 @@ Most of these measures concern how edges relate to each other or to their straig
 our metric (\cref{sec:metric}) instead counts the territories of unrelated nodes that an edge
 passes through, and we report it alongside ink, distortion and ambiguity.
 
-\paragraph{Edge routing around nodes.}
-Edge routing draws edges as curves that avoid node obstacles.
-Dwyer and Nachmanson~\cite{dwyer2010routing} route edges around node boundaries quickly,
-Pupyrev et al.~\cite{pupyrev2016ordered} combine routing with ordered bundles, and
-Bouts and Speckmann~\cite{bouts2015clustered} build a sparse routing graph so that edges
-are bundled while avoiding obstacles.
-Winding Roads~\cite{lambert2010winding} routes edges through a grid built from the node
-layout and bundles them by updating edge weights along shared routes.
-Like these methods we use the nodes to decide routes, but we neither build a discrete
-routing graph nor treat nodes as hard obstacles: the nodes define a smooth cost field
-and each edge is its continuous least-time path.
-
 \paragraph{Gravitational lensing and lenses in visualization.}
 Our field is borrowed from gravitational lensing.
 In the weak-field limit, a mass acts on light like a medium whose refractive index exceeds one
@@ -55,7 +43,7 @@ of the light travel time, i.e.\ they follow Fermat's
 principle~\cite{schneider1992lenses,blandford1986fermat,perlick2004lensing}.
 \Cref{eq:field} starts from this $1/r$ form for every node, softens it at the node and screens it
 beyond a length $R$.
-With the screening length selected in our experiments (\cref{tab:params}), the field is
+With the screening length selected in our experiments (supplemental material), the field is
 effectively short-ranged, so the analogy lies in the variational principle, not in the shape of
 the potential.
 A lens produces one image for every stationary point, including saddles and

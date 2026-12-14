@@ -51,12 +51,6 @@ $n_{st}(p) = n(p) - m\,K(\lVert p-q_s\rVert) - m\,K(\lVert p-q_t\rVert)$ を使�
 エッジは互いに独立なので、手順 2〜4 は並列に実行する。
 
 \paragraph{パラメータ}
-長さはすべて $\dnn$ の倍数である。全データセットで同じ値を使う（\cref{tab:params-ja}）。
-値は開発データだけで決めた（\cref{sec:experiments}）。
-
-\begin{table}[tb]
-  \caption{提案手法のパラメータ（全データセット共通）}
-  \label{tab:params-ja}
-  \small\centering
-  \input{sections/params}
-\end{table}
+長さはすべて $\dnn$ の倍数なので、実際の長さはレイアウトごとに変わる。
+倍数は開発データだけで決め、テスト用のデータにはそのまま使った（\cref{sec:experiments}）。ほかのデータでは別の値が要るかもしれない。
+値は補足資料に載せる。
