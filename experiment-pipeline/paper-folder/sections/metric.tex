@@ -17,7 +17,17 @@ We report the \emph{Voronoi cell crossing count}
   \VCC(e) = |C(e)|,
   \label{eq:vccex}
 \end{equation}
-for every edge.
+for every edge (\cref{fig:vcc}).
+
+\begin{figure}[tb]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/vcc_example}
+  \caption{$\VCC$ of one edge of eurosis (blue: endpoints and curve; gray: Voronoi cells).
+    Shaded cells belong to nodes other than the endpoints and are crossed by the curve.
+    Among the edges on which our curve crosses fewer cells than the straight line, the edge was
+    chosen by a fixed rule: its straight line crosses the median number of cells.}
+  \label{fig:vcc}
+\end{figure}
 Part of this count cannot be avoided by any drawing of a long edge, but that part depends only on
 the endpoints and is the same for every method, so it cancels in the per-edge comparisons.
 
