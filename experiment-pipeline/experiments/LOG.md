@@ -111,3 +111,9 @@
 - 20261213T173729Z TRADEOFF cubu on eurosis: 77 settings (76 ok) → results/tradeoff/eurosis/cubu-20261213T173729Z/trials.csv
 - 20261213T182324Z TRADEOFF fermat on eurosis: 121 settings (121 ok) → results/tradeoff/eurosis/fermat-20261213T182324Z/trials.csv
 - 20261213T201908Z TRADEOFF cubu on eurosis: 1 settings (0 ok) → results/tradeoff/eurosis/cubu-20261213T201908Z/trials.csv
+- EVAL OK airlines (7 methods) → airlines-5fb3b1eef6
+- EVAL OK eurosis (7 methods) → eurosis-944dccbd19
+- 20261214T085409Z TRADEOFF sepb on airlines: 20 settings (20 ok) → results/tradeoff/airlines/sepb-20261214T085409Z/trials.csv
+- 20261214T085452Z TRADEOFF epb on airlines: 12 settings (12 ok) → results/tradeoff/airlines/epb-20261214T085452Z/trials.csv
+- 20261214T085521Z TRADEOFF ffteb on airlines: 104 settings (104 ok) → results/tradeoff/airlines/ffteb-20261214T085521Z/trials.csv
+- 20261214T090141Z TRADEOFF cubu on airlines: 77 settings (77 ok) → results/tradeoff/airlines/cubu-20261214T090141Z/trials.csv

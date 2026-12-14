@@ -7,7 +7,7 @@ Ink / Ambiguity は全手法を同じ描画範囲（ノード + 全手法の座�
 そのためデータセット単位で、そのデータセットの全手法を 1 回の evaluate.py に渡す。
 
 出力: results/eval/<dataset>-<key>/
-    <dataset>_evaluate_result.json, <dataset>_per_edge_vcc_excess.npz, 図
+    <dataset>_evaluate_result.json, <dataset>_per_edge_vcc.npz, 図
     manifest.json … どの exp_id を、どの表示名・役割で評価したか
   results/eval/<dataset>-latest.json … 最新の評価フォルダへのポインタ（make_tables が読む）
 入力の組（exp_id の集合 + evaluate.py の中身）が同じなら再評価しない。

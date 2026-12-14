@@ -4,13 +4,13 @@
 
 出力:
     paper/tables/results_<dataset>.tex  … 表（\\input で読む）
-    paper/tables/numbers.tex            … 本文用の数値マクロ（例: \\ResEurosisFermatVccEx）
+    paper/tables/numbers.tex            … 本文用の数値マクロ（例: \\ResEurosisFermatVcc）
     results/eval/SUMMARY.md             … PR 本文に貼る要約
 
 本文に数値を手で書かず、必ずこのマクロを使うこと（CLAUDE.md のルール）。
 
 検定:
-  ・各手法 vs 直線: エッジ単位の余剰通過数の差に Wilcoxon 符号付き順位検定（両側）
+  ・各手法 vs 直線: エッジ単位の通過数の差に Wilcoxon 符号付き順位検定（両側）
   ・提案手法 vs 各ベースライン: 同じく対応のある Wilcoxon。比較の数だけ Holm 補正
 """
 from __future__ import annotations
@@ -80,27 +80,27 @@ def main() -> int:
         label = man["label"]
         stem = label.rstrip("_")
         summary = json.load(open(d / f"{label}evaluate_result.json"))
-        npz = np.load(d / f"{label}per_edge_vcc_excess.npz")
+        npz = np.load(d / f"{label}per_edge_vcc.npz")   # 正確に数えた通過数（下界は引かない。reports/16）
         per_edge = {str(l): npz[f"m{i}"] for i, l in enumerate(npz["labels"])}
         methods = man["methods"]
         straight_ex = per_edge["Straight"]
-        base_ex = summary["Straight"]["vcc_excess"]
+        base_ex = summary["Straight"]["vcc"]
 
         rows = []
         for m in methods:
             s = summary[m["path"]]
             ex = per_edge[m["path"]]
             vs_straight = paired_test(ex, straight_ex)
-            bulge = s["bulge_control"]["vcc_excess"]
+            bulge = s["bulge_control"]["vcc"]
             rows.append({
                 "name": m["name"], "role": m["role"], "exp_id": m["exp_id"],
                 "ink": s["ink_reduction"], "dist": s["distortion"], "amb": s["ambiguity"],
                 # 原論文（EPB）の曖昧さ。δ ごと（JSON のキーは文字列）
                 "amb_epb": {int(k): v for k, v in s["ambiguity_epb"].items()},
-                "vcc_ex": s["vcc_excess"], "ratio": s["vcc_excess"] / base_ex if base_ex > 0 else float("nan"),
-                "bulge_ex": bulge, "beats_bulge": s["vcc_excess"] < bulge,
+                "vcc_ex": s["vcc"], "ratio": s["vcc"] / base_ex if base_ex > 0 else float("nan"),
+                "bulge_ex": bulge, "beats_bulge": s["vcc"] < bulge,
                 "p_straight": vs_straight["p"], "out_len": s["len_outside_frac"],
-                "h_check": s.get("_h_check", float("nan")), "bound_viol": s["bound_violations"],
+                "bound_viol": s["bound_violations"],
             })
 
         # 並び: 提案手法 → 比較手法 → 参考の行（reference）。同じ役割の中は名前順のまま
@@ -124,7 +124,7 @@ def main() -> int:
         sa = {int(k): v for k, v in summary["Straight"]["ambiguity_epb"].items()}
         lines = [r"\setlength{\tabcolsep}{2pt}", r"\begin{tabular}{lrrrrrrcr}", r"\toprule",
                  r"Method & Ink$\uparrow$ & Dist.$\downarrow$ & Amb$_1\downarrow$ & Amb$_2\downarrow$ & "
-                 r"VCC$_\mathrm{ex}\downarrow$ & vs.\ Str. & $<$Bulge & Out \\", r"\midrule",
+                 r"VCC$\downarrow$ & vs.\ Str. & $<$Bulge & Out \\", r"\midrule",
                  f"Straight & -- & 1.000 & {sa[1]:.3f} & {sa[2]:.3f} & "
                  f"{base_ex:.3f} & 1.000 & -- & 0.0\\% \\\\"]
         for i, r in enumerate(rows):
@@ -164,16 +164,15 @@ def main() -> int:
                 if w:
                     macros.append(rf"\newcommand{{\Res{D}{M}Workers}}{{{w}}}")
             for key, val, fmt in [("Ink", r["ink"], ".3f"), ("Dist", r["dist"], ".3f"),
-                                  ("Ovl", r["amb"], ".3f"), ("VccEx", r["vcc_ex"], ".3f"),
+                                  ("Ovl", r["amb"], ".3f"), ("Vcc", r["vcc_ex"], ".3f"),
                                   *[(f"Amb{DIGITS[k]}", v, ".3f") for k, v in r["amb_epb"].items()],
                                   ("Ratio", r["ratio"], ".3f"),
                                   ("RatioPct", (1 - r["ratio"]) * 100, ".1f")]:
                 macros.append(rf"\newcommand{{\Res{D}{M}{key}}}{{{val:{fmt}}}}")
             macros.append(rf"\newcommand{{\Res{D}{M}PStraight}}{{{fmt_p(r['p_straight'])}}}")
             macros.append(rf"\newcommand{{\Res{D}{M}OutLenPct}}{{{r['out_len'] * 100:.1f}}}")
-            macros.append(rf"\newcommand{{\Res{D}{M}BoundViol}}{{{int(r['bound_viol'])}}}")
-            macros.append(rf"\newcommand{{\Res{D}{M}BulgeVccEx}}{{{r['bulge_ex']:.3f}}}")
-        macros.append(rf"\newcommand{{\Res{D}StraightVccEx}}{{{base_ex:.3f}}}")
+            macros.append(rf"\newcommand{{\Res{D}{M}BulgeVcc}}{{{r['bulge_ex']:.3f}}}")
+        macros.append(rf"\newcommand{{\Res{D}StraightVcc}}{{{base_ex:.3f}}}")
         for k, v in sa.items():
             macros.append(rf"\newcommand{{\Res{D}StraightAmb{DIGITS[k]}}}{{{v:.3f}}}")
         for pr in pair_rows:
@@ -185,25 +184,25 @@ def main() -> int:
 
         # ---- PR 用の要約
         md += [f"## {stem}", "", f"評価フォルダ: `results/eval/{d.name}`", "",
-               "| 手法 | role | Ink↑ | Dist↓ | Overlap↓ | Amb δ1↓ | Amb δ2↓ | VCC_ex↓ | 直線比 | Bulge_ex | 膨らみに勝つ | p(vs直線) | 凸包外の長さ | h半分 | 下界違反 |",
-               "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
-               f"| Straight | - | - | 1.000 | {summary['Straight']['ambiguity']:.3f} | {sa[1]:.3f} | {sa[2]:.3f} | {base_ex:.3f} | 1.000 | - | - | - | - | - | - |"]
+               "| 手法 | role | Ink↑ | Dist↓ | Overlap↓ | Amb δ1↓ | Amb δ2↓ | VCC↓ | 直線比 | Bulge | 膨らみに勝つ | p(vs直線) | 凸包外の長さ | 下界違反（確認用） |",
+               "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+               f"| Straight | - | - | 1.000 | {summary['Straight']['ambiguity']:.3f} | {sa[1]:.3f} | {sa[2]:.3f} | {base_ex:.3f} | 1.000 | - | - | - | - | - |"]
         for r in rows:
             md.append(f"| {r['name']} | {r['role']} | {r['ink']:.3f} | {r['dist']:.3f} | {r['amb']:.3f} | "
                       f"{r['amb_epb'][1]:.3f} | {r['amb_epb'][2]:.3f} | "
                       f"{r['vcc_ex']:.3f} | {r['ratio']:.3f} | {r['bulge_ex']:.3f} | "
                       f"{'◯' if r['beats_bulge'] else '×'} | {r['p_straight']:.2e} | "
-                      f"{r['out_len'] * 100:.1f}% | {r['h_check']:+.4f} | {r['bound_viol']} |")
+                      f"{r['out_len'] * 100:.1f}% | {r['bound_viol']} |")
         if pair_rows:
-            md += ["", f"提案手法 `{proposed[0]['name']}` vs 各手法（エッジ単位の余剰通過数, Wilcoxon, Holm 補正）", "",
+            md += ["", f"提案手法 `{proposed[0]['name']}` vs 各手法（エッジ単位の通過数, Wilcoxon, Holm 補正）", "",
                    "| 相手 | 差の中央値 | 提案が良いエッジ | 提案が悪いエッジ | p | p(Holm) |",
                    "|---|---|---|---|---|---|"]
             for pr in pair_rows:
                 md.append(f"| {pr['vs']} | {pr['median_diff']:+.3f} | {pr['frac_better'] * 100:.1f}% | "
                           f"{pr['frac_worse'] * 100:.1f}% | {pr['p']:.2e} | {pr['p_holm']:.2e} |")
-        warn = [r["name"] for r in rows if r["bound_viol"] > 0 or abs(r["h_check"]) > 0.01]
+        warn = [r["name"] for r in rows if r["bound_viol"] > 0]
         if warn:
-            md += ["", f"⚠ 数値精度の確認が必要: {', '.join(warn)}（下界違反 > 0 または h半分の変化 > 1%）"]
+            md += ["", f"⚠ 数え方の誤りの疑い: {', '.join(warn)}（正確に数えているのに下界を下回った）"]
         md.append("")
 
     # ---- パラメータ調整（tune.py）の記録。開発データの、手法ごとに最新の chosen.json を使う

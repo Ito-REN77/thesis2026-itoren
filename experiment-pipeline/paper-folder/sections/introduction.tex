@@ -34,11 +34,8 @@ Our contributions are:
     nodes only and every edge is the global least-time path on a grid, computed with
     the fast marching method~\cite{sethian1996fmm} (\cref{sec:method});
   \item a measure of how many Voronoi cells of unrelated nodes an edge crosses, i.e.\ which nodes it
-    appears to pass through, minus the number of cells that any curve between its two endpoints
-    must cross, together with a bulging control that
+    appears to pass through, together with a bulging control that
     separates avoidance of nodes from mere outward deformation (\cref{sec:metric});
-  \item a comparison against four established bundling methods, both at their tuned settings
-    and among settings that bundle at least as strongly as ours (equal or higher ink reduction),
-    which checks that our lower crossing count is not merely a consequence of bundling less;
-    we report the cases in which our method loses as well (\cref{sec:experiments,sec:results}).
+  \item a comparison against four established bundling methods, each tuned for the goal of its
+    own paper; we report the cases in which our method loses as well (\cref{sec:experiments,sec:results}).
 \end{itemize}

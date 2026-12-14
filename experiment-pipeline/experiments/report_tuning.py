@@ -26,7 +26,7 @@ COLS = {
     "cubu": ["ink_reduction", "distortion", "overshoot", "run_sec"],
     "ffteb": ["ink_reduction", "distortion", "overshoot", "run_sec"],
     "fermat": ["ink_reduction", "distortion", "overshoot", "len_outside_frac",
-               "vcc_excess", "bulge_vcc_excess", "bound_violations", "run_sec"],
+               "vcc", "bulge_vcc", "vcc_excess", "bulge_vcc_excess", "bound_violations", "run_sec"],
 }
 SORT = {"fdeb": ("ink_reduction", True), "kdeeb": ("ink_reduction", True),
         "epb": ("ink_reduction", True), "fermat": ("ink_reduction", True),

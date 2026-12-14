@@ -146,9 +146,10 @@ def evaluate_file(path: str, dataset: str, with_vcc: bool, with_amb: bool) -> di
         h = ev.compute_typical_spacing(nodes) / ev.VCC_SAMPLE_DIV
         v = ev.voronoi_metrics(Pn, src, tgt, bundled, tri, bound, h)
         _, bulge, _ = ev.match_bulge_distortion(straight, Pn.mean(axis=0), out["distortion"])
-        vb = ev.voronoi_metrics(Pn, src, tgt, bulge, tri, bound, h, check_h=False)
-        out.update({"vcc_excess": v["vcc_excess"], "bulge_vcc_excess": vb["vcc_excess"],
-                    "bound_violations": v["bound_violations"], "h_check": v["_h_check"],
+        vb = ev.voronoi_metrics(Pn, src, tgt, bulge, tri, bound, h)
+        # 通過数は正確に数えた値（2026-12-14 から。下界は引かない。reports/16）
+        out.update({"vcc": v["vcc"], "bulge_vcc": vb["vcc"],
+                    "bound_violations": v["bound_violations"],
                     "len_outside_frac": v["len_outside_frac"]})
     return out
 

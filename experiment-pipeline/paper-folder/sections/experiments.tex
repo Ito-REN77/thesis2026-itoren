@@ -28,7 +28,7 @@ default parameters.
 Parameters that the original papers leave unspecified, such as the rate at which the kernel
 shrinks, were included in the tuning.
 Our method was tuned with the same criterion as CUBu and FFTEB, maximum ink reduction, so
-$\VCCex$ was never used to choose any parameter.
+$\VCC$ was never used to choose any parameter.
 For all methods tuned for ink, settings whose curves extend beyond the bounding box of the nodes by
 more than 25\% of its longer side were excluded.
 We tried \Tune{CubuTrials} settings for CUBu, \Tune{FftebTrials} for FFTEB, \Tune{EpbTrials} for
@@ -41,20 +41,14 @@ iterations; the kernel decay rate, which neither paper gives, is the tuned one).
 These reference rows are shown in the tables and \cref{fig:teaser} but are not part of the
 statistical comparison.
 
-\paragraph{Equal-ink comparison.}
-Tuned settings differ in how much they bundle, and bundling more tends to cross more cells.
-To compare methods at equal ink reduction, we reran every setting tried during tuning on both
-datasets and recorded $\VCCex$ for each.
-This only describes the trade-off; no parameter was re-selected from it.
-
 \paragraph{Metrics and test.}
-The primary metric is $\VCCex$ (\cref{eq:vccex}).
+The primary metric is $\VCC$ (\cref{eq:vccex}).
 For each baseline we apply a two-sided Wilcoxon signed-rank test to the per-edge
-differences in $\VCCex$ between our method and the baseline, and correct the $p$-values
+differences in $\VCC$ between our method and the baseline, and correct the $p$-values
 for the number of baselines with the Holm method at $\alpha=0.05$.
 Edges in a bundled drawing are not independent of each other and there are thousands of them, so
 we treat the $p$-values as descriptive and base our conclusions on effect sizes: the mean
-$\VCCex$, its ratio to straight lines, the median per-edge difference, and the fractions of edges
+$\VCC$, its ratio to straight lines, the median per-edge difference, and the fractions of edges
 on which our method is better and worse.
 As secondary metrics, used for description but not for deciding the comparison, we
 report ink reduction, distortion and ambiguity as defined for edge-path
@@ -67,14 +61,3 @@ We compute it as in the authors' published implementation~\cite{wallinger2023sep
 lines on airlines.
 All drawings are resampled to 100 points per edge before computing the metrics.
 
-% 2 段抜きの図は置いた位置より後のページにしか出ないので、ここ（結果の節の前）に置く
-\begin{figure*}[tb]
-  \centering
-  \Figure{tradeoff.png}{0.9\textwidth}{Ink reduction vs. VCC\_ex for every setting tried in tuning}
-  \caption{Ink reduction and $\VCCex$ (log scale) of every parameter setting tried during tuning,
-    rerun on both datasets. Outlined markers are the settings selected on airlines and used in
-    \cref{tab:res-eurosis,tab:res-airlines}; the dotted line marks the ink reduction of our selected
-    setting and the dashed line $\VCCex$ of straight lines. Ink here is measured per drawing, so it
-    differs slightly from the tables.}
-  \label{fig:tradeoff}
-\end{figure*}
