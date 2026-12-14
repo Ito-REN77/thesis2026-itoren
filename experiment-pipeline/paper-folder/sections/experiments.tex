@@ -29,6 +29,9 @@ Settings whose curves extend beyond the bounding box of the nodes by more than 2
 side were excluded.
 We tried \Tune{CubuTrials} settings for CUBu, \Tune{EpbTrials} for EPB, \Tune{SepbTrials} for
 S-EPB and \Tune{FermatTrials} for our method.
+For our method this chose $m=\Tune{FermatRgRel}\,\dnn$, $\varepsilon=\Tune{FermatEpsRel}\,\dnn$
+and $R=\Tune{FermatScreenRel}\,\dnn$; we fixed $h=0.25\,\dnn$, $\mu=1$, $\mu_0=8\,\dnn$ and 8
+smoothing iterations with step 0.25.
 
 \paragraph{Metrics and test.}
 The primary metric is $\VCC$ (\cref{eq:vccex}).

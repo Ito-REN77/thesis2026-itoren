@@ -82,10 +82,3 @@ on a starting curve and may pass a cluster on either side.
 \end{enumerate}
 Edges are independent, so step 2--4 run in parallel.
 
-\paragraph{Parameters.}
-All lengths are multiples of $\dnn$, so their absolute values change with the layout.
-We chose the multiples on the development dataset only and used them unchanged on the test
-dataset (\cref{sec:experiments}); other data may need different values.
-We used $m=\Tune{FermatRgRel}\,\dnn$, $\varepsilon=\Tune{FermatEpsRel}\,\dnn$ and
-$R=\Tune{FermatScreenRel}\,\dnn$, chosen by tuning, and fixed $h=0.25\,\dnn$, $\mu=1$,
-$\mu_0=8\,\dnn$, and 8 smoothing iterations with step 0.25.

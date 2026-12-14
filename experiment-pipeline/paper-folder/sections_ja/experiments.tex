@@ -13,6 +13,7 @@ FFTEB~\cite{lhuillier2017ffteb} はコードが公開されていないので外
 各手法は airlines 上で、その手法の原論文の目的に沿って調整した。CUBu と提案手法は Ink Reduction 最大、EPB と S-EPB は曖昧さを既定値より悪くしない範囲での Ink Reduction 最大である。
 曲線がノードの外接矩形から長辺の 25\% を超えてはみ出す設定は除いた。
 試行は CUBu が \Tune{CubuTrials} 通り、EPB が \Tune{EpbTrials} 通り、S-EPB が \Tune{SepbTrials} 通り、提案手法が \Tune{FermatTrials} 通りである。
+提案手法では $m=\Tune{FermatRgRel}\,\dnn$、$\varepsilon=\Tune{FermatEpsRel}\,\dnn$、$R=\Tune{FermatScreenRel}\,\dnn$ が選ばれた。$h=0.25\,\dnn$、$\mu=1$、$\mu_0=8\,\dnn$、平滑化 8 回・係数 0.25 は固定した。
 
 \paragraph{指標と検定}
 主指標は $\VCC$（\cref{eq:vccex}）である。

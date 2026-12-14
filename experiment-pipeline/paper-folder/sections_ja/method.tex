@@ -60,7 +60,3 @@ $\varepsilon$ と $R$ はそれぞれこの 2 つを防ぐ。$\varepsilon$ を $
 \end{enumerate}
 エッジは互いに独立なので、手順 2〜4 は並列に実行する。
 
-\paragraph{パラメータ}
-長さはすべて $\dnn$ の倍数なので、実際の長さはレイアウトごとに変わる。
-倍数は開発データだけで決め、テスト用のデータにはそのまま使った（\cref{sec:experiments}）。ほかのデータでは別の値が要るかもしれない。
-調整で選んだ値は $m=\Tune{FermatRgRel}\,\dnn$、$\varepsilon=\Tune{FermatEpsRel}\,\dnn$、$R=\Tune{FermatScreenRel}\,\dnn$ で、ほかは $h=0.25\,\dnn$、$\mu=1$、$\mu_0=8\,\dnn$、平滑化は 8 回・係数 0.25 に固定した。

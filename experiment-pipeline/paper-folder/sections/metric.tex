@@ -21,15 +21,6 @@ for every edge.
 Part of this count cannot be avoided by any drawing of a long edge, but that part depends only on
 the endpoints and is the same for every method, so it cancels in the per-edge comparisons.
 
-\paragraph{Exact computation.}
-Every drawing we evaluate is a polyline, so we count the cells exactly rather than by sampling.
-Within the cell of node $c$, the boundary towards a neighbouring cell of node $j$ is part of the
-perpendicular bisector of $q_c$ and $q_j$, and along a segment
-$x(\tau)=b_0+\tau(b_1-b_0)$ the condition $\lVert x-q_j\rVert<\lVert x-q_c\rVert$ is linear in $\tau$.
-Starting from the cell that contains $b_0$, we therefore compute in closed form where the segment
-leaves the current cell, move to the neighbouring cell, and repeat until $b_1$; only the nodes whose
-cells border the current cell need to be checked.
-
 \paragraph{Bulging control.}
 The cells of nodes on the convex hull are unbounded, so a curve that leaves the hull
 crosses few cells.
