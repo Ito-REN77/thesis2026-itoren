@@ -51,6 +51,14 @@
 - 本文（要旨・はじめに・指標・結果・考察・おわりに、英日とも）から対照を消し、「レイアウトの外に出た曲線」の段落で凸包の外の曲線長の割合を報告する形にした。
 - 計算（evaluate.py の make_bulge_edges など）と `\Res...BulgeVccTotal` のマクロはそのまま残している（eval id を変えないため）。
 
+### 長方形なしの提案手法を論文と同じ評価にかけた（2026-12-15、伊藤の指示）
+- `experiments/explore_tools/eval_fullgrid.py` で、論文の評価の 4 手法に `*-fermat-fullgrid-*`（グリッド全体で解いた run）を加えて evaluate.py にかけた。
+  出力は `results/explore_eval/<ds>-fullgrid/`（論文の `results/eval/` と latest のポインタには触れていない）。
+- 比べた表は `experiments/explore_tools/compare_fullgrid.py`、ログ `reports/logs/18/compare_fullgrid.log`。
+- 通過数が長方形ありと同じエッジは eurosis 99.9%、airlines 99.8%。Ink・歪み・曖昧さ・ΣVCC・Out もほぼ同じで、
+  各比較手法・直線との比較の向きと有意かどうかは変わらない（airlines の CUBu は長方形なしでも有意でない）。
+  論文の主張は長方形の有無で変わらない。
+
 ## 判断してほしいこと
 - テスト用データを足すか（探す範囲を SNAP/KONECT に広げるか、限界として書くか）。
 - PLAN.md（23 行目）は「Bulge control より VCC_ex が小さいこと」を確かめる条件にしている。論文からは外したので PLAN とずれている。PLAN を直すかどうか。
