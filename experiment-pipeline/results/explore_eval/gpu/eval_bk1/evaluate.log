@@ -1,0 +1,35 @@
+Loading external\brightkite\brightkite_us_1.json...
+Loading results/explore_eval/gpu/bk1/fermat_cpu.json (results\explore_eval\gpu\bk1\fermat_cpu.json)...
+Loading results/explore_eval/gpu/bk1/fermat.json (results\explore_eval\gpu\bk1\fermat.json)...
+Loading results/explore_eval/gpu/bk1/cubu.json (results\explore_eval\gpu\bk1\cubu.json)...
+避けられない通過数の平均（ドロネー最短ホップ-1。どう描いてもこれ以下にはならない）: 7.311
+Evaluating Straight (baseline)...
+Evaluating results/explore_eval/gpu/bk1/fermat_cpu.json...
+Evaluating results/explore_eval/gpu/bk1/fermat.json...
+Evaluating results/explore_eval/gpu/bk1/cubu.json...
+
+=== Summary ===
+File                         InkReduction  Distortion  Ambiguity     Dist(min)       <=10      <=100     <=1000   Confusion(sum)
+--------------------------------------------------------------------------------------------------------------------------------
+Straight                               --      1.0000    11.9653       1891.94      0.21%      2.12%     26.18%         2.39e+09
+results/explore_eval/gpu/bk1/fermat_cpu.json       19.42%      1.2644    22.0445          0.03      0.00%      0.47%     24.64%         2.30e+07
+results/explore_eval/gpu/bk1/fermat.json       20.08%      1.2660    22.3700          0.11      0.00%      0.46%     24.65%         2.18e+07
+results/explore_eval/gpu/bk1/cubu.json       36.88%      1.0792    22.8982          0.00      0.28%      2.42%     28.32%         3.49e+09
+
+=== ボロノイ領域通過数 (エッジ1本あたり、正確に数えた値) ===
+File                              VCC   ratio     Bulge           判定  OutLen%     下界違反        p値
+------------------------------------------------------------------------------------------------
+Straight                       17.355   1.000        --         (基準)    0.00%        0        --
+results/explore_eval/gpu/bk1/fermat_cpu.json   16.344   0.942    16.257    × 膨らみで説明可    4.25%        0  9.78e-39
+results/explore_eval/gpu/bk1/fermat.json   16.369   0.943    16.244    × 膨らみで説明可    4.27%        0  5.09e-34
+results/explore_eval/gpu/bk1/cubu.json   19.213   1.107    17.063    × 膨らみで説明可    0.00%        0  0.00e+00
+ratio: 直線描画の通過数に対する比（1未満なら直線より良い）
+OutLen%: 曲線長のうちノード群の凸包の外にある割合
+下界違反: ドロネー下界を下回ったエッジ数。正確に数えているので 0 でなければ数え方の誤り
+p値: 直線描画に対するエッジ単位の通過数の差（Wilcoxon符号付き順位検定・両側）
+
+results\explore_eval\gpu\eval_bk1\bk1_evaluate_result.json に保存しました。
+results\explore_eval\gpu\eval_bk1\bk1_per_edge_vcc.npz に保存しました。
+results\explore_eval\gpu\eval_bk1\bk1_evaluate_ecdf.png に保存しました。
+results\explore_eval\gpu\eval_bk1\bk1_evaluate_boxplot.png に保存しました。
+results\explore_eval\gpu\eval_bk1\bk1_evaluate_vcc_boxplot.png に保存しました。

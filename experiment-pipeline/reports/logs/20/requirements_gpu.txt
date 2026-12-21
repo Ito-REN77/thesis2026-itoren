@@ -1,0 +1,9 @@
+cupy-cuda12x==13.6.0
+fastrlock==0.8.4
+numpy==1.26.4
+nvidia-cuda-nvrtc-cu12==12.9.86
+nvidia-cuda-runtime-cu12==12.9.79
+nvidia-cufft-cu12==11.4.1.4
+nvidia-nvjitlink-cu12==12.9.86
+scikit-fmm==2025.6.23
+scipy==1.16.2

@@ -1,0 +1,35 @@
+Loading airlines.json...
+Loading results/runs/airlines-fermat-06bc2ee7f0/edges.json (results\runs\airlines-fermat-06bc2ee7f0\edges.json)...
+Loading results/explore_eval/gpu/airlines_edges.json (results\explore_eval\gpu\airlines_edges.json)...
+Loading C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-cubu-6651594b3e\edges.json (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-cubu-6651594b3e\edges.json)...
+避けられない通過数の平均（ドロネー最短ホップ-1。どう描いてもこれ以下にはならない）: 4.048
+Evaluating Straight (baseline)...
+Evaluating results/runs/airlines-fermat-06bc2ee7f0/edges.json...
+Evaluating results/explore_eval/gpu/airlines_edges.json...
+Evaluating C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-cubu-6651594b3e\edges.json...
+
+=== Summary ===
+File                         InkReduction  Distortion  Ambiguity     Dist(min)       <=10      <=100     <=1000   Confusion(sum)
+--------------------------------------------------------------------------------------------------------------------------------
+Straight                               --      1.0000     1.9900       1859.37      0.20%      2.02%     26.66%         8.99e+07
+results/runs/airlines-fermat-06bc2ee7f0/edges.json       29.31%      1.3519     3.9902          0.57      0.00%      0.25%     27.00%         4.65e+04
+results/explore_eval/gpu/airlines_edges.json       30.05%      1.3532     4.0500          0.44      0.00%      0.25%     27.00%         4.71e+04
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-cubu-6651594b3e\edges.json       53.97%      1.0679     4.8365          0.00      0.28%      2.31%     27.91%         1.19e+08
+
+=== ボロノイ領域通過数 (エッジ1本あたり、正確に数えた値) ===
+File                              VCC   ratio     Bulge           判定  OutLen%     下界違反        p値
+------------------------------------------------------------------------------------------------
+Straight                        8.320   1.000        --         (基準)    0.00%        0        --
+results/runs/airlines-fermat-06bc2ee7f0/edges.json    8.298   0.997     9.143      ◯ 膨らみ以上   14.60%        0  3.78e-01
+results/explore_eval/gpu/airlines_edges.json    8.313   0.999     9.140      ◯ 膨らみ以上   14.76%        0  2.57e-01
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\airlines-cubu-6651594b3e\edges.json    8.592   1.033     8.813      ◯ 膨らみ以上    0.00%        0  4.29e-08
+ratio: 直線描画の通過数に対する比（1未満なら直線より良い）
+OutLen%: 曲線長のうちノード群の凸包の外にある割合
+下界違反: ドロネー下界を下回ったエッジ数。正確に数えているので 0 でなければ数え方の誤り
+p値: 直線描画に対するエッジ単位の通過数の差（Wilcoxon符号付き順位検定・両側）
+
+results\explore_eval\gpu\eval_airlines\airlines_evaluate_result.json に保存しました。
+results\explore_eval\gpu\eval_airlines\airlines_per_edge_vcc.npz に保存しました。
+results\explore_eval\gpu\eval_airlines\airlines_evaluate_ecdf.png に保存しました。
+results\explore_eval\gpu\eval_airlines\airlines_evaluate_boxplot.png に保存しました。
+results\explore_eval\gpu\eval_airlines\airlines_evaluate_vcc_boxplot.png に保存しました。

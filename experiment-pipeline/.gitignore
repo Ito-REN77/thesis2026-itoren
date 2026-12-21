@@ -5,3 +5,6 @@ results/runs/*/edges.json
 
 # 比較手法の公式の実装（ライセンスの記載がないので再配布しない。baselines/fetch_official.sh で取得）
 external/
+# GPU 版の試しの点列（1 件最大 100MB 前後。reports/20）
+results/explore_eval/gpu/*_edges.json
+results/explore_eval/gpu/bk*/

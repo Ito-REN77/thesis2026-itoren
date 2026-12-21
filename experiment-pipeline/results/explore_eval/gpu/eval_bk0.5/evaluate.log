@@ -1,0 +1,31 @@
+Loading external\brightkite\brightkite_us_0.5.json...
+Loading results/explore_eval/gpu/bk0.5/fermat.json (results\explore_eval\gpu\bk0.5\fermat.json)...
+Loading results/explore_eval/gpu/bk0.5/cubu.json (results\explore_eval\gpu\bk0.5\cubu.json)...
+避けられない通過数の平均（ドロネー最短ホップ-1。どう描いてもこれ以下にはならない）: 9.366
+Evaluating Straight (baseline)...
+Evaluating results/explore_eval/gpu/bk0.5/fermat.json...
+Evaluating results/explore_eval/gpu/bk0.5/cubu.json...
+
+=== Summary ===
+File                         InkReduction  Distortion  Ambiguity     Dist(min)       <=10      <=100     <=1000   Confusion(sum)
+--------------------------------------------------------------------------------------------------------------------------------
+Straight                               --      1.0000    19.0264       1785.59      0.23%      2.52%     28.43%         4.25e+09
+results/explore_eval/gpu/bk0.5/fermat.json       14.43%      1.2052    29.7754          0.01      0.01%      1.61%     27.34%         2.87e+07
+results/explore_eval/gpu/bk0.5/cubu.json       35.26%      1.0737    34.8244          0.00      0.31%      2.91%     30.53%         6.35e+09
+
+=== ボロノイ領域通過数 (エッジ1本あたり、正確に数えた値) ===
+File                              VCC   ratio     Bulge           判定  OutLen%     下界違反        p値
+------------------------------------------------------------------------------------------------
+Straight                       26.168   1.000        --         (基準)    0.00%        0        --
+results/explore_eval/gpu/bk0.5/fermat.json   24.150   0.923    23.515    × 膨らみで説明可    2.05%        0  0.00e+00
+results/explore_eval/gpu/bk0.5/cubu.json   29.085   1.111    25.155    × 膨らみで説明可    0.00%        0  0.00e+00
+ratio: 直線描画の通過数に対する比（1未満なら直線より良い）
+OutLen%: 曲線長のうちノード群の凸包の外にある割合
+下界違反: ドロネー下界を下回ったエッジ数。正確に数えているので 0 でなければ数え方の誤り
+p値: 直線描画に対するエッジ単位の通過数の差（Wilcoxon符号付き順位検定・両側）
+
+results\explore_eval\gpu\eval_bk0.5\bk0.5_evaluate_result.json に保存しました。
+results\explore_eval\gpu\eval_bk0.5\bk0.5_per_edge_vcc.npz に保存しました。
+results\explore_eval\gpu\eval_bk0.5\bk0.5_evaluate_ecdf.png に保存しました。
+results\explore_eval\gpu\eval_bk0.5\bk0.5_evaluate_boxplot.png に保存しました。
+results\explore_eval\gpu\eval_bk0.5\bk0.5_evaluate_vcc_boxplot.png に保存しました。

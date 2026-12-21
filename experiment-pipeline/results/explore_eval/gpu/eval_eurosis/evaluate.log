@@ -1,0 +1,35 @@
+Loading eurosis.json...
+Loading results/runs/eurosis-fermat-2792d74cd5/edges.json (results\runs\eurosis-fermat-2792d74cd5\edges.json)...
+Loading results/explore_eval/gpu/eurosis_edges.json (results\explore_eval\gpu\eurosis_edges.json)...
+Loading C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-cubu-1bec88f41f\edges.json (C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-cubu-1bec88f41f\edges.json)...
+避けられない通過数の平均（ドロネー最短ホップ-1。どう描いてもこれ以下にはならない）: 3.385
+Evaluating Straight (baseline)...
+Evaluating results/runs/eurosis-fermat-2792d74cd5/edges.json...
+Evaluating results/explore_eval/gpu/eurosis_edges.json...
+Evaluating C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-cubu-1bec88f41f\edges.json...
+
+=== Summary ===
+File                         InkReduction  Distortion  Ambiguity     Dist(min)       <=10      <=100     <=1000   Confusion(sum)
+--------------------------------------------------------------------------------------------------------------------------------
+Straight                               --      1.0000     2.3039       3467.50      0.04%      0.50%      9.86%         1.21e+08
+results/runs/eurosis-fermat-2792d74cd5/edges.json       21.99%      1.2641     3.8036         14.15      0.00%      0.33%     10.14%         0.00e+00
+results/explore_eval/gpu/eurosis_edges.json       22.11%      1.2659     3.8180         25.15      0.00%      0.33%     10.14%         0.00e+00
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-cubu-1bec88f41f\edges.json       27.73%      1.0511     3.3642          0.00      0.05%      0.54%     10.09%         1.43e+08
+
+=== ボロノイ領域通過数 (エッジ1本あたり、正確に数えた値) ===
+File                              VCC   ratio     Bulge           判定  OutLen%     下界違反        p値
+------------------------------------------------------------------------------------------------
+Straight                        5.538   1.000        --         (基準)    0.00%        0        --
+results/runs/eurosis-fermat-2792d74cd5/edges.json    5.720   1.033     6.678      ◯ 膨らみ以上    1.68%        0  5.36e-28
+results/explore_eval/gpu/eurosis_edges.json    5.720   1.033     6.688      ◯ 膨らみ以上    1.67%        0  2.08e-27
+C:\Users\lotus\thesis2026-itoren\experiment-pipeline\results\runs\eurosis-cubu-1bec88f41f\edges.json    6.055   1.093     5.686    × 膨らみで説明可    0.00%        0 3.65e-133
+ratio: 直線描画の通過数に対する比（1未満なら直線より良い）
+OutLen%: 曲線長のうちノード群の凸包の外にある割合
+下界違反: ドロネー下界を下回ったエッジ数。正確に数えているので 0 でなければ数え方の誤り
+p値: 直線描画に対するエッジ単位の通過数の差（Wilcoxon符号付き順位検定・両側）
+
+results\explore_eval\gpu\eval_eurosis\eurosis_evaluate_result.json に保存しました。
+results\explore_eval\gpu\eval_eurosis\eurosis_per_edge_vcc.npz に保存しました。
+results\explore_eval\gpu\eval_eurosis\eurosis_evaluate_ecdf.png に保存しました。
+results\explore_eval\gpu\eval_eurosis\eurosis_evaluate_boxplot.png に保存しました。
+results\explore_eval\gpu\eval_eurosis\eurosis_evaluate_vcc_boxplot.png に保存しました。
