@@ -4,6 +4,7 @@
 （同じプロセスで続けて何度も走らせると、ドライバが GPU のクロックを下げて時間が約 2 倍になる）。
 クロックは、計測の直後の値を記録する。GPU をほかのプログラムが使っていないときに動かす。
     python experiments/explore_tools/bench_gpu.py 5 airlines.json eurosis.json external/brightkite/brightkite_us_1.json
+    （--out 名前.json で保存先を変える）
 """
 import json, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -38,6 +39,9 @@ def run(cmd):
 if sys.argv[1] == "one":
     one(sys.argv[2])
     sys.exit()
+OUT = "bench.json"
+if "--out" in sys.argv:
+    i = sys.argv.index("--out"); OUT = sys.argv[i + 1]; del sys.argv[i:i + 2]
 rep, res = int(sys.argv[1]), {"gpu_before": gpu_state(), "data": {}}
 print("計測前の GPU:", res["gpu_before"], flush=True)
 for f in sys.argv[2:]:
@@ -56,5 +60,5 @@ for f in sys.argv[2:]:
           f"直後のクロック {' / '.join(clock)}", flush=True)
 res["gpu_after"] = gpu_state()
 print("計測後の GPU:", res["gpu_after"])
-out = ROOT / "results" / "explore_eval" / "gpu" / "bench.json"
+out = ROOT / "results" / "explore_eval" / "gpu" / OUT
 json.dump(res, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

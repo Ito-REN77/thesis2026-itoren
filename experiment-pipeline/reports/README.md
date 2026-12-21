@@ -24,3 +24,4 @@
 | 18 | [18_rectangle_and_figures.md](18_rectangle_and_figures.md) | 長方形の最低値 8d をなくして走らせ直し（調整し直しても同じ組）、R=2d の試し、VCC の図（提案手法の c(v)）、表の VCC を総数に、テスト用データの候補 | （official-baselines の PR） |
 | 19 | [19_tidy_fermat_code.md](19_tidy_fermat_code.md) | fermat_grid_eb.py を論文の手法に要る部分だけにして 1 ファイルで完結させ、出力が整理前と同一であることを確かめた | （official-baselines の PR） |
 | 20 | [20_gpu.md](20_gpu.md) | 提案手法の GPU 版を作り、CPU 版との差と、CUBu との比較（airlines、eurosis、Brightkite）を調べ、時間を測った | （official-baselines の PR） |
+| 21 | [21_large_datasets.md](21_large_datasets.md) | 大規模データ（最大 112 万エッジ）で GPU 版と CUBu を比べ、提案手法が得意なデータと苦手なデータを調べた | （official-baselines の PR） |

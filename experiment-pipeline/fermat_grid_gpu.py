@@ -54,7 +54,17 @@ struct Edge {            // 長さの単位はすべてセル
     float sy, sx, gy, gx;    // 始点・終点の位置（全体のグリッドの連続座標）
     float bound;         // q_t の到着時間の上限
 };
-struct Par { float m, eps2, R; int N; };
+struct Par {
+    float m, eps2, R; int N;
+    const int* tab;      // 0 なら n は N×N の配列。0 でなければ、ノードの近くの 16×16 セルのブロックだけを持つ
+};                       // （tab[ブロック] = ブロックの番号、-1 は n = 1）
+#define NB 16
+// セル (R, C) の n の位置。持っていないブロックなら -1
+__device__ __forceinline__ long long nat(int R, int C, const Par& P) {
+    if (!P.tab) return (long long)R * P.N + C;
+    int b = P.tab[(R / NB) * ((P.N + NB - 1) / NB) + C / NB];
+    return b < 0 ? -1 : (long long)b * NB * NB + (R % NB) * NB + C % NB;
+}
 
 __device__ __forceinline__ float K(float dy, float dx, const Par& P) {
     float r2 = dy * dy + dx * dx;
@@ -63,7 +73,8 @@ __device__ __forceinline__ float K(float dy, float dx, const Par& P) {
 }
 __device__ __forceinline__ float nst(const Edge& e, int r, int c, const float* n, const Par& P) {
     int R = e.r0 + r, C = e.c0 + c;
-    float v = n[(size_t)R * P.N + C] - K(R - e.sy, C - e.sx, P) - K(R - e.gy, C - e.gx, P);
+    long long q = nat(R, C, P);
+    float v = (q < 0 ? 1.f : n[q]) - K(R - e.sy, C - e.sx, P) - K(R - e.gy, C - e.gx, P);
     return v < 1.f ? 1.f : v;
 }
 __device__ __forceinline__ size_t at(const Edge& e, int r, int c) {
@@ -72,6 +83,20 @@ __device__ __forceinline__ size_t at(const Edge& e, int r, int c) {
 __device__ __forceinline__ float getT(const Edge& e, const float* T, int r, int c) {
     if (r < 0 || c < 0 || r >= e.hh || c >= e.ww) return INF;
     return fabsf(T[at(e, r, c)]);
+}
+
+// 場を、ノードごとに周り W セルへ K を足して作る（FFT のメモリが足りない大きいグリッド用）。
+// M の 0 でないセル（位置 yx、質量 v）を 1 つずつ配る
+extern "C" __global__ void splat(const int* yx, const float* v, int k, int W, float* n, const Par* PP) {
+    const Par P = *PP;
+    int w = 2 * W + 1, i = blockIdx.x;
+    if (i >= k) return;
+    for (int q = threadIdx.x; q < w * w; q += blockDim.x) {
+        int dy = q / w - W, dx = q % w - W, r = yx[2 * i] + dy, c = yx[2 * i + 1] + dx;
+        if (r < 0 || c < 0 || r >= P.N || c >= P.N) continue;
+        float r2 = (float)(dy * dy + dx * dx);
+        atomicAdd(&n[nat(r, c, P)], v[i] * expf(-sqrtf(r2) / P.R) / sqrtf(r2 + P.eps2));
+    }
 }
 
 // 直線に沿った光路長（q_t の到着時間の上限の初期値）
@@ -303,8 +328,9 @@ extern "C" __global__ void smooth(const float* in, float* out, int n, int ns, fl
 
 EDGE = np.dtype([(k, np.int32) for k in "r0 c0 hh ww th tw tile0 sr sc gr gc".split()]
                 + [(k, np.float32) for k in "sy sx gy gx bound".split()])
-PAR = np.dtype([("m", np.float32), ("eps2", np.float32), ("R", np.float32), ("N", np.int32)])
+PAR = np.dtype([("m", np.float32), ("eps2", np.float32), ("R", np.float32), ("N", np.int32), ("tab", np.uint64)])
 TILE = 8
+MAX_EDGES = 200_000       # 1 バッチのエッジ数の上限
 INF_BITS = 0x7f7fffff      # 単精度の最大値のビット列（key の初期値）
 _mod = None
 
@@ -313,7 +339,7 @@ def module():
     global _mod
     if _mod is None:
         _mod = cp.RawModule(code=SRC, options=("-std=c++14",))
-        for f in ("line_bound", "init_start", "relax", "trace", "smooth"):
+        for f in ("splat", "line_bound", "init_start", "relax", "trace", "smooth"):
             _mod.get_function(f)
     return _mod
 
@@ -337,8 +363,38 @@ def start_table():
     return D.astype(np.float32)
 
 
-def build_n_grid(pos_c, m, eps, R, N):
-    """手順 1（長さの単位はセル）。CIC で配った質量と K の畳み込みを FFT で計算する。"""
+def to_device(a):
+    return cp.asarray(np.frombuffer(a.tobytes(), np.uint8))
+
+
+def build_n_grid(pos_c, m, eps, R, N, par, fft_max=4096):
+    """手順 1（長さの単位はセル）。CIC で配った質量と K の畳み込みを FFT で計算する。
+    N が fft_max を超えるときは、K が e^{-20} 以下になる範囲を切り捨てて直接足し、足した範囲のブロックだけを持つ。
+    n と、ブロックの表（使わないときは None）を返す。"""
+    if N > fft_max:
+        i0 = np.floor(pos_c).astype(np.int64)
+        f = pos_c - i0
+        yx, v = [], []
+        for a in (0, 1):
+            for b in (0, 1):
+                yx.append(np.c_[i0[:, 1] + a, i0[:, 0] + b])
+                v.append(m * np.abs(1 - a - f[:, 1]) * np.abs(1 - b - f[:, 0]))
+        yx, v = np.concatenate(yx).astype(np.int32), np.concatenate(v).astype(np.float32)
+        W, nb = math.ceil(20 * R), -(-N // 16)
+        use = np.zeros((nb, nb), bool)
+        lo, hi = np.clip((yx - W) // 16, 0, nb - 1), np.clip((yx + W) // 16, 0, nb - 1)
+        for a in range(int((hi - lo).max()) + 1):
+            for b in range(int((hi - lo).max()) + 1):
+                use[np.minimum(lo[:, 0] + a, hi[:, 0]), np.minimum(lo[:, 1] + b, hi[:, 1])] = True
+        tab = np.full(nb * nb, -1, np.int32)
+        k = np.flatnonzero(use)
+        tab[k] = np.arange(len(k))
+        tab = cp.asarray(tab)
+        n = cp.ones(len(k) * 256, dtype=cp.float32)
+        par["tab"] = tab.data.ptr
+        module().get_function("splat")((len(v),), (256,), (cp.asarray(yx), cp.asarray(v), np.int32(len(v)),
+                                                          np.int32(W), n, to_device(par)))
+        return n, tab
     M = cp.asarray(cic_deposit(pos_c + 0.5, np.full(len(pos_c), m), 0.0, 1.0, N), dtype=cp.float32)
     import cupyx.scipy.fft as cfft
     P = cfft.next_fast_len(2 * N)
@@ -346,7 +402,7 @@ def build_n_grid(pos_c, m, eps, R, N):
     r2 = off[None, :] ** 2 + off[:, None] ** 2
     ker = cp.exp(-cp.sqrt(r2) / R) / cp.sqrt(r2 + eps * eps)
     out = cp.fft.irfft2(cp.fft.rfft2(M, s=(P, P)) * cp.fft.rfft2(ker), s=(P, P))
-    return cp.ascontiguousarray(1.0 + out[:N, :N]).astype(cp.float32)
+    return cp.ascontiguousarray(1.0 + out[:N, :N]).astype(cp.float32), None
 
 
 def make_edges(ps, pt, N, margin_rel):
@@ -368,28 +424,29 @@ def make_edges(ps, pt, N, margin_rel):
     return E, np.hypot(*(g - s).T) > INIT_RADIUS + STEP
 
 
-def solve_batch(E, n, par, d0, ns, bounded, inner, delta, stats):
-    """1 バッチのエッジを同時に解き、(ne, ns, 2) の点列（セル座標）と、解けたかどうかを返す。"""
+def solve_batch(E, n, par, d0, ns, bounded, inner, delta, stats, buf):
+    """1 バッチのエッジを同時に解き、(ne, ns, 2) の点列（セル座標）と、解けたかどうかを返す。
+    buf は使い回す作業用の配列（バッチごとに確保すると、大きいデータで GPU のメモリがあふれる）。"""
     M = module()
     ne = len(E)
     nt = E["tw"].astype(np.int64) * E["th"]
     E["tile0"] = np.concatenate([[0], np.cumsum(nt)[:-1]])
     E["bound"] = 1e30
     total = int(nt.sum())
-    gE = cp.asarray(np.frombuffer(E.tobytes(), np.uint8))
+    gE = to_device(E)
     blk = ((ne + 63) // 64,)               # CuPy の第 1 引数はスレッド数ではなくブロック数
     if bounded:
         M.get_function("line_bound")(blk, (64,), (gE, np.int32(ne), n, par))
-    marks = cp.zeros(total, dtype=cp.int32)
+    T, tile_edge, stamp, key, a, b = (x[:total * (TILE * TILE if i == 0 else 1)] if i < 4 else x for i, x in enumerate(buf))
+    marks = a[:total]
+    marks.fill(0)
     marks[cp.asarray(E["tile0"][1:])] = 1
-    tile_edge = cp.cumsum(marks, dtype=cp.int32)
-    T = cp.full(total * TILE * TILE, 1e30, dtype=cp.float32)
-    stamp = cp.zeros(total, dtype=cp.int32)
-    key = cp.full(total, INF_BITS, dtype=cp.int32)
+    cp.cumsum(marks, out=tile_edge)
+    T.fill(1e30)
+    stamp.fill(0)
+    key.fill(INF_BITS)
     emin = cp.full(ne, INF_BITS, dtype=cp.int32)
     emin_next = cp.empty(ne, dtype=cp.int32)
-    a = cp.empty(max(total, 4 * ne), dtype=cp.int32)
-    b = cp.empty(max(total, 4 * ne), dtype=cp.int32)
     M.get_function("init_start")(blk, (64,), (gE, np.int32(ne), T, n, d0, a, stamp, key, par))
     relax = M.get_function("relax")
     count, it, cnt = 4 * ne, 1, cp.zeros(1, dtype=cp.int32)
@@ -412,9 +469,17 @@ def solve_batch(E, n, par, d0, ns, bounded, inner, delta, stats):
     return out, status
 
 
+def smooth(P, iters, lam):
+    Q, f = cp.empty_like(P), module().get_function("smooth")
+    for _ in range(iters if P.size else 0):
+        f(((P.size + 255) // 256,), (256,), (P, Q, np.int32(P.size), np.int32(P.shape[1]), np.float32(lam)))
+        P, Q = Q, P
+    return P
+
+
 def run_bundling(pos, src, tgt, *, rg_rel, eps_rel, screen_rel, grid_rel, margin_rel,
                  n_samples, smooth_iters, smooth_lambda, limit=None, workers=None, verbose=True,
-                 max_tiles=6_000_000, inner=16, delta=64.0, info=None):
+                 max_tiles=6_000_000, inner=16, delta=64.0, fft_max=4096, info=None):
     """CPU 版の run_bundling と同じ引数・同じ形の結果。workers は使わない。
     max_tiles は 1 バッチのタイル数の上限（1 タイル約 280 バイト）。info に辞書を渡すと内訳を書く。"""
     module()                                   # カーネルのコンパイルは時間に含めない（初回だけ）
@@ -425,9 +490,10 @@ def run_bundling(pos, src, tgt, *, rg_rel, eps_rel, screen_rel, grid_rel, margin
     origin = -GRID_PAD * WINDOW_SIZE
     N = int(math.ceil((WINDOW_SIZE - 2 * origin) / grid))
     m, eps, R = rg_rel / grid_rel, eps_rel / grid_rel, screen_rel / grid_rel     # セル単位
-    par = cp.asarray(np.frombuffer(np.array([(m, eps * eps, R, N)], PAR).tobytes(), np.uint8))
+    par = np.array([(m, eps * eps, R, N, 0)], PAR)
     pos_c = (pos - origin) / grid - 0.5
-    n = build_n_grid(pos_c, m, eps, R, N)
+    n, tab = build_n_grid(pos_c, m, eps, R, N, par, fft_max)      # tab は par から参照するので残しておく
+    par = to_device(par)
     cp.cuda.get_current_stream().synchronize()
     t1 = time.perf_counter()
 
@@ -437,24 +503,31 @@ def run_bundling(pos, src, tgt, *, rg_rel, eps_rel, screen_rel, grid_rel, margin
     d0 = cp.asarray(start_table().ravel())
     u = np.linspace(0, 1, n_samples)[None, :, None]
     straight = np.flatnonzero(~solve)
-    P = cp.empty((ne, n_samples, 2), dtype=cp.float32)
-    P[cp.asarray(straight)] = cp.asarray(ps[straight, None] * (1 - u) + pt[straight, None] * u, dtype=cp.float32)
+    P = np.empty((ne, n_samples, 2), dtype=np.float32)       # 結果は、バッチごとに平滑化して CPU に移す
+    P[straight] = cp.asnumpy(smooth(cp.asarray(ps[straight, None] * (1 - u) + pt[straight, None] * u, dtype=cp.float32),
+                                    smooth_iters, smooth_lambda))
+    all_nt = E["tw"].astype(np.int64) * E["th"]
+    cap = int(max(min(max_tiles, all_nt[solve].sum()), all_nt.max(), 4 * MAX_EDGES if ne > MAX_EDGES else 4 * ne))
+    buf = [cp.empty(cap * TILE * TILE, dtype=cp.float32)] + [cp.empty(cap, dtype=cp.int32) for _ in range(5)]
 
-    todo, bounded = np.flatnonzero(solve), True
+    todo, bounded, shown = np.flatnonzero(solve), True, t1
     while len(todo):
         nt = E["tw"][todo].astype(np.int64) * E["th"][todo]
         failed, i = [], 0
         cum = np.cumsum(nt)
         while i < len(todo):
             base = cum[i - 1] if i else 0
-            k = max(int(np.searchsorted(cum, base + max_tiles, side="right")), i + 1)
+            k = min(max(int(np.searchsorted(cum, base + max_tiles, side="right")), i + 1), i + MAX_EDGES)
             idx = todo[i:k]
-            out, status = solve_batch(E[idx], n, par, d0, n_samples, bounded, inner, delta, stats)
-            P[cp.asarray(idx)] = out
+            out, status = solve_batch(E[idx], n, par, d0, n_samples, bounded, inner, delta, stats, buf)
+            P[idx] = cp.asnumpy(smooth(out, smooth_iters, smooth_lambda))
             bad = cp.asnumpy(status) == 0
             if bad.any():
                 failed.append(idx[bad])
             stats["batches"] += 1
+            if verbose and time.perf_counter() - shown > 30:
+                shown = time.perf_counter()
+                print(f"   {k}/{len(todo)} エッジ、{shown - t1:.0f} 秒", flush=True)
             i = k
         if not failed:
             break
@@ -466,13 +539,7 @@ def run_bundling(pos, src, tgt, *, rg_rel, eps_rel, screen_rel, grid_rel, margin
     cp.cuda.get_current_stream().synchronize()
     t2 = time.perf_counter()
 
-    Q = cp.empty_like(P)
-    f = module().get_function("smooth")
-    for _ in range(smooth_iters):
-        f(((P.size + 255) // 256,), (256,),
-          (P, Q, np.int32(P.size), np.int32(n_samples), np.float32(smooth_lambda)))
-        P, Q = Q, P
-    res = (cp.asnumpy(P).astype(np.float64) + 0.5) * grid + origin
+    res = (P.astype(np.float64) + 0.5) * grid + origin
     res[:, 0], res[:, -1] = pos[src[:ne]], pos[tgt[:ne]]
     t3 = time.perf_counter()
     stats.update(field_ms=1e3 * (t1 - t0), solve_ms=1e3 * (t2 - t1), post_ms=1e3 * (t3 - t2),
