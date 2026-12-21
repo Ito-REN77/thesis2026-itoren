@@ -1,0 +1,6 @@
+計測前の GPU: NVIDIA GeForce RTX 3060 Ti, 11 %, 932 MiB, 210 MHz
+airlines（235 ノード、1297 エッジ、277² セル）: 提案手法 GPU 中央値 43 ms [43–47]、CUBu 中央値 22 ms [21–27]、比 2.0、直後のクロック 210 MHz / 780 MHz / 780 MHz / 780 MHz / 1665 MHz
+eurosis（1285 ノード、6462 エッジ、605² セル）: 提案手法 GPU 中央値 126 ms [126–128]、CUBu 中央値 23 ms [23–28]、比 5.4、直後のクロック 1665 MHz / 1665 MHz / 315 MHz / 1665 MHz / 1560 MHz
+brightkite_us_1（627 ノード、13595 エッジ、407² セル）: 提案手法 GPU 中央値 936 ms [922–948]、CUBu 中央値 32 ms [29–35]、比 29.2、直後のクロック 1770 MHz / 1800 MHz / 1770 MHz / 1665 MHz / 1815 MHz
+brightkite_us_0.5（1332 ノード、21942 エッジ、770² セル）: 提案手法 GPU 中央値 3689 ms [3629–3717]、CUBu 中央値 41 ms [38–42]、比 90.6、直後のクロック 1560 MHz / 1500 MHz / 1500 MHz / 1365 MHz / 1500 MHz
+計測後の GPU: NVIDIA GeForce RTX 3060 Ti, 4 %, 970 MiB, 210 MHz
