@@ -26,3 +26,4 @@
 | 20 | [20_gpu.md](20_gpu.md) | 提案手法の GPU 版を作り、CPU 版との差と、CUBu との比較（airlines、eurosis、Brightkite）を調べ、時間を測った | （official-baselines の PR） |
 | 21 | [21_large_datasets.md](21_large_datasets.md) | 大規模データ（最大 112 万エッジ）で GPU 版と CUBu を比べ、提案手法が得意なデータと苦手なデータを調べた | （official-baselines の PR） |
 | 22 | [22_feature_layout_graphs.md](22_feature_layout_graphs.md) | amazon_photo のように特徴量（UMAP）でノードを置いたグラフ 20 個で GPU 版と CUBu を比べた（VCC は 20 個すべてで提案手法が低い） | （official-baselines の PR） |
+| 23 | [23_strong_full.md](23_strong_full.md) | 束ねる力（質量 m）を 64d→128d・256d にし、長方形なし（グリッド全体）で解いた試し。長いエッジは m を上げても束ならない | （official-baselines の PR） |

@@ -1,0 +1,95 @@
+"""束ねる力（質量 m）を大きくし、長方形をなくして（グリッド全体で）解いた提案手法を試す（reports/23、論文には使わない）。
+    （CuPy の環境で）python experiments/explore_tools/strong_full.py run amazon_photo airlines eurosis
+    （論文の環境で）  python experiments/explore_tools/strong_full.py eval amazon_photo airlines eurosis
+    （論文の環境で）  python experiments/explore_tools/strong_full.py fig amazon_photo
+    （論文の環境で）  python experiments/explore_tools/strong_full.py table airlines eurosis amazon_photo ...
+データは external/datasets/built/<name>.json、なければ <ROOT>/<name>.json（airlines、eurosis）。"""
+import json, sys, time
+from pathlib import Path
+import numpy as np
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT), str(ROOT / "baselines"), str(Path(__file__).resolve().parent)]
+sys.stdout.reconfigure(encoding="utf-8")
+OUT = ROOT / "external" / "datasets" / "out"
+LOG = ROOT / "results" / "explore_eval" / "strong"
+# (名前, m / d, 長方形の余白 / エッジの長さ)。余白 1e6 はグリッド全体と同じ（端で切られる）
+VARIANTS = [("m64_rect", 64.0, 1.0), ("m64_full", 64.0, 1e6), ("m128_full", 128.0, 1e6), ("m256_full", 256.0, 1e6)]
+
+
+def path(name):
+    f = ROOT / "external" / "datasets" / "built" / f"{name}.json"
+    return f if f.exists() else ROOT / f"{name}.json"
+
+
+def run(names):
+    import fermat_grid_gpu as g
+    OUT.mkdir(parents=True, exist_ok=True); LOG.mkdir(parents=True, exist_ok=True)
+    for name in names:
+        _, pos, src, tgt = g.load_dataset(path(name))
+        for v, rg, margin in VARIANTS:
+            info = {}
+            P = g.run_bundling(pos, src, tgt, info=info, verbose=False, **{**g.PAPER, "rg_rel": rg, "margin_rel": margin})
+            np.save(OUT / f"{name}.{v}.npy", P.astype(np.float32))
+            info = {k: (x.item() if hasattr(x, "item") else x) for k, x in info.items()}
+            json.dump({"rg_rel": rg, "margin_rel": margin, **info}, open(LOG / f"{name}.{v}.json", "w"), indent=1)
+            print(f"{name} {v}: {info['total_ms'] / 1e3:.1f} 秒", flush=True)
+        if not (OUT / f"{name}.cubu.npy").exists():
+            import cubu_official as c
+            import contextlib, io
+            _, pos2, edges = c.load_dataset(path(name))
+            with contextlib.redirect_stdout(io.StringIO()):
+                np.save(OUT / f"{name}.cubu.npy", np.asarray(c.run(pos2, edges, 0.03, 20, 1024, 0.2), np.float32))
+
+
+def evaluate(names):
+    from eval_large import evaluate as ev_all, show
+    from fermat_grid_eb import load_dataset
+    for name in names:
+        t = time.time()
+        _, pos, src, tgt = load_dataset(path(name))
+        cur = {v: np.load(OUT / f"{name}.{v}.npy").astype(float) for v, *_ in VARIANTS}
+        cur["cubu"] = np.load(OUT / f"{name}.cubu.npy").astype(float)
+        r, _ = ev_all(pos, src, tgt, cur)
+        show(name, r, len(src), len(pos))
+        json.dump(r, open(LOG / f"{name}.eval.json", "w"), indent=1)
+        print(f"  ({time.time() - t:.0f} 秒)", flush=True)
+
+
+def fig(names):
+    import matplotlib
+    matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    from matplotlib.collections import LineCollection
+    from fermat_grid_eb import load_dataset
+    for name in names:
+        _, pos, s, t = load_dataset(path(name))
+        panels = [("Straight", np.stack([pos[s], pos[t]], 1))]
+        panels += [(f"Ours m={rg:g}d " + ("rect" if margin < 10 else "full grid"), np.load(OUT / f"{name}.{v}.npy")) for v, rg, margin in VARIANTS]
+        panels += [("CUBu", np.load(OUT / f"{name}.cubu.npy"))]
+        allp = np.concatenate([L.reshape(-1, 2) for _, L in panels])      # 曲線がノードの外に出ても切らない
+        lo, hi = allp.min(0), allp.max(0); w, h = hi - lo
+        alpha = float(np.clip(1500 / len(s), .02, .3))
+        fig_, ax = plt.subplots(2, 3, figsize=(18, 12 * h / w + .6))
+        for x, (k, L) in zip(ax.ravel(), panels):
+            x.add_collection(LineCollection(L, colors="#1f4e8c", linewidths=.3, alpha=alpha))
+            x.scatter(*pos.T, s=min(1.5, 3000 / len(pos)), c="k", linewidths=0, zorder=3)
+            x.set_title(k); x.set_xlim(lo[0] - .03 * w, hi[0] + .03 * w); x.set_ylim(hi[1] + .03 * h, lo[1] - .03 * h)
+            x.set_aspect("equal"); x.axis("off")
+        fig_.tight_layout(pad=.3); fig_.savefig(ROOT / "reports" / "figures" / f"23_{name}.png", dpi=120); plt.close(fig_)
+
+
+def table(names):
+    o = ["# 23 の表（experiments/explore_tools/strong_full.py table が作る）", "",
+         "VCC はエッジ 1 本あたりの平均、比は直線に対するもの。膨らみは同じ長さだけ外へ膨らませた線の VCC。時間は提案手法の GPU 版（1 回だけの値）。", "",
+         "| データ | 描画 | VCC（比） | 膨らみ | Ink | 長さ | 凸包の外 | 時間（秒） |", "|---|---|--:|--:|--:|--:|--:|--:|"]
+    for name in names:
+        r = json.load(open(LOG / f"{name}.eval.json"))
+        o.append(f"| {name} | 直線 | {r['straight']['vcc']:.3f} | | | | | |")
+        for v in [v for v, *_ in VARIANTS] + ["cubu"]:
+            e = r[v]
+            t = f"{json.load(open(LOG / f'{name}.{v}.json'))['total_ms'] / 1e3:.1f}" if v != "cubu" else ""
+            o.append(f"| | {v} | {e['vcc']:.3f}（{e['ratio']:.3f}） | {e['bulge_vcc']:.3f} | {e['ink_reduction']:.1%} | {e['distortion']:.3f} | {e['outside']:.1%} | {t} |")
+    (ROOT / "reports" / "23_strong_full_tables.md").write_text("\n".join(o) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    {"run": run, "eval": evaluate, "fig": fig, "table": table}[sys.argv[1]](sys.argv[2:])
