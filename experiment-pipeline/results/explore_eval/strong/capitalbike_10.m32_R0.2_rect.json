@@ -1,0 +1,16 @@
+{
+ "rg_rel": 32.0,
+ "screen_rel": 0.2,
+ "margin_rel": 1.0,
+ "tiles": 3600945,
+ "rounds": 56,
+ "unconverged": 0,
+ "retry": 2,
+ "batches": 2,
+ "field_ms": 5.5358999998134095,
+ "solve_ms": 234.8366000005626,
+ "post_ms": 28.01770000223769,
+ "total_ms": 268.3902000026137,
+ "grid": 775,
+ "d": 67.11852880941736
+}

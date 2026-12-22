@@ -3,6 +3,7 @@
     （論文の環境で）  python experiments/explore_tools/strong_full.py eval amazon_photo airlines eurosis
     （論文の環境で）  python experiments/explore_tools/strong_full.py fig amazon_photo
     （論文の環境で）  python experiments/explore_tools/strong_full.py table airlines eurosis amazon_photo ...
+    --set 26 は reports/26（選んだデータで m と R を振る）。
     --set 24 を付けると reports/24 の組（届く範囲 R も変える）: python experiments/explore_tools/strong_full.py run --set 24 airlines
 データは external/datasets/built/<name>.json、なければ <ROOT>/<name>.json（airlines、eurosis）。"""
 import json, sys, time
@@ -15,7 +16,9 @@ OUT = ROOT / "external" / "datasets" / "out"
 LOG = ROOT / "results" / "explore_eval" / "strong"
 # (名前, m / d, R / d, 長方形の余白 / エッジの長さ)。余白 1e6 はグリッド全体と同じ（端で切られる）
 SETS = {"23": [("m64_rect", 64.0, 0.2, 1.0), ("m64_full", 64.0, 0.2, 1e6), ("m128_full", 128.0, 0.2, 1e6), ("m256_full", 256.0, 0.2, 1e6)],
-        "24": [("m64_rect", 64.0, 0.2, 1.0)] + [(f"m{m}_R{r:g}_full", float(m), r, 1e6) for r in (0.5, 1.0, 2.0) for m in (64, 256, 1024)]}
+        "24": [("m64_rect", 64.0, 0.2, 1.0)] + [(f"m{m}_R{r:g}_full", float(m), r, 1e6) for r in (0.5, 1.0, 2.0) for m in (64, 256, 1024)],
+        # reports/26: 伊藤が選んだデータで、長方形のまま m と R を論文の値の前後で振る
+        "26": [(f"m{m}_R{r:g}_rect", float(m), r, 1.0) for r in (0.1, 0.2, 0.4) for m in (16, 32, 64, 128)]}
 SET = "23"
 if "--set" in sys.argv:
     i = sys.argv.index("--set"); SET = sys.argv[i + 1]; del sys.argv[i:i + 2]
@@ -98,7 +101,7 @@ def table(names):
             e = r[v]
             t = f"{json.load(open(LOG / f'{name}.{v}.json'))['total_ms'] / 1e3:.1f}" if v != "cubu" else ""
             o.append(f"| | {v} | {e['vcc']:.3f}（{e['ratio']:.3f}） | {e['bulge_vcc']:.3f} | {e['ink_reduction']:.1%} | {e['distortion']:.3f} | {e['outside']:.1%} | {t} |")
-    (ROOT / "reports" / ("23_strong_full_tables.md" if SET == "23" else f"{SET}_strong_range_tables.md")).write_text("\n".join(o) + "\n", encoding="utf-8")
+    (ROOT / "reports" / ("23_strong_full_tables.md" if SET == "23" else {"24": "24_strong_range_tables.md", "26": "26_picked_params_tables.md"}[SET])).write_text("\n".join(o) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

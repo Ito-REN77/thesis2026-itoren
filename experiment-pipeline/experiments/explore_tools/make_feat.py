@@ -114,6 +114,7 @@ for w in ("chameleon", "squirrel", "crocodile"):
 for f, n in {"amazon_electronics_photo": "amazon_photo_full", "amazon_electronics_computers": "amazon_computers",
              "ms_academic_cs": "coauthor_cs", "ms_academic_phy": "coauthor_physics"}.items():
     jobs[n] = (lambda f=f, n=n: gnnbench(f, n))
-for k in which or jobs:
+if __name__ == "__main__":
+  for k in which or jobs:
     try: jobs[k]()
     except Exception as e: print(f"  {k}: 失敗 {type(e).__name__} {e}", flush=True)
