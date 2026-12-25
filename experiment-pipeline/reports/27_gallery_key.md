@@ -1,0 +1,59 @@
+# 27 の一覧の番号とデータ（gallery.py が作る）
+
+図では名前を伏せた。選んでもらった後に照らし合わせる。
+
+| 番号 | データ | 出どころ |
+|--:|---|---|
+| 1 | fb_government_fr | 27（新） |
+| 2 | brightkite_us_northeast | 27（新） |
+| 3 | commute_100 | 27（新） |
+| 4 | brightkite_us_west | 27（新） |
+| 5 | ca_grqc_fr | 27（新） |
+| 6 | p2p_gnutella24_fr | 27（新） |
+| 7 | gowalla_us_west | 27（新） |
+| 8 | bitcoinalpha_fr | 27（新） |
+| 9 | soc_slashdot0811_fr | 27（新） |
+| 10 | p2p_gnutella08_fr | 27（新） |
+| 11 | bitcoinotc_fr | 27（新） |
+| 12 | email_enron_fr | 27（新） |
+| 13 | ca_hepth_fr | 27（新） |
+| 14 | gowalla_france | 27（新） |
+| 15 | ca_condmat_fr | 27（新） |
+| 16 | gowalla_scandinavia | 27（新） |
+| 17 | gowalla_germany | 27（新） |
+| 18 | divvy_3 | 27（新） |
+| 19 | deezer_hr_fr | 27（新） |
+| 20 | gowalla_texas | 27（新） |
+| 21 | ca_astroph_fr | 27（新） |
+| 22 | gowalla_texas_fine | 27（新） |
+| 23 | commute_20 | 27（新） |
+| 24 | deezer_ro_fr | 27（新） |
+| 25 | bluebikes_30 | 27（新） |
+| 26 | bluebikes_10 | 27（新） |
+| 27 | p2p_gnutella04_fr | 27（新） |
+| 28 | fb_politician_fr | 27（新） |
+| 29 | oregon1_010331_fr | 27（新） |
+| 30 | gowalla_uk | 27（新） |
+| 31 | brightkite_uk | 27（新） |
+| 32 | gowalla_us_west_fine | 27（新） |
+| 33 | fb_public_figure_fr | 27（新） |
+| 34 | bluebikes_3 | 27（新） |
+| 35 | collegemsg_fr | 27（新） |
+| 36 | cit_hepth_fr | 27（新） |
+| 37 | gowalla_germany_fine | 27（新） |
+| 38 | brightkite_germany | 27（新） |
+| 39 | fb_new_sites_fr | 27（新） |
+| 40 | deezer_hu_fr | 27（新） |
+| 41 | fb_company_fr | 27（新） |
+| 42 | divvy_10 | 27（新） |
+| 43 | divvy_30 | 27（新） |
+| 44 | brightkite_japan | 27（新） |
+| 45 | fb_tvshow_fr | 27（新） |
+| 46 | commute_5 | 27（新） |
+| 47 | gowalla_us_northeast | 27（新） |
+| 48 | baywheels_10 | 27（新） |
+| 49 | p2p_gnutella30_fr | 27（新） |
+| 50 | fb_athletes_fr | 27（新） |
+| 51 | soc_epinions1_fr | 27（新） |
+| 52 | baywheels_3 | 27（新） |
+| 53 | as20000102_fr | 27（新） |

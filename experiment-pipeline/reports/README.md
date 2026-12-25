@@ -29,3 +29,4 @@
 | 23 | [23_strong_full.md](23_strong_full.md) | 束ねる力（質量 m）を 64d→128d・256d にし、長方形なし（グリッド全体）で解いた試し。長いエッジは m を上げても束ならない | （official-baselines の PR） |
 | 24 | [24_strong_range.md](24_strong_range.md) | 束ねる力をさらに強く（m を 1024d まで、届く範囲 R を 2d まで、グリッド全体）。曲線は外へ逃げ、指標はほぼすべて悪化 | （official-baselines の PR） |
 | 26 | [26_picked_params.md](26_picked_params.md) | データの候補を番号つきの一覧（図 25_gallery_*）にし、伊藤が選んだ 8 個の傾向を調べ、そのデータで m と R を振った（R が輪の大きさを決める） | （official-baselines の PR） |
+| 27 | [27_more_large.md](27_more_large.md) | 26 で選ばれたものに近い大きめのデータ 53 個（チェックイン、自転車シェア、通勤、SNAP・GEMSEC のグラフ）を束ね、番号つきの一覧（図 27_gallery_*）にした | （official-baselines の PR） |

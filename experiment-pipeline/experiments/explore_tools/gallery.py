@@ -1,6 +1,7 @@
 """データの候補を番号つきで並べた一覧の図（reports/25）。1 つの枠に 直線 / 提案手法（GPU 版、論文の設定）/ CUBu。
 並びは種類が固まらないよう乱数（seed 0）で混ぜる。番号は全候補を混ぜた順で固定（まだ走っていないデータは飛ばし、後で同じ番号で足す）。
     python experiments/explore_tools/gallery.py
+    python experiments/explore_tools/gallery.py 27 name1 name2 ...     # 別の組（図と対応表の頭が 27 になる）
 """
 import json, sys
 from pathlib import Path
@@ -55,7 +56,8 @@ def tile(axs, name, no):
 
 
 if __name__ == "__main__":
-    alln = OLD21 + OLD22 + NEW25
+    TAG = sys.argv[1] if len(sys.argv) > 2 else "25"
+    alln = sys.argv[2:] if len(sys.argv) > 2 else OLD21 + OLD22 + NEW25
     alln = [alln[i] for i in np.random.default_rng(0).permutation(len(alln))]      # 番号はまだ走っていないデータも含めて固定する
     num = {n: i + 1 for i, n in enumerate(alln)}
     names = [n for n in alln if all((O / f"{n}.{m}.npy").exists() for m in ("ours", "cubu"))]
@@ -69,10 +71,10 @@ if __name__ == "__main__":
             r, c = divmod(i, COLS)
             no = num[n]
             tile([fig.add_subplot(gs[r, 3 * c + j]) for j in range(3)], n, no)
-            key.append((no, n, "21" if n in OLD21 else "22" if n in OLD22 else "25（新）"))
+            key.append((no, n, "21" if n in OLD21 else "22" if n in OLD22 else f"{TAG}（新）"))
             print(no, n, flush=True)
-        fig.savefig(ROOT / "reports" / "figures" / f"25_gallery_{p // PER_SHEET + 1}.png", dpi=90, bbox_inches="tight")
+        fig.savefig(ROOT / "reports" / "figures" / f"{TAG}_gallery_{p // PER_SHEET + 1}.png", dpi=90, bbox_inches="tight")
         plt.close(fig)
-    (ROOT / "reports" / "25_gallery_key.md").write_text(
-        "# 25 の一覧の番号とデータ（gallery.py が作る）\n\n図では名前を伏せた。選んでもらった後に照らし合わせる。\n\n| 番号 | データ | 出どころ |\n|--:|---|---|\n"
+    (ROOT / "reports" / f"{TAG}_gallery_key.md").write_text(
+        f"# {TAG} の一覧の番号とデータ（gallery.py が作る）\n\n図では名前を伏せた。選んでもらった後に照らし合わせる。\n\n| 番号 | データ | 出どころ |\n|--:|---|---|\n"
         + "\n".join(f"| {a} | {b} | {c} |" for a, b, c in key) + "\n", encoding="utf-8")
