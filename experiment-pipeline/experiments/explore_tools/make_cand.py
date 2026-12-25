@@ -98,6 +98,7 @@ def forceatlas():
 
 jobs = {"gnnbench2": gnnbench2, "hetero": hetero, "film": film, "twitch2": twitch2, "arxiv_all": arxiv_all,
         "openflights": openflights, "flywire": flywire, "flywire50": lambda: flywire(50), "forceatlas": forceatlas}
-for k in which or jobs:
-    try: jobs[k]()
-    except Exception as e: print(f"  {k}: 失敗 {type(e).__name__} {e}", flush=True)
+if __name__ == "__main__":
+    for k in which or jobs:
+        try: jobs[k]()
+        except Exception as e: print(f"  {k}: 失敗 {type(e).__name__} {e}", flush=True)

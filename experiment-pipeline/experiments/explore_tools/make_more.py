@@ -58,7 +58,7 @@ def bikes():
         m.bike(n, D / "bikes" / f, lat0, ks)
 
 
-def commute():
+def commute(ks=(100, 20, 5)):
     """米国本土の郡の間の通勤（ACS 2016–2020）。両方向の合計で k 人以上の組。位置は郡の内部の点（make_large.census と同じ）。"""
     import openpyxl
     with zipfile.ZipFile(D / "census" / "2020_Gaz_counties_national.zip") as z:
@@ -73,7 +73,7 @@ def commute():
         a, b = f"{r[0]}{r[1]}", f"{str(r[4])[-2:]}{r[5]}"
         if a != b and a in xy and b in xy:
             w[min(a, b), max(a, b)] += int(r[8])
-    for k in (100, 20, 5):
+    for k in ks:
         m.write(f"commute_{k}", xy, [e for e, v in w.items() if v >= k])
 
 
