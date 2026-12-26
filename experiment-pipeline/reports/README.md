@@ -32,3 +32,4 @@
 | 27 | [27_more_large.md](27_more_large.md) | 26 で選ばれたものに近い大きめのデータ 53 個（チェックイン、自転車シェア、通勤、SNAP・GEMSEC のグラフ）を束ね、番号つきの一覧（図 27_gallery_*）にした | （official-baselines の PR） |
 | 28 | [28_more_large2.md](28_more_large2.md) | さらに 50 個（既に作ったグラフを Fruchterman–Reingold で置き直したもの、SNAP のグラフ、チェックインの細かいマスなど）を束ね、番号つきの一覧（図 28_gallery_*）にした | （official-baselines の PR） |
 | 29 | [29_best_tuning.md](29_best_tuning.md) | 27・28 の 103 個で CUBu との差が大きかったデータで m と R を振り、m = 1d, R = 1.6d を全データで比べた（VCC は全部で下がるが、空いた場所のあるデータでは曲線が外へ逃げる） | （official-baselines の PR） |
+| 30 | [30_trend_new_data.md](30_trend_new_data.md) | 104 個の特徴量と結果の関係（エッジがノードの間隔より長いほど良い）から、合うデータ 28 個（チェックインの密な地域、FlyWire）を作って試した。論文の値でも 28 個すべてで CUBu より VCC が低い | （official-baselines の PR） |

@@ -24,7 +24,9 @@ SETS = {"23": [("m64_rect", 64.0, 0.2, 1.0), ("m64_full", 64.0, 0.2, 1e6), ("m12
         # reports/29 の 2 回目: 1 回目で最も良かった m4_R0.8 が端だったので、さらに先まで
         "29b": [(f"m{m:g}_R{r:g}_rect", float(m), r, 1.0) for r in (0.8, 1.6, 3.2) for m in (0.5, 1, 2, 4)],
         # reports/29 の 3 回目: 選んだ m1_R1.6 を 27・28 の全データと airlines で論文の値と比べる
-        "29c": [("m1_R1.6_rect", 1.0, 1.6, 1.0)]}
+        "29c": [("m1_R1.6_rect", 1.0, 1.6, 1.0)],
+        # reports/30: 傾向に合うデータで、論文の値と 29 で選んだ値を比べる
+        "30": [("m64_R0.2_rect", 64.0, 0.2, 1.0), ("m1_R1.6_rect", 1.0, 1.6, 1.0)]}
 SET = "23"
 if "--set" in sys.argv:
     i = sys.argv.index("--set"); SET = sys.argv[i + 1]; del sys.argv[i:i + 2]
@@ -107,7 +109,7 @@ def table(names):
             e = r[v]
             t = f"{json.load(open(LOG / f'{name}.{v}.json'))['total_ms'] / 1e3:.1f}" if v != "cubu" else ""
             o.append(f"| | {v} | {e['vcc']:.3f}（{e['ratio']:.3f}） | {e['bulge_vcc']:.3f} | {e['ink_reduction']:.1%} | {e['distortion']:.3f} | {e['outside']:.1%} | {t} |")
-    (ROOT / "reports" / ("23_strong_full_tables.md" if SET == "23" else {"24": "24_strong_range_tables.md", "26": "26_picked_params_tables.md", "29": "29_best_tuning_tables.md", "29b": "29_best_tuning_tables_b.md", "29c": "29_best_tuning_tables_c.md"}[SET])).write_text("\n".join(o) + "\n", encoding="utf-8")
+    (ROOT / "reports" / ("23_strong_full_tables.md" if SET == "23" else {"24": "24_strong_range_tables.md", "26": "26_picked_params_tables.md", "29": "29_best_tuning_tables.md", "29b": "29_best_tuning_tables_b.md", "29c": "29_best_tuning_tables_c.md", "30": "30_new_data_tables.md"}[SET])).write_text("\n".join(o) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
