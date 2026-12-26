@@ -1,0 +1,412 @@
+brightkite_uk             655    2741 straight  VCC   11.244 
+brightkite_uk             655    2741 ours      VCC   10.723 直線比 0.954  減/増 37%/34%  Ink  21.7%  長さ 1.330  外 0.1%  膨らみVCC 11.799
+brightkite_uk             655    2741 cubu      VCC   12.442 直線比 1.107  減/増 17%/47%  Ink  44.9%  長さ 1.056  外 0.0%  膨らみVCC 11.033
+  (5 秒)
+brightkite_germany        682    3159 straight  VCC    9.180 
+brightkite_germany        682    3159 ours      VCC    8.508 直線比 0.927  減/増 43%/26%  Ink  19.5%  長さ 1.299  外 0.1%  膨らみVCC 10.136
+brightkite_germany        682    3159 cubu      VCC    9.940 直線比 1.083  減/増 22%/41%  Ink  49.8%  長さ 1.056  外 0.0%  膨らみVCC 9.151
+  (7 秒)
+capitalbike_30            516    3502 straight  VCC    3.564 
+capitalbike_30            516    3502 ours      VCC    4.176 直線比 1.172  減/増 19%/40%  Ink -11.9%  長さ 1.484  外 0.1%  膨らみVCC 5.138
+capitalbike_30            516    3502 cubu      VCC    3.847 直線比 1.079  減/増 11%/27%  Ink   9.5%  長さ 1.026  外 0.0%  膨らみVCC 3.617
+  (6 秒)
+divvy_30                  468    3929 straight  VCC    3.673 
+divvy_30                  468    3929 ours      VCC    4.254 直線比 1.158  減/増 22%/41%  Ink  -7.1%  長さ 1.583  外 1.9%  膨らみVCC 4.948
+divvy_30                  468    3929 cubu      VCC    4.045 直線比 1.101  減/増 12%/28%  Ink  17.7%  長さ 1.029  外 0.0%  膨らみVCC 3.613
+  (7 秒)
+brightkite_uk_fine        957    3348 straight  VCC   13.232 
+brightkite_uk_fine        957    3348 ours      VCC   12.432 直線比 0.940  減/増 41%/31%  Ink  13.6%  長さ 1.268  外 0.0%  膨らみVCC 13.300
+brightkite_uk_fine        957    3348 cubu      VCC   14.661 直線比 1.108  減/増 18%/46%  Ink  44.5%  長さ 1.052  外 0.0%  膨らみVCC 12.770
+  (7 秒)
+bluebikes_30              416    4593 straight  VCC    3.979 
+bluebikes_30              416    4593 ours      VCC    4.568 直線比 1.148  減/増 22%/43%  Ink   9.8%  長さ 1.492  外 0.0%  膨らみVCC 5.568
+bluebikes_30              416    4593 cubu      VCC    4.372 直線比 1.099  減/増 15%/34%  Ink  16.5%  長さ 1.048  外 0.0%  膨らみVCC 4.086
+  (7 秒)
+brightkite_japan          419    4632 straight  VCC   15.770 
+brightkite_japan          419    4632 ours      VCC   13.727 直線比 0.870  減/増 50%/27%  Ink  14.5%  長さ 1.302  外 0.1%  膨らみVCC 12.898
+brightkite_japan          419    4632 cubu      VCC   15.683 直線比 0.995  減/増 35%/34%  Ink  65.8%  長さ 1.036  外 0.0%  膨らみVCC 15.509
+  (8 秒)
+gowalla_uk                746    4334 straight  VCC   13.329 
+gowalla_uk                746    4334 ours      VCC   12.491 直線比 0.937  減/増 42%/32%  Ink  17.7%  長さ 1.262  外 0.1%  膨らみVCC 13.739
+gowalla_uk                746    4334 cubu      VCC   14.823 直線比 1.112  減/増 20%/48%  Ink  44.7%  長さ 1.059  外 0.0%  膨らみVCC 13.063
+  (8 秒)
+gowalla_france            849    4404 straight  VCC    8.601 
+gowalla_france            849    4404 ours      VCC    8.229 直線比 0.957  減/増 34%/32%  Ink  11.9%  長さ 1.353  外 10.2%  膨らみVCC 9.805
+gowalla_france            849    4404 cubu      VCC    9.563 直線比 1.112  減/増 15%/40%  Ink  53.4%  長さ 1.041  外 0.0%  膨らみVCC 8.963
+  (8 秒)
+brightkite_us_west        617    4855 straight  VCC   15.506 
+brightkite_us_west        617    4855 ours      VCC   14.381 直線比 0.927  減/増 46%/28%  Ink   3.4%  長さ 1.245  外 4.7%  膨らみVCC 14.093
+brightkite_us_west        617    4855 cubu      VCC   15.900 直線比 1.025  減/増 27%/36%  Ink  59.2%  長さ 1.034  外 0.0%  膨らみVCC 16.444
+  (8 秒)
+brightkite_us_northeast    952    4831 straight  VCC   14.950 
+brightkite_us_northeast    952    4831 ours      VCC   12.407 直線比 0.830  減/増 43%/30%  Ink  19.8%  長さ 1.312  外 0.1%  膨らみVCC 12.992
+brightkite_us_northeast    952    4831 cubu      VCC   16.906 直線比 1.131  減/増 13%/50%  Ink  53.3%  長さ 1.040  外 0.0%  膨らみVCC 13.482
+  (9 秒)
+gowalla_us_northeast      942    4933 straight  VCC   14.308 
+gowalla_us_northeast      942    4933 ours      VCC   11.961 直線比 0.836  減/増 46%/26%  Ink  12.9%  長さ 1.278  外 0.2%  膨らみVCC 13.821
+gowalla_us_northeast      942    4933 cubu      VCC   16.011 直線比 1.119  減/増 17%/47%  Ink  51.4%  長さ 1.043  外 0.0%  膨らみVCC 13.294
+  (8 秒)
+citeseer_fr              2110    3668 straight  VCC    4.756 
+citeseer_fr              2110    3668 ours      VCC    5.106 直線比 1.073  減/増 24%/35%  Ink  10.7%  長さ 1.319  外 0.0%  膨らみVCC 6.209
+citeseer_fr              2110    3668 cubu      VCC    5.123 直線比 1.077  減/増 14%/32%  Ink   6.8%  長さ 1.033  外 0.0%  膨らみVCC 4.841
+  (6 秒)
+gowalla_uk_fine          1163    5576 straight  VCC   16.187 
+gowalla_uk_fine          1163    5576 ours      VCC   14.866 直線比 0.918  減/増 46%/28%  Ink   7.0%  長さ 1.215  外 0.0%  膨らみVCC 15.994
+gowalla_uk_fine          1163    5576 cubu      VCC   17.872 直線比 1.104  減/増 23%/45%  Ink  44.4%  長さ 1.052  外 0.0%  膨らみVCC 15.803
+  (9 秒)
+gowalla_texas             722    6277 straight  VCC   12.160 
+gowalla_texas             722    6277 ours      VCC   11.339 直線比 0.933  減/増 41%/34%  Ink  10.0%  長さ 1.269  外 0.2%  膨らみVCC 12.369
+gowalla_texas             722    6277 cubu      VCC   14.187 直線比 1.167  減/増 15%/51%  Ink  57.9%  長さ 1.034  外 0.0%  膨らみVCC 11.513
+  (10 秒)
+gowalla_scandinavia       765    6640 straight  VCC   13.141 
+gowalla_scandinavia       765    6640 ours      VCC   12.415 直線比 0.945  減/増 40%/35%  Ink  20.3%  長さ 1.281  外 0.3%  膨らみVCC 13.468
+gowalla_scandinavia       765    6640 cubu      VCC   14.721 直線比 1.120  減/増 17%/53%  Ink  47.2%  長さ 1.066  外 0.0%  膨らみVCC 12.776
+  (10 秒)
+gowalla_us_west           682    6997 straight  VCC   17.156 
+gowalla_us_west           682    6997 ours      VCC   15.682 直線比 0.914  減/増 50%/26%  Ink   1.4%  長さ 1.211  外 1.2%  膨らみVCC 16.226
+gowalla_us_west           682    6997 cubu      VCC   18.345 直線比 1.069  減/増 23%/43%  Ink  60.4%  長さ 1.035  外 0.0%  膨らみVCC 18.241
+  (11 秒)
+gowalla_france_fine      1406    6407 straight  VCC   10.623 
+gowalla_france_fine      1406    6407 ours      VCC    9.693 直線比 0.913  減/増 40%/30%  Ink   4.6%  長さ 1.339  外 4.5%  膨らみVCC 11.666
+gowalla_france_fine      1406    6407 cubu      VCC   11.746 直線比 1.106  減/増 17%/39%  Ink  53.5%  長さ 1.034  外 0.0%  膨らみVCC 10.943
+  (10 秒)
+cora_fr                  2485    5069 straight  VCC    6.346 
+cora_fr                  2485    5069 ours      VCC    6.543 直線比 1.031  減/増 29%/36%  Ink  18.1%  長さ 1.245  外 0.0%  膨らみVCC 7.850
+cora_fr                  2485    5069 cubu      VCC    6.847 直線比 1.079  減/増 19%/39%  Ink   9.5%  長さ 1.044  外 0.0%  膨らみVCC 6.581
+  (8 秒)
+brightkite_us_northeast_fine   1558    6499 straight  VCC   18.649 
+brightkite_us_northeast_fine   1558    6499 ours      VCC   15.061 直線比 0.808  減/増 46%/30%  Ink  10.6%  長さ 1.325  外 0.0%  膨らみVCC 15.814
+brightkite_us_northeast_fine   1558    6499 cubu      VCC   21.006 直線比 1.126  減/増 17%/47%  Ink  52.3%  長さ 1.035  外 0.0%  膨らみVCC 16.434
+  (10 秒)
+brightkite_us_west_fine   1115    7490 straight  VCC   18.671 
+brightkite_us_west_fine   1115    7490 ours      VCC   16.538 直線比 0.886  減/増 52%/25%  Ink   0.3%  長さ 1.265  外 0.2%  膨らみVCC 16.169
+brightkite_us_west_fine   1115    7490 cubu      VCC   18.999 直線比 1.018  減/増 27%/31%  Ink  59.4%  長さ 1.029  外 0.0%  膨らみVCC 19.244
+  (12 秒)
+baywheels_10              485    8686 straight  VCC    5.521 
+baywheels_10              485    8686 ours      VCC    6.289 直線比 1.139  減/増 23%/45%  Ink -15.5%  長さ 1.590  外 0.3%  膨らみVCC 8.032
+baywheels_10              485    8686 cubu      VCC    5.788 直線比 1.048  減/増 17%/31%  Ink  11.2%  長さ 1.027  外 0.0%  膨らみVCC 5.584
+  (11 秒)
+divvy_10                  667   12358 straight  VCC    5.495 
+divvy_10                  667   12358 ours      VCC    6.246 直線比 1.137  減/増 24%/46%  Ink  -4.4%  長さ 1.652  外 4.2%  膨らみVCC 7.218
+divvy_10                  667   12358 cubu      VCC    6.126 直線比 1.115  減/増 16%/37%  Ink  18.3%  長さ 1.039  外 0.0%  膨らみVCC 5.443
+  (11 秒)
+gowalla_us_west_fine     1319   11572 straight  VCC   21.948 
+gowalla_us_west_fine     1319   11572 ours      VCC   19.997 直線比 0.911  減/増 52%/27%  Ink  -2.4%  長さ 1.209  外 0.0%  膨らみVCC 19.914
+gowalla_us_west_fine     1319   11572 cubu      VCC   23.460 直線比 1.069  減/増 23%/40%  Ink  61.4%  長さ 1.030  外 0.0%  膨らみVCC 23.103
+  (14 秒)
+bluebikes_10              489   13116 straight  VCC    5.525 
+bluebikes_10              489   13116 ours      VCC    6.621 直線比 1.198  減/増 20%/51%  Ink   6.4%  長さ 1.563  外 0.0%  膨らみVCC 7.903
+bluebikes_10              489   13116 cubu      VCC    6.111 直線比 1.106  減/増 17%/41%  Ink  18.7%  長さ 1.060  外 0.0%  膨らみVCC 5.733
+  (12 秒)
+amazon_photo_fr          2041   10700 straight  VCC    6.063 
+amazon_photo_fr          2041   10700 ours      VCC    6.493 直線比 1.071  減/増 26%/40%  Ink   9.1%  長さ 1.342  外 0.0%  膨らみVCC 8.147
+amazon_photo_fr          2041   10700 cubu      VCC    6.505 直線比 1.073  減/増 19%/36%  Ink  11.0%  長さ 1.041  外 0.0%  膨らみVCC 6.313
+  (11 秒)
+gowalla_germany          1493   11666 straight  VCC   14.007 
+gowalla_germany          1493   11666 ours      VCC   13.163 直線比 0.940  減/増 44%/31%  Ink  21.3%  長さ 1.274  外 0.4%  膨らみVCC 15.884
+gowalla_germany          1493   11666 cubu      VCC   15.256 直線比 1.089  減/増 22%/48%  Ink  40.1%  長さ 1.061  外 0.0%  膨らみVCC 14.387
+  (13 秒)
+gowalla_texas_fine       1342   11894 straight  VCC   15.093 
+gowalla_texas_fine       1342   11894 ours      VCC   14.075 直線比 0.933  減/増 40%/38%  Ink   1.2%  長さ 1.321  外 0.0%  膨らみVCC 15.082
+gowalla_texas_fine       1342   11894 cubu      VCC   17.324 直線比 1.148  減/増 16%/45%  Ink  57.9%  長さ 1.027  外 0.0%  膨らみVCC 14.542
+  (13 秒)
+gowalla_scandinavia_fine   1574   13179 straight  VCC   19.172 
+gowalla_scandinavia_fine   1574   13179 ours      VCC   17.921 直線比 0.935  減/増 48%/31%  Ink   6.4%  長さ 1.202  外 0.0%  膨らみVCC 18.829
+gowalla_scandinavia_fine   1574   13179 cubu      VCC   20.733 直線比 1.081  減/増 27%/44%  Ink  46.2%  長さ 1.059  外 0.0%  膨らみVCC 18.410
+  (15 秒)
+collegemsg_fr            1893   13835 straight  VCC   14.013 
+collegemsg_fr            1893   13835 ours      VCC   15.133 直線比 1.080  減/増 28%/55%  Ink  22.2%  長さ 1.368  外 0.0%  膨らみVCC 17.449
+collegemsg_fr            1893   13835 cubu      VCC   15.433 直線比 1.101  減/増 24%/56%  Ink  24.2%  長さ 1.065  外 0.0%  膨らみVCC 14.359
+  (15 秒)
+email_eu_fr               986   16064 straight  VCC    7.881 
+email_eu_fr               986   16064 ours      VCC   10.498 直線比 1.332  減/増 12%/68%  Ink   6.6%  長さ 1.505  外 0.0%  膨らみVCC 11.404
+email_eu_fr               986   16064 cubu      VCC    8.554 直線比 1.085  減/増 19%/45%  Ink  24.7%  長さ 1.049  外 0.0%  膨らみVCC 8.170
+  (15 秒)
+polblogs_fr              1222   16714 straight  VCC    9.579 
+polblogs_fr              1222   16714 ours      VCC   10.851 直線比 1.133  減/増 27%/54%  Ink  16.2%  長さ 1.573  外 0.0%  膨らみVCC 13.817
+polblogs_fr              1222   16714 cubu      VCC   10.427 直線比 1.088  減/増 23%/46%  Ink  27.3%  長さ 1.050  外 0.0%  膨らみVCC 9.888
+  (15 秒)
+bitcoinalpha_fr          3775   14120 straight  VCC   14.283 
+bitcoinalpha_fr          3775   14120 ours      VCC   14.177 直線比 0.993  減/増 41%/40%  Ink  23.4%  長さ 1.248  外 0.0%  膨らみVCC 17.381
+bitcoinalpha_fr          3775   14120 cubu      VCC   15.583 直線比 1.091  減/増 25%/54%  Ink  17.5%  長さ 1.064  外 0.0%  膨らみVCC 15.001
+  (15 秒)
+gowalla_germany_fine     2347   15630 straight  VCC   16.533 
+gowalla_germany_fine     2347   15630 ours      VCC   14.998 直線比 0.907  減/増 49%/27%  Ink  10.4%  長さ 1.242  外 0.1%  膨らみVCC 17.955
+gowalla_germany_fine     2347   15630 cubu      VCC   18.179 直線比 1.100  減/増 22%/47%  Ink  40.2%  長さ 1.055  外 0.0%  膨らみVCC 16.798
+  (16 秒)
+ca_grqc_fr               4158   13422 straight  VCC    8.047 
+ca_grqc_fr               4158   13422 ours      VCC    8.290 直線比 1.030  減/増 31%/38%  Ink  12.6%  長さ 1.361  外 0.0%  膨らみVCC 10.645
+ca_grqc_fr               4158   13422 cubu      VCC    8.770 直線比 1.090  減/増 18%/38%  Ink   8.1%  長さ 1.040  外 0.0%  膨らみVCC 8.308
+  (14 秒)
+commute_100              3028   16134 straight  VCC    3.624 
+commute_100              3028   16134 ours      VCC    3.808 直線比 1.051  減/増 12%/27%  Ink  -1.8%  長さ 1.217  外 10.7%  膨らみVCC 3.706
+commute_100              3028   16134 cubu      VCC    3.885 直線比 1.072  減/増 6%/13%  Ink  28.9%  長さ 1.016  外 0.0%  膨らみVCC 3.547
+  (14 秒)
+baywheels_3               540   20965 straight  VCC    7.230 
+baywheels_3               540   20965 ours      VCC    8.323 直線比 1.151  減/増 25%/51%  Ink -12.6%  長さ 1.653  外 0.5%  膨らみVCC 10.381
+baywheels_3               540   20965 cubu      VCC    7.722 直線比 1.068  減/増 19%/38%  Ink  14.8%  長さ 1.032  外 0.0%  膨らみVCC 7.315
+  (17 秒)
+as20000102_fr            6474   12572 straight  VCC   18.208 
+as20000102_fr            6474   12572 ours      VCC   17.830 直線比 0.979  減/増 44%/38%  Ink  19.4%  長さ 1.163  外 0.0%  膨らみVCC 20.849
+as20000102_fr            6474   12572 cubu      VCC   20.066 直線比 1.102  減/増 23%/61%  Ink  14.0%  長さ 1.069  外 0.0%  膨らみVCC 19.247
+  (14 秒)
+fb_tvshow_fr             3892   17239 straight  VCC    6.168 
+fb_tvshow_fr             3892   17239 ours      VCC    6.793 直線比 1.101  減/増 27%/41%  Ink   9.3%  長さ 1.485  外 0.0%  膨らみVCC 8.947
+fb_tvshow_fr             3892   17239 cubu      VCC    6.606 直線比 1.071  減/増 15%/31%  Ink   7.4%  長さ 1.029  外 0.0%  膨らみVCC 6.311
+  (15 秒)
+bluebikes_3               505   27198 straight  VCC    7.366 
+bluebikes_3               505   27198 ours      VCC    8.714 直線比 1.183  減/増 21%/55%  Ink   7.9%  長さ 1.554  外 0.1%  膨らみVCC 9.963
+bluebikes_3               505   27198 cubu      VCC    8.284 直線比 1.125  減/増 18%/50%  Ink  23.9%  長さ 1.075  外 0.0%  膨らみVCC 7.675
+  (20 秒)
+flywire_100             10237   14288 straight  VCC   33.405 
+flywire_100             10237   14288 ours      VCC   29.857 直線比 0.894  減/増 62%/26%  Ink   6.7%  長さ 1.140  外 0.1%  膨らみVCC 40.277
+flywire_100             10237   14288 cubu      VCC   37.325 直線比 1.117  減/増 26%/59%  Ink  12.3%  長さ 1.074  外 0.0%  膨らみVCC 38.046
+  (18 秒)
+divvy_3                   929   28735 straight  VCC    7.738 
+divvy_3                   929   28735 ours      VCC    8.536 直線比 1.103  減/増 26%/51%  Ink  -9.1%  長さ 1.666  外 1.4%  膨らみVCC 9.627
+divvy_3                   929   28735 cubu      VCC    8.478 直線比 1.096  減/増 19%/43%  Ink  16.3%  長さ 1.048  外 0.0%  膨らみVCC 7.637
+  (21 秒)
+commute_50               3085   24801 straight  VCC    6.787 
+commute_50               3085   24801 ours      VCC    7.112 直線比 1.048  減/増 14%/35%  Ink  -6.0%  長さ 1.263  外 13.0%  膨らみVCC 6.675
+commute_50               3085   24801 cubu      VCC    7.362 直線比 1.085  減/増 9%/21%  Ink  26.5%  長さ 1.027  外 0.0%  膨らみVCC 6.609
+  (18 秒)
+p2p_gnutella08_fr        6299   20776 straight  VCC   23.776 
+p2p_gnutella08_fr        6299   20776 ours      VCC   23.353 直線比 0.982  減/増 47%/40%  Ink  16.3%  長さ 1.239  外 0.0%  膨らみVCC 28.047
+p2p_gnutella08_fr        6299   20776 cubu      VCC   26.660 直線比 1.121  減/増 21%/67%  Ink  15.9%  長さ 1.078  外 0.0%  膨らみVCC 24.942
+  (19 秒)
+bitcoinotc_fr            5875   21489 straight  VCC   17.643 
+bitcoinotc_fr            5875   21489 ours      VCC   17.756 直線比 1.006  減/増 39%/45%  Ink  21.6%  長さ 1.253  外 0.0%  膨らみVCC 21.566
+bitcoinotc_fr            5875   21489 cubu      VCC   19.567 直線比 1.109  減/増 22%/60%  Ink  16.3%  長さ 1.067  外 0.0%  膨らみVCC 18.618
+  (19 秒)
+twitch_ptbr_fr           1912   31299 straight  VCC   14.202 
+twitch_ptbr_fr           1912   31299 ours      VCC   14.775 直線比 1.040  減/増 35%/47%  Ink  13.4%  長さ 1.359  外 0.0%  膨らみVCC 17.825
+twitch_ptbr_fr           1912   31299 cubu      VCC   15.861 直線比 1.117  減/増 21%/58%  Ink  21.7%  長さ 1.061  外 0.0%  膨らみVCC 14.594
+  (23 秒)
+chameleon_fr             2277   31371 straight  VCC    7.648 
+chameleon_fr             2277   31371 ours      VCC    8.478 直線比 1.109  減/増 28%/46%  Ink   9.0%  長さ 1.655  外 0.0%  膨らみVCC 12.369
+chameleon_fr             2277   31371 cubu      VCC    8.156 直線比 1.066  減/増 21%/40%  Ink  20.1%  長さ 1.038  外 0.0%  膨らみVCC 7.976
+  (22 秒)
+oregon1_010331_fr       10670   22002 straight  VCC   22.896 
+oregon1_010331_fr       10670   22002 ours      VCC   22.510 直線比 0.983  減/増 46%/38%  Ink  12.8%  長さ 1.166  外 0.0%  膨らみVCC 26.065
+oregon1_010331_fr       10670   22002 cubu      VCC   24.999 直線比 1.092  減/増 25%/60%  Ink   9.6%  長さ 1.070  外 0.0%  膨らみVCC 24.083
+  (20 秒)
+ca_hepth_fr              8638   24806 straight  VCC   15.503 
+ca_hepth_fr              8638   24806 ours      VCC   15.698 直線比 1.013  減/増 36%/43%  Ink   6.9%  長さ 1.234  外 0.0%  膨らみVCC 18.787
+ca_hepth_fr              8638   24806 cubu      VCC   16.980 直線比 1.095  減/増 21%/52%  Ink   5.3%  長さ 1.057  外 0.0%  膨らみVCC 16.257
+  (20 秒)
+p2p_gnutella09_fr        8104   26008 straight  VCC   27.215 
+p2p_gnutella09_fr        8104   26008 ours      VCC   26.927 直線比 0.989  減/増 46%/42%  Ink  14.5%  長さ 1.210  外 0.0%  膨らみVCC 31.598
+p2p_gnutella09_fr        8104   26008 cubu      VCC   30.502 直線比 1.121  減/増 20%/69%  Ink  15.5%  長さ 1.080  外 0.0%  膨らみVCC 28.773
+  (23 秒)
+film_fr                  7600   26659 straight  VCC   20.280 
+film_fr                  7600   26659 ours      VCC   20.524 直線比 1.012  減/増 38%/46%  Ink  10.6%  長さ 1.223  外 0.0%  膨らみVCC 24.241
+film_fr                  7600   26659 cubu      VCC   22.751 直線比 1.122  減/増 20%/64%  Ink   9.6%  長さ 1.073  外 0.0%  膨らみVCC 21.515
+  (22 秒)
+lastfm_asia_fr           7624   27806 straight  VCC   12.978 
+lastfm_asia_fr           7624   27806 ours      VCC   13.145 直線比 1.013  減/増 36%/43%  Ink  13.0%  長さ 1.263  外 0.0%  膨らみVCC 16.145
+lastfm_asia_fr           7624   27806 cubu      VCC   14.318 直線比 1.103  減/増 21%/52%  Ink   8.3%  長さ 1.054  外 0.0%  膨らみVCC 13.573
+  (22 秒)
+bluebikes_1               506   44363 straight  VCC    9.073 
+bluebikes_1               506   44363 ours      VCC   10.402 直線比 1.146  減/増 24%/54%  Ink   7.4%  長さ 1.525  外 0.1%  膨らみVCC 11.450
+bluebikes_1               506   44363 cubu      VCC   10.367 直線比 1.143  減/増 17%/57%  Ink  27.6%  長さ 1.082  外 0.0%  膨らみVCC 9.302
+  (29 秒)
+twitch_ru_fr             4385   37304 straight  VCC   20.259 
+twitch_ru_fr             4385   37304 ours      VCC   20.608 直線比 1.017  減/増 38%/47%  Ink  12.5%  長さ 1.269  外 0.0%  膨らみVCC 24.658
+twitch_ru_fr             4385   37304 cubu      VCC   22.635 直線比 1.117  減/増 21%/64%  Ink  16.6%  長さ 1.072  外 0.0%  膨らみVCC 21.292
+  (27 秒)
+twitch_engb_fr           7126   35324 straight  VCC   22.636 
+twitch_engb_fr           7126   35324 ours      VCC   22.798 直線比 1.007  減/増 40%/46%  Ink  11.2%  長さ 1.228  外 0.0%  膨らみVCC 26.765
+twitch_engb_fr           7126   35324 cubu      VCC   25.127 直線比 1.110  減/増 22%/63%  Ink  11.7%  長さ 1.075  外 0.0%  膨らみVCC 23.844
+  (27 秒)
+commute_20               3096   43613 straight  VCC   11.164 
+commute_20               3096   43613 ours      VCC   11.904 直線比 1.066  減/増 17%/45%  Ink  -9.7%  長さ 1.329  外 13.1%  膨らみVCC 10.903
+commute_20               3096   43613 cubu      VCC   12.351 直線比 1.106  減/増 12%/33%  Ink  20.0%  長さ 1.041  外 0.0%  膨らみVCC 10.856
+  (28 秒)
+capitalbike_1             781   49724 straight  VCC    9.228 
+capitalbike_1             781   49724 ours      VCC   10.344 直線比 1.121  減/増 30%/48%  Ink   0.3%  長さ 1.706  外 0.0%  膨らみVCC 12.970
+capitalbike_1             781   49724 cubu      VCC   10.456 直線比 1.133  減/増 18%/52%  Ink  29.5%  長さ 1.056  外 0.0%  膨らみVCC 9.267
+  (31 秒)
+fb_politician_fr         5908   41706 straight  VCC    9.003 
+fb_politician_fr         5908   41706 ours      VCC    9.557 直線比 1.062  減/増 31%/44%  Ink  10.1%  長さ 1.411  外 0.0%  膨らみVCC 12.467
+fb_politician_fr         5908   41706 cubu      VCC    9.792 直線比 1.088  減/増 19%/41%  Ink  10.0%  長さ 1.038  外 0.0%  膨らみVCC 9.358
+  (27 秒)
+minesweeper_fr          10000   39402 straight  VCC    6.471 
+minesweeper_fr          10000   39402 ours      VCC    6.664 直線比 1.030  減/増 28%/36%  Ink   5.4%  長さ 1.220  外 0.0%  膨らみVCC 7.902
+minesweeper_fr          10000   39402 cubu      VCC    6.874 直線比 1.062  減/増 19%/36%  Ink   3.1%  長さ 1.035  外 0.0%  膨らみVCC 6.676
+  (29 秒)
+divvy_1                  1262   54399 straight  VCC   10.142 
+divvy_1                  1262   54399 ours      VCC   10.835 直線比 1.068  減/増 27%/54%  Ink   3.6%  長さ 1.565  外 1.9%  膨らみVCC 11.824
+divvy_1                  1262   54399 cubu      VCC   11.226 直線比 1.107  減/増 19%/50%  Ink  19.0%  長さ 1.060  外 0.0%  膨らみVCC 10.025
+  (35 秒)
+p2p_gnutella04_fr       10876   39994 straight  VCC   35.097 
+p2p_gnutella04_fr       10876   39994 ours      VCC   33.983 直線比 0.968  減/増 53%/37%  Ink   9.3%  長さ 1.195  外 0.0%  膨らみVCC 39.708
+p2p_gnutella04_fr       10876   39994 cubu      VCC   39.526 直線比 1.126  減/増 18%/73%  Ink  13.0%  長さ 1.084  外 0.0%  膨らみVCC 36.819
+  (32 秒)
+roman_empire_fr         22662   32927 straight  VCC    4.846 
+roman_empire_fr         22662   32927 ours      VCC    4.959 直線比 1.023  減/増 25%/29%  Ink  -9.2%  長さ 1.262  外 0.0%  膨らみVCC 6.124
+roman_empire_fr         22662   32927 cubu      VCC    4.999 直線比 1.031  減/増 8%/14%  Ink  -0.6%  長さ 1.011  外 0.0%  膨らみVCC 4.894
+  (26 秒)
+twitch_es_fr             4648   59382 straight  VCC   19.310 
+twitch_es_fr             4648   59382 ours      VCC   19.946 直線比 1.033  減/増 35%/50%  Ink   9.7%  長さ 1.326  外 0.0%  膨らみVCC 24.331
+twitch_es_fr             4648   59382 cubu      VCC   21.382 直線比 1.107  減/増 23%/60%  Ink  16.9%  長さ 1.066  外 0.0%  膨らみVCC 20.184
+  (39 秒)
+commute_10               3100   62065 straight  VCC   13.619 
+commute_10               3100   62065 ours      VCC   14.732 直線比 1.082  減/増 19%/50%  Ink -10.3%  長さ 1.364  外 12.9%  膨らみVCC 13.385
+commute_10               3100   62065 cubu      VCC   15.027 直線比 1.103  減/増 14%/39%  Ink  18.1%  長さ 1.050  外 0.0%  膨らみVCC 13.243
+  (39 秒)
+fb_company_fr           14113   52126 straight  VCC   21.660 
+fb_company_fr           14113   52126 ours      VCC   21.548 直線比 0.995  減/増 41%/41%  Ink   0.5%  長さ 1.208  外 0.0%  膨らみVCC 25.436
+fb_company_fr           14113   52126 cubu      VCC   23.380 直線比 1.079  減/増 24%/52%  Ink   3.8%  長さ 1.051  外 0.0%  膨らみVCC 22.483
+  (37 秒)
+pubmed_fr               19717   44324 straight  VCC   22.187 
+pubmed_fr               19717   44324 ours      VCC   21.838 直線比 0.984  減/増 45%/40%  Ink   3.4%  長さ 1.182  外 0.0%  膨らみVCC 25.894
+pubmed_fr               19717   44324 cubu      VCC   24.187 直線比 1.090  減/増 24%/57%  Ink   3.9%  長さ 1.057  外 0.0%  膨らみVCC 23.324
+  (33 秒)
+fb_public_figure_fr     11565   67038 straight  VCC   18.528 
+fb_public_figure_fr     11565   67038 ours      VCC   19.364 直線比 1.045  減/増 36%/48%  Ink   4.3%  長さ 1.417  外 0.0%  膨らみVCC 25.240
+fb_public_figure_fr     11565   67038 cubu      VCC   20.258 直線比 1.093  減/増 21%/53%  Ink   6.6%  長さ 1.050  外 0.0%  膨らみVCC 19.302
+  (48 秒)
+p2p_gnutella25_fr       22663   54693 straight  VCC   44.491 
+p2p_gnutella25_fr       22663   54693 ours      VCC   42.088 直線比 0.946  減/増 62%/29%  Ink   6.7%  長さ 1.146  外 0.0%  膨らみVCC 49.303
+p2p_gnutella25_fr       22663   54693 cubu      VCC   49.423 直線比 1.111  減/増 20%/72%  Ink   9.5%  長さ 1.085  外 0.0%  膨らみVCC 47.077
+  (46 秒)
+facebook_combined_fr     4039   88234 straight  VCC    7.903 
+facebook_combined_fr     4039   88234 ours      VCC    8.904 直線比 1.127  減/増 29%/46%  Ink   1.0%  長さ 1.741  外 0.0%  膨らみVCC 11.916
+facebook_combined_fr     4039   88234 cubu      VCC    8.464 直線比 1.071  減/増 16%/33%  Ink  19.5%  長さ 1.023  外 0.0%  膨らみVCC 8.065
+  (48 秒)
+fb_government_fr         7057   89429 straight  VCC   13.184 
+fb_government_fr         7057   89429 ours      VCC   13.601 直線比 1.032  減/増 34%/46%  Ink   5.5%  長さ 1.312  外 0.0%  膨らみVCC 16.916
+fb_government_fr         7057   89429 cubu      VCC   14.434 直線比 1.095  減/増 22%/50%  Ink   8.9%  長さ 1.049  外 0.0%  膨らみVCC 13.753
+  (54 秒)
+p2p_gnutella24_fr       26498   65359 straight  VCC   49.015 
+p2p_gnutella24_fr       26498   65359 ours      VCC   46.318 直線比 0.945  減/増 63%/29%  Ink   6.5%  長さ 1.144  外 0.0%  膨らみVCC 54.146
+p2p_gnutella24_fr       26498   65359 cubu      VCC   54.379 直線比 1.109  減/増 19%/74%  Ink   9.3%  長さ 1.084  外 0.0%  膨らみVCC 51.803
+  (55 秒)
+fb_athletes_fr          13866   86811 straight  VCC   22.170 
+fb_athletes_fr          13866   86811 ours      VCC   21.729 直線比 0.980  減/増 45%/39%  Ink   3.1%  長さ 1.189  外 0.0%  膨らみVCC 25.936
+fb_athletes_fr          13866   86811 cubu      VCC   24.419 直線比 1.101  減/増 22%/59%  Ink   6.9%  長さ 1.066  外 0.0%  膨らみVCC 23.428
+  (56 秒)
+coauthor_cs_fr          18333   81894 straight  VCC   20.079 
+coauthor_cs_fr          18333   81894 ours      VCC   19.665 直線比 0.979  減/増 44%/38%  Ink  -0.8%  長さ 1.175  外 0.0%  膨らみVCC 23.218
+coauthor_cs_fr          18333   81894 cubu      VCC   21.575 直線比 1.075  減/増 23%/50%  Ink   2.1%  長さ 1.043  外 0.0%  膨らみVCC 20.790
+  (54 秒)
+wiki_vote_fr             7066  100736 straight  VCC   19.019 
+wiki_vote_fr             7066  100736 ours      VCC   20.023 直線比 1.053  減/増 34%/53%  Ink  16.4%  長さ 1.425  外 0.0%  膨らみVCC 25.217
+wiki_vote_fr             7066  100736 cubu      VCC   21.022 直線比 1.105  減/増 22%/57%  Ink  20.6%  長さ 1.052  外 0.0%  膨らみVCC 19.700
+  (61 秒)
+twitch_fr_fr             6549  112666 straight  VCC   25.105 
+twitch_fr_fr             6549  112666 ours      VCC   25.144 直線比 1.002  減/増 42%/45%  Ink   4.7%  長さ 1.253  外 0.0%  膨らみVCC 29.986
+twitch_fr_fr             6549  112666 cubu      VCC   27.668 直線比 1.102  減/増 23%/62%  Ink  15.9%  長さ 1.064  外 0.0%  膨らみVCC 26.180
+  (70 秒)
+ca_condmat_fr           21363   91286 straight  VCC   26.578 
+ca_condmat_fr           21363   91286 ours      VCC   25.976 直線比 0.977  減/増 46%/38%  Ink  -1.0%  長さ 1.178  外 0.0%  膨らみVCC 30.574
+ca_condmat_fr           21363   91286 cubu      VCC   28.745 直線比 1.082  減/増 23%/56%  Ink   2.7%  長さ 1.052  外 0.0%  膨らみVCC 27.608
+  (63 秒)
+amazon_ratings_fr       24492   93050 straight  VCC    8.150 
+amazon_ratings_fr       24492   93050 ours      VCC    8.094 直線比 0.993  減/増 32%/30%  Ink  -5.8%  長さ 1.224  外 0.0%  膨らみVCC 9.787
+amazon_ratings_fr       24492   93050 cubu      VCC    8.382 直線比 1.028  減/増 6%/11%  Ink  -0.3%  長さ 1.009  外 0.0%  膨らみVCC 8.202
+  (68 秒)
+ca_hepph_fr             11204  117619 straight  VCC   14.395 
+ca_hepph_fr             11204  117619 ours      VCC   16.237 直線比 1.128  減/増 27%/54%  Ink   4.2%  長さ 1.585  外 0.0%  膨らみVCC 21.415
+ca_hepph_fr             11204  117619 cubu      VCC   15.443 直線比 1.073  減/増 21%/41%  Ink   6.7%  長さ 1.044  外 0.0%  膨らみVCC 14.897
+  (72 秒)
+deezer_europe_fr        28281   92752 straight  VCC   29.576 
+deezer_europe_fr        28281   92752 ours      VCC   29.090 直線比 0.984  減/増 46%/40%  Ink  -1.2%  長さ 1.197  外 0.0%  膨らみVCC 34.739
+deezer_europe_fr        28281   92752 cubu      VCC   30.764 直線比 1.040  減/増 19%/39%  Ink   0.8%  長さ 1.025  外 0.0%  膨らみVCC 30.130
+  (70 秒)
+p2p_gnutella30_fr       36646   88303 straight  VCC   55.680 
+p2p_gnutella30_fr       36646   88303 ours      VCC   52.727 直線比 0.947  減/増 64%/28%  Ink   4.5%  長さ 1.139  外 0.0%  膨らみVCC 61.281
+p2p_gnutella30_fr       36646   88303 cubu      VCC   61.819 直線比 1.110  減/増 19%/75%  Ink   8.7%  長さ 1.085  外 0.0%  膨らみVCC 58.854
+  (77 秒)
+twitch_de_fr             9498  153138 straight  VCC   31.560 
+twitch_de_fr             9498  153138 ours      VCC   31.166 直線比 0.988  減/増 46%/43%  Ink   3.6%  長さ 1.276  外 0.0%  膨らみVCC 37.835
+twitch_de_fr             9498  153138 cubu      VCC   34.944 直線比 1.107  減/増 21%/66%  Ink  14.8%  長さ 1.065  外 0.0%  膨らみVCC 32.704
+  (100 秒)
+deezer_ro_fr            41773  125826 straight  VCC   41.592 
+deezer_ro_fr            41773  125826 ours      VCC   39.465 直線比 0.949  減/増 58%/31%  Ink  -0.4%  長さ 1.131  外 0.0%  膨らみVCC 46.024
+deezer_ro_fr            41773  125826 cubu      VCC   43.986 直線比 1.058  減/増 24%/54%  Ink   1.4%  長さ 1.040  外 0.0%  膨らみVCC 42.743
+  (98 秒)
+crocodile_fr            11631  170773 straight  VCC   19.095 
+crocodile_fr            11631  170773 ours      VCC   20.365 直線比 1.067  減/増 36%/48%  Ink   2.0%  長さ 1.354  外 0.0%  膨らみVCC 25.979
+crocodile_fr            11631  170773 cubu      VCC   20.558 直線比 1.077  減/増 25%/51%  Ink  10.2%  長さ 1.050  外 0.0%  膨らみVCC 19.975
+  (110 秒)
+squirrel_fr              5201  198353 straight  VCC   16.501 
+squirrel_fr              5201  198353 ours      VCC   20.062 直線比 1.216  減/増 28%/59%  Ink   4.6%  長さ 1.770  外 0.0%  膨らみVCC 26.782
+squirrel_fr              5201  198353 cubu      VCC   17.420 直線比 1.056  減/増 27%/45%  Ink  13.0%  長さ 1.035  外 0.0%  膨らみVCC 16.992
+  (102 秒)
+ca_astroph_fr           17903  196972 straight  VCC   24.778 
+ca_astroph_fr           17903  196972 ours      VCC   24.644 直線比 0.995  減/増 42%/43%  Ink  -1.2%  長さ 1.241  外 0.0%  膨らみVCC 29.564
+ca_astroph_fr           17903  196972 cubu      VCC   26.552 直線比 1.072  減/増 22%/49%  Ink   3.4%  長さ 1.042  外 0.0%  膨らみVCC 25.440
+  (116 秒)
+questions_fr            48921  153540 straight  VCC   55.921 
+questions_fr            48921  153540 ours      VCC   53.631 直線比 0.959  減/増 59%/33%  Ink   0.1%  長さ 1.218  外 0.0%  膨らみVCC 64.509
+questions_fr            48921  153540 cubu      VCC   59.881 直線比 1.071  減/増 26%/63%  Ink   4.2%  長さ 1.055  外 0.0%  膨らみVCC 57.371
+  (122 秒)
+email_enron_fr          33696  180811 straight  VCC   32.189 
+email_enron_fr          33696  180811 ours      VCC   31.579 直線比 0.981  減/増 47%/40%  Ink  -0.7%  長さ 1.232  外 0.0%  膨らみVCC 38.328
+email_enron_fr          33696  180811 cubu      VCC   34.112 直線比 1.060  減/増 22%/49%  Ink   0.0%  長さ 1.045  外 0.0%  膨らみVCC 33.185
+  (120 秒)
+wikics_fr               11311  215554 straight  VCC   19.205 
+wikics_fr               11311  215554 ours      VCC   19.109 直線比 0.995  減/増 40%/43%  Ink   3.0%  長さ 1.284  外 0.0%  膨らみVCC 24.022
+wikics_fr               11311  215554 cubu      VCC   20.895 直線比 1.088  減/増 22%/53%  Ink   1.4%  長さ 1.078  外 0.0%  膨らみVCC 20.466
+  (122 秒)
+p2p_gnutella31_fr       62561  147878 straight  VCC   73.303 
+p2p_gnutella31_fr       62561  147878 ours      VCC   68.266 直線比 0.931  減/増 73%/21%  Ink   1.3%  長さ 1.120  外 0.0%  膨らみVCC 79.510
+p2p_gnutella31_fr       62561  147878 cubu      VCC   81.750 直線比 1.115  減/増 17%/78%  Ink   6.5%  長さ 1.085  外 0.0%  膨らみVCC 77.443
+  (132 秒)
+fb_new_sites_fr         27917  205964 straight  VCC   33.364 
+fb_new_sites_fr         27917  205964 ours      VCC   32.633 直線比 0.978  減/増 48%/39%  Ink  -0.9%  長さ 1.202  外 0.0%  膨らみVCC 39.185
+fb_new_sites_fr         27917  205964 cubu      VCC   35.932 直線比 1.077  減/増 23%/56%  Ink   2.5%  長さ 1.046  外 0.0%  膨らみVCC 34.551
+  (134 秒)
+amazon_computers_fr     13381  245778 straight  VCC   20.947 
+amazon_computers_fr     13381  245778 ours      VCC   21.414 直線比 1.022  減/増 38%/46%  Ink   0.8%  長さ 1.281  外 0.0%  膨らみVCC 26.272
+amazon_computers_fr     13381  245778 cubu      VCC   22.979 直線比 1.097  減/増 23%/55%  Ink   7.8%  長さ 1.054  外 0.0%  膨らみVCC 21.973
+  (141 秒)
+deezer_hu_fr            47538  222887 straight  VCC   51.139 
+deezer_hu_fr            47538  222887 ours      VCC   48.078 直線比 0.940  減/増 63%/28%  Ink  -0.3%  長さ 1.114  外 0.0%  膨らみVCC 55.690
+deezer_hu_fr            47538  222887 cubu      VCC   57.233 直線比 1.119  減/増 18%/73%  Ink   5.0%  長さ 1.082  外 0.0%  膨らみVCC 54.288
+  (173 秒)
+coauthor_physics_fr     34493  247962 straight  VCC   32.271 
+coauthor_physics_fr     34493  247962 ours      VCC   31.617 直線比 0.980  減/増 48%/39%  Ink  -0.5%  長さ 1.180  外 0.0%  膨らみVCC 37.444
+coauthor_physics_fr     34493  247962 cubu      VCC   34.827 直線比 1.079  減/増 23%/56%  Ink   2.5%  長さ 1.050  外 0.0%  膨らみVCC 33.615
+  (166 秒)
+github_fr               37700  289003 straight  VCC   51.297 
+github_fr               37700  289003 ours      VCC   48.971 直線比 0.955  減/増 58%/34%  Ink   0.6%  長さ 1.187  外 0.0%  膨らみVCC 59.143
+github_fr               37700  289003 cubu      VCC   56.028 直線比 1.092  減/増 23%/67%  Ink   7.1%  長さ 1.064  外 0.0%  膨らみVCC 53.799
+  (213 秒)
+cit_hepth_fr            27400  352021 straight  VCC   28.124 
+cit_hepth_fr            27400  352021 ours      VCC   27.636 直線比 0.983  減/増 45%/41%  Ink  -0.5%  長さ 1.216  外 0.0%  膨らみVCC 33.360
+cit_hepth_fr            27400  352021 cubu      VCC   30.673 直線比 1.091  減/増 23%/57%  Ink   4.2%  長さ 1.056  外 0.0%  膨らみVCC 29.387
+  (220 秒)
+cit_hepph_fr            34401  420784 straight  VCC   26.254 
+cit_hepph_fr            34401  420784 ours      VCC   25.546 直線比 0.973  減/増 47%/39%  Ink  -0.4%  長さ 1.175  外 0.0%  膨らみVCC 30.417
+cit_hepph_fr            34401  420784 cubu      VCC   28.763 直線比 1.096  減/増 22%/57%  Ink   3.9%  長さ 1.055  外 0.0%  膨らみVCC 27.514
+  (264 秒)
+soc_epinions1_fr        75877  405739 straight  VCC   56.609 
+soc_epinions1_fr        75877  405739 ours      VCC   55.703 直線比 0.984  減/増 51%/41%  Ink  -0.3%  長さ 1.280  外 0.0%  膨らみVCC 68.575
+soc_epinions1_fr        75877  405739 cubu      VCC   58.084 直線比 1.026  減/増 11%/25%  Ink  -0.5%  長さ 1.022  外 0.0%  膨らみVCC 57.083
+  (326 秒)
+tolokers_fr             11758  519000 straight  VCC   24.952 
+tolokers_fr             11758  519000 ours      VCC   26.252 直線比 1.052  減/増 39%/50%  Ink   1.4%  長さ 1.508  外 0.0%  膨らみVCC 34.896
+tolokers_fr             11758  519000 cubu      VCC   27.254 直線比 1.092  減/増 24%/54%  Ink  13.9%  長さ 1.044  外 0.0%  膨らみVCC 25.899
+  (294 秒)
+soc_slashdot0811_fr     77360  469180 straight  VCC   73.719 
+soc_slashdot0811_fr     77360  469180 ours      VCC   70.747 直線比 0.960  減/増 61%/33%  Ink  -0.4%  長さ 1.227  外 0.0%  膨らみVCC 84.750
+soc_slashdot0811_fr     77360  469180 cubu      VCC   78.312 直線比 1.062  減/増 24%/61%  Ink   4.4%  長さ 1.050  外 0.0%  膨らみVCC 75.298
+  (398 秒)
+deezer_hr_fr            54573  498202 straight  VCC   45.452 
+deezer_hr_fr            54573  498202 ours      VCC   42.792 直線比 0.941  減/増 60%/30%  Ink  -0.2%  長さ 1.138  外 0.0%  膨らみVCC 50.758
+deezer_hr_fr            54573  498202 cubu      VCC   50.460 直線比 1.110  減/増 21%/66%  Ink   5.7%  長さ 1.070  外 0.0%  膨らみVCC 48.016
+  (349 秒)
+fb_artist_fr            50515  819090 straight  VCC   43.826 
+fb_artist_fr            50515  819090 ours      VCC   41.831 直線比 0.954  減/増 56%/34%  Ink  -0.3%  長さ 1.185  外 0.0%  膨らみVCC 50.787
+fb_artist_fr            50515  819090 cubu      VCC   47.948 直線比 1.094  減/増 22%/62%  Ink   6.1%  長さ 1.059  外 0.0%  膨らみVCC 45.909
+  (559 秒)
+commute_5                3100   76186 straight  VCC   14.589 
+commute_5                3100   76186 ours      VCC   15.912 直線比 1.091  減/増 19%/53%  Ink  -9.9%  長さ 1.380  外 12.6%  膨らみVCC 14.441
+commute_5                3100   76186 cubu      VCC   16.245 直線比 1.114  減/増 15%/42%  Ink  17.6%  長さ 1.054  外 0.0%  膨らみVCC 14.203
+  (37 秒)
+gowalla_us_northeast_fine   1601    6915 straight  VCC   18.785 
+gowalla_us_northeast_fine   1601    6915 ours      VCC   15.005 直線比 0.799  減/増 51%/24%  Ink   6.1%  長さ 1.272  外 0.1%  膨らみVCC 16.964
+gowalla_us_northeast_fine   1601    6915 cubu      VCC   20.907 直線比 1.113  減/増 20%/45%  Ink  50.8%  長さ 1.038  外 0.0%  膨らみVCC 16.762
+  (10 秒)

@@ -18,7 +18,13 @@ LOG = ROOT / "results" / "explore_eval" / "strong"
 SETS = {"23": [("m64_rect", 64.0, 0.2, 1.0), ("m64_full", 64.0, 0.2, 1e6), ("m128_full", 128.0, 0.2, 1e6), ("m256_full", 256.0, 0.2, 1e6)],
         "24": [("m64_rect", 64.0, 0.2, 1.0)] + [(f"m{m}_R{r:g}_full", float(m), r, 1e6) for r in (0.5, 1.0, 2.0) for m in (64, 256, 1024)],
         # reports/26: 伊藤が選んだデータで、長方形のまま m と R を論文の値の前後で振る
-        "26": [(f"m{m}_R{r:g}_rect", float(m), r, 1.0) for r in (0.1, 0.2, 0.4) for m in (16, 32, 64, 128)]}
+        "26": [(f"m{m}_R{r:g}_rect", float(m), r, 1.0) for r in (0.1, 0.2, 0.4) for m in (16, 32, 64, 128)],
+        # reports/29: 27・28 で CUBu との差が大きかったデータで、26 で良かった向き（m を下げ R を上げる）の先まで振る
+        "29": [(f"m{m}_R{r:g}_rect", float(m), r, 1.0) for r in (0.2, 0.4, 0.8) for m in (4, 8, 16, 32, 64)],
+        # reports/29 の 2 回目: 1 回目で最も良かった m4_R0.8 が端だったので、さらに先まで
+        "29b": [(f"m{m:g}_R{r:g}_rect", float(m), r, 1.0) for r in (0.8, 1.6, 3.2) for m in (0.5, 1, 2, 4)],
+        # reports/29 の 3 回目: 選んだ m1_R1.6 を 27・28 の全データと airlines で論文の値と比べる
+        "29c": [("m1_R1.6_rect", 1.0, 1.6, 1.0)]}
 SET = "23"
 if "--set" in sys.argv:
     i = sys.argv.index("--set"); SET = sys.argv[i + 1]; del sys.argv[i:i + 2]
@@ -101,7 +107,7 @@ def table(names):
             e = r[v]
             t = f"{json.load(open(LOG / f'{name}.{v}.json'))['total_ms'] / 1e3:.1f}" if v != "cubu" else ""
             o.append(f"| | {v} | {e['vcc']:.3f}（{e['ratio']:.3f}） | {e['bulge_vcc']:.3f} | {e['ink_reduction']:.1%} | {e['distortion']:.3f} | {e['outside']:.1%} | {t} |")
-    (ROOT / "reports" / ("23_strong_full_tables.md" if SET == "23" else {"24": "24_strong_range_tables.md", "26": "26_picked_params_tables.md"}[SET])).write_text("\n".join(o) + "\n", encoding="utf-8")
+    (ROOT / "reports" / ("23_strong_full_tables.md" if SET == "23" else {"24": "24_strong_range_tables.md", "26": "26_picked_params_tables.md", "29": "29_best_tuning_tables.md", "29b": "29_best_tuning_tables_b.md", "29c": "29_best_tuning_tables_c.md"}[SET])).write_text("\n".join(o) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -31,3 +31,4 @@
 | 26 | [26_picked_params.md](26_picked_params.md) | データの候補を番号つきの一覧（図 25_gallery_*）にし、伊藤が選んだ 8 個の傾向を調べ、そのデータで m と R を振った（R が輪の大きさを決める） | （official-baselines の PR） |
 | 27 | [27_more_large.md](27_more_large.md) | 26 で選ばれたものに近い大きめのデータ 53 個（チェックイン、自転車シェア、通勤、SNAP・GEMSEC のグラフ）を束ね、番号つきの一覧（図 27_gallery_*）にした | （official-baselines の PR） |
 | 28 | [28_more_large2.md](28_more_large2.md) | さらに 50 個（既に作ったグラフを Fruchterman–Reingold で置き直したもの、SNAP のグラフ、チェックインの細かいマスなど）を束ね、番号つきの一覧（図 28_gallery_*）にした | （official-baselines の PR） |
+| 29 | [29_best_tuning.md](29_best_tuning.md) | 27・28 の 103 個で CUBu との差が大きかったデータで m と R を振り、m = 1d, R = 1.6d を全データで比べた（VCC は全部で下がるが、空いた場所のあるデータでは曲線が外へ逃げる） | （official-baselines の PR） |
