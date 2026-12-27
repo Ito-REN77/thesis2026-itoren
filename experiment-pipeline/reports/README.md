@@ -34,3 +34,4 @@
 | 29 | [29_best_tuning.md](29_best_tuning.md) | 27・28 の 103 個で CUBu との差が大きかったデータで m と R を振り、m = 1d, R = 1.6d を全データで比べた（VCC は全部で下がるが、空いた場所のあるデータでは曲線が外へ逃げる） | （official-baselines の PR） |
 | 30 | [30_trend_new_data.md](30_trend_new_data.md) | 104 個の特徴量と結果の関係（エッジがノードの間隔より長いほど良い）から、合うデータ 28 個（チェックインの密な地域、FlyWire）を作って試した。論文の値でも 28 個すべてで CUBu より VCC が低い | （official-baselines の PR） |
 | 31 | [31_more_checkins.md](31_more_checkins.md) | 30 の傾向に合うデータをさらに 50 個（チェックインの都市・地域・全体、FlyWire の別の向き）。論文の値で 47 個が CUBu より VCC が低い。広い範囲を細かく分けたものが良い | （official-baselines の PR） |
+| 32 | [32_lbsn.md](32_lbsn.md) | 182 個の上位（チェックインの友人関係と FlyWire）を分析し、新しく入手した Foursquare と Weeplaces から似たデータ 50 個を作って試した。論文の値で 50 個すべてが CUBu より VCC が低く、米国北東部が最も良い | （official-baselines の PR） |
