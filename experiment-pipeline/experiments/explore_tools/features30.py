@@ -34,9 +34,9 @@ def features(path):
 def result(n):
     """論文の値と m1_R1.6 の、直線に対する VCC の比、CUBu に対する比、凸包の外。
     30 で足したデータは strong/<name>.s30.eval.json、それ以外は 29 の評価から読む。"""
-    f30 = E / "strong" / f"{n}.s30.eval.json"
-    if f30.exists():
-        r = json.load(open(f30)); p = r["m64_R0.2_rect"]
+    f30 = [E / "strong" / f"{n}.s{t}.eval.json" for t in ("30", "31") if (E / "strong" / f"{n}.s{t}.eval.json").exists()]
+    if f30:
+        r = json.load(open(f30[0])); p = r["m64_R0.2_rect"]
     else:
         r = json.load(open(E / "strong" / f"{n}.s29c.eval.json"))
         p = json.load(open(E / "strong" / "airlines.eval.json"))["m64_rect"] if n == "airlines" else json.load(open(E / "large" / f"{n}.eval.json"))["ours"]
@@ -46,23 +46,26 @@ def result(n):
 
 if __name__ == "__main__":
     NEW = "--new" in sys.argv            # 30 で足したデータ。相関は取らず、29 の 104 個から作った目安と並べる
+    TAG = "30"                           # --tag 31 で reports/31_new_data_features.md に書く
+    if "--tag" in sys.argv:
+        i = sys.argv.index("--tag"); TAG = sys.argv[i + 1]; del sys.argv[i:i + 2]
     names = [a for a in sys.argv[1:] if a != "--new"]
     if NEW:
         rows = {n: {**features(B / f"{n}.json"), **result(n)} for n in names}
         F = ["mid_med", "mid_far", "len_med", "len_p90", "deg", "fill"]; R = ["paper_cubu", "paper_str", "new_str", "new_out", "new_ink"]
-        o = ["# 30 で足したデータの特徴量と結果（experiments/explore_tools/features30.py --new が作る）", "",
+        o = [f"# {TAG} で足したデータの特徴量と結果（experiments/explore_tools/features30.py --new --tag {TAG} が作る）", "",
              "paper は論文の値（m = 64d, R = 0.2d）、new は m = 1d, R = 1.6d。比はそれぞれ CUBu・直線に対するもの。", ""]
         import statistics as st
         old = [r["paper_cubu"] for r in json.load(open(E / "features30.json")).values()]       # 29 までの 104 個
         pc = [r["paper_cubu"] for r in rows.values()]
-        o += [f"- paper_cubu の中央値: 29 までの {len(old)} 個 {st.median(old):.3f}、30 の {len(pc)} 個 {st.median(pc):.3f}",
-              f"- paper_cubu が 1 未満（論文の値で CUBu より VCC が低い）: 30 の {sum(x < 1 for x in pc)} / {len(pc)} 個（最大 {max(pc):.3f}）",
+        o += [f"- paper_cubu の中央値: 29 までの {len(old)} 個 {st.median(old):.3f}、{TAG} の {len(pc)} 個 {st.median(pc):.3f}",
+              f"- paper_cubu が 1 未満（論文の値で CUBu より VCC が低い）: {TAG} の {sum(x < 1 for x in pc)} / {len(pc)} 個（最大 {max(pc):.3f}）",
               f"- new_str が paper_str より低い: {sum(r['new_str'] < r['paper_str'] for r in rows.values())} / {len(pc)} 個",
               f"- new_out が 3% を超える: {sum(r['new_out'] > .03 for r in rows.values())} / {len(pc)} 個", "",
               "| データ | N | E | " + " | ".join(F) + " | " + " | ".join(R) + " |", "|---|--:|--:|" + "--:|" * (len(F) + len(R))]
         for n, r in sorted(rows.items(), key=lambda kv: kv[1]["paper_cubu"]):
             o.append(f"| {n} | {r['N']} | {r['E']} | " + " | ".join(f"{r[k]:.2f}" for k in F) + " | " + " | ".join(f"{r[k]:.3f}" for k in R) + " |")
-        (ROOT / "reports" / "30_new_data_features.md").write_text("\n".join(o) + "\n", encoding="utf-8")
+        (ROOT / "reports" / f"{TAG}_new_data_features.md").write_text("\n".join(o) + "\n", encoding="utf-8")
         print("\n".join(o)); sys.exit()
     rows = {}
     for n in names:

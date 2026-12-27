@@ -1,0 +1,250 @@
+gowalla_nyc_city          368    1541 straight  VCC    7.723 
+gowalla_nyc_city          368    1541 m64_R0.2_rect VCC    8.441 直線比 1.093  減/増 27%/47%  Ink  19.6%  長さ 1.712  外 0.0%  膨らみVCC 9.762
+gowalla_nyc_city          368    1541 m1_R1.6_rect VCC    6.973 直線比 0.903  減/増 42%/20%  Ink   9.3%  長さ 1.193  外 0.0%  膨らみVCC 8.057
+gowalla_nyc_city          368    1541 cubu      VCC    8.831 直線比 1.144  減/増 14%/48%  Ink  51.8%  長さ 1.038  外 0.0%  膨らみVCC 7.761
+  (2 秒)
+gowalla_bay_area_city     745    5471 straight  VCC   16.514 
+gowalla_bay_area_city     745    5471 m64_R0.2_rect VCC   14.086 直線比 0.853  減/増 57%/26%  Ink  13.9%  長さ 1.269  外 0.0%  膨らみVCC 17.013
+gowalla_bay_area_city     745    5471 m1_R1.6_rect VCC   11.893 直線比 0.720  減/増 69%/11%  Ink  -2.7%  長さ 1.153  外 1.6%  膨らみVCC 17.579
+gowalla_bay_area_city     745    5471 cubu      VCC   17.723 直線比 1.073  減/増 30%/47%  Ink  45.9%  長さ 1.063  外 0.0%  膨らみVCC 19.135
+  (4 秒)
+gowalla_la_city           755    2433 straight  VCC   13.436 
+gowalla_la_city           755    2433 m64_R0.2_rect VCC   12.507 直線比 0.931  減/増 48%/30%  Ink  25.9%  長さ 1.276  外 0.4%  膨らみVCC 15.613
+gowalla_la_city           755    2433 m1_R1.6_rect VCC   10.912 直線比 0.812  減/増 61%/15%  Ink   2.2%  長さ 1.166  外 7.7%  膨らみVCC 15.324
+gowalla_la_city           755    2433 cubu      VCC   14.325 直線比 1.066  減/増 25%/51%  Ink  46.9%  長さ 1.066  外 0.0%  膨らみVCC 14.616
+  (3 秒)
+gowalla_chicago_city      273     610 straight  VCC    9.152 
+gowalla_chicago_city      273     610 m64_R0.2_rect VCC    8.948 直線比 0.978  減/増 38%/31%  Ink  17.6%  長さ 1.425  外 15.4%  膨らみVCC 10.139
+gowalla_chicago_city      273     610 m1_R1.6_rect VCC    7.561 直線比 0.826  減/増 52%/14%  Ink   4.4%  長さ 1.209  外 21.0%  膨らみVCC 9.751
+gowalla_chicago_city      273     610 cubu      VCC    9.802 直線比 1.071  減/増 22%/42%  Ink  47.5%  長さ 1.049  外 0.0%  膨らみVCC 9.485
+  (2 秒)
+gowalla_boston_city       167     380 straight  VCC    6.479 
+gowalla_boston_city       167     380 m64_R0.2_rect VCC    6.482 直線比 1.000  減/増 33%/35%  Ink   6.6%  長さ 1.492  外 0.3%  膨らみVCC 7.287
+gowalla_boston_city       167     380 m1_R1.6_rect VCC    5.542 直線比 0.855  減/増 44%/15%  Ink  -6.7%  長さ 1.176  外 0.6%  膨らみVCC 6.532
+gowalla_boston_city       167     380 cubu      VCC    6.792 直線比 1.048  減/増 19%/35%  Ink  41.3%  長さ 1.037  外 0.0%  膨らみVCC 6.303
+  (1 秒)
+gowalla_dc_city           252     792 straight  VCC    8.352 
+gowalla_dc_city           252     792 m64_R0.2_rect VCC    8.025 直線比 0.961  減/増 41%/33%  Ink  20.7%  長さ 1.345  外 0.3%  膨らみVCC 9.299
+gowalla_dc_city           252     792 m1_R1.6_rect VCC    6.883 直線比 0.824  減/増 56%/12%  Ink   2.5%  長さ 1.133  外 0.7%  膨らみVCC 8.590
+gowalla_dc_city           252     792 cubu      VCC    9.582 直線比 1.147  減/増 16%/56%  Ink  50.4%  長さ 1.057  外 0.0%  膨らみVCC 8.307
+  (2 秒)
+gowalla_stockholm_city    905    9048 straight  VCC   12.764 
+gowalla_stockholm_city    905    9048 m64_R0.2_rect VCC   13.706 直線比 1.074  減/増 29%/52%  Ink  27.1%  長さ 1.336  外 0.0%  膨らみVCC 14.499
+gowalla_stockholm_city    905    9048 m1_R1.6_rect VCC   11.495 直線比 0.901  減/増 47%/25%  Ink   8.4%  長さ 1.113  外 0.1%  膨らみVCC 13.009
+gowalla_stockholm_city    905    9048 cubu      VCC   14.371 直線比 1.126  減/増 15%/59%  Ink  45.1%  長さ 1.062  外 0.0%  膨らみVCC 12.694
+  (8 秒)
+gowalla_london_city       365    1127 straight  VCC    8.857 
+gowalla_london_city       365    1127 m64_R0.2_rect VCC    9.920 直線比 1.120  減/増 28%/47%  Ink  21.0%  長さ 1.468  外 0.1%  膨らみVCC 9.760
+gowalla_london_city       365    1127 m1_R1.6_rect VCC    7.807 直線比 0.881  減/増 44%/20%  Ink  10.3%  長さ 1.135  外 0.2%  膨らみVCC 8.658
+gowalla_london_city       365    1127 cubu      VCC    9.630 直線比 1.087  減/増 19%/44%  Ink  48.3%  長さ 1.045  外 0.0%  膨らみVCC 8.593
+  (2 秒)
+gowalla_austin_city       557    6127 straight  VCC   12.780 
+gowalla_austin_city       557    6127 m64_R0.2_rect VCC   12.803 直線比 1.002  減/増 35%/49%  Ink  26.1%  長さ 1.424  外 0.0%  膨らみVCC 14.166
+gowalla_austin_city       557    6127 m1_R1.6_rect VCC   10.905 直線比 0.853  減/増 51%/23%  Ink  -9.3%  長さ 1.221  外 0.4%  膨らみVCC 13.613
+gowalla_austin_city       557    6127 cubu      VCC   13.929 直線比 1.090  減/増 23%/52%  Ink  43.9%  長さ 1.070  外 0.0%  膨らみVCC 13.162
+  (4 秒)
+gowalla_dallas_city      1005    5431 straight  VCC   14.940 
+gowalla_dallas_city      1005    5431 m64_R0.2_rect VCC   14.367 直線比 0.962  減/増 45%/35%  Ink  28.3%  長さ 1.312  外 0.1%  膨らみVCC 17.483
+gowalla_dallas_city      1005    5431 m1_R1.6_rect VCC   12.734 直線比 0.852  減/増 62%/16%  Ink   9.8%  長さ 1.156  外 1.1%  膨らみVCC 16.141
+gowalla_dallas_city      1005    5431 cubu      VCC   16.514 直線比 1.105  減/増 21%/57%  Ink  39.7%  長さ 1.066  外 0.0%  膨らみVCC 15.245
+  (4 秒)
+gowalla_houston_city      331     991 straight  VCC    9.233 
+gowalla_houston_city      331     991 m64_R0.2_rect VCC    8.587 直線比 0.930  減/増 46%/30%  Ink  26.0%  長さ 1.394  外 0.2%  膨らみVCC 10.322
+gowalla_houston_city      331     991 m1_R1.6_rect VCC    7.636 直線比 0.827  減/増 57%/14%  Ink  13.9%  長さ 1.164  外 0.8%  膨らみVCC 9.296
+gowalla_houston_city      331     991 cubu      VCC   10.386 直線比 1.125  減/増 17%/54%  Ink  53.9%  長さ 1.052  外 0.0%  膨らみVCC 8.873
+  (2 秒)
+gowalla_seattle_city      245     734 straight  VCC    7.890 
+gowalla_seattle_city      245     734 m64_R0.2_rect VCC    7.960 直線比 1.009  減/増 36%/36%  Ink  19.8%  長さ 1.379  外 0.3%  膨らみVCC 8.932
+gowalla_seattle_city      245     734 m1_R1.6_rect VCC    6.971 直線比 0.884  減/増 46%/19%  Ink  -2.9%  長さ 1.156  外 5.0%  膨らみVCC 8.376
+gowalla_seattle_city      245     734 cubu      VCC    8.441 直線比 1.070  減/増 22%/43%  Ink  45.3%  長さ 1.050  外 0.0%  膨らみVCC 8.082
+  (2 秒)
+gowalla_new_england       387     999 straight  VCC    6.891 
+gowalla_new_england       387     999 m64_R0.2_rect VCC    6.620 直線比 0.961  減/増 36%/29%  Ink   5.8%  長さ 1.409  外 1.5%  膨らみVCC 7.578
+gowalla_new_england       387     999 m1_R1.6_rect VCC    5.667 直線比 0.822  減/増 48%/11%  Ink  -6.4%  長さ 1.106  外 3.0%  膨らみVCC 6.929
+gowalla_new_england       387     999 cubu      VCC    7.473 直線比 1.085  減/増 16%/34%  Ink  46.3%  長さ 1.034  外 0.0%  膨らみVCC 6.796
+  (2 秒)
+gowalla_mid_atlantic      921    3746 straight  VCC   14.536 
+gowalla_mid_atlantic      921    3746 m64_R0.2_rect VCC   12.048 直線比 0.829  減/増 45%/29%  Ink  13.6%  長さ 1.316  外 0.7%  膨らみVCC 13.100
+gowalla_mid_atlantic      921    3746 m1_R1.6_rect VCC   10.227 直線比 0.704  減/増 57%/10%  Ink   7.6%  長さ 1.114  外 3.3%  膨らみVCC 12.434
+gowalla_mid_atlantic      921    3746 cubu      VCC   15.697 直線比 1.080  減/増 23%/40%  Ink  50.3%  長さ 1.040  外 0.0%  膨らみVCC 12.981
+  (3 秒)
+gowalla_upper_midwest     503    1422 straight  VCC    7.562 
+gowalla_upper_midwest     503    1422 m64_R0.2_rect VCC    7.181 直線比 0.950  減/増 36%/27%  Ink   3.9%  長さ 1.331  外 0.1%  膨らみVCC 8.087
+gowalla_upper_midwest     503    1422 m1_R1.6_rect VCC    6.415 直線比 0.848  減/増 41%/13%  Ink  -1.6%  長さ 1.106  外 0.1%  膨らみVCC 7.574
+gowalla_upper_midwest     503    1422 cubu      VCC    8.191 直線比 1.083  減/増 15%/31%  Ink  50.9%  長さ 1.026  外 0.0%  膨らみVCC 7.489
+  (2 秒)
+gowalla_pacific_nw        344    1275 straight  VCC    7.202 
+gowalla_pacific_nw        344    1275 m64_R0.2_rect VCC    6.878 直線比 0.955  減/増 34%/29%  Ink   1.5%  長さ 1.327  外 0.0%  膨らみVCC 7.191
+gowalla_pacific_nw        344    1275 m1_R1.6_rect VCC    6.039 直線比 0.839  減/増 41%/14%  Ink  -8.9%  長さ 1.096  外 0.0%  膨らみVCC 6.794
+gowalla_pacific_nw        344    1275 cubu      VCC    7.711 直線比 1.071  減/増 18%/31%  Ink  55.7%  長さ 1.023  外 0.0%  膨らみVCC 6.910
+  (2 秒)
+gowalla_colorado          113     331 straight  VCC    5.589 
+gowalla_colorado          113     331 m64_R0.2_rect VCC    4.876 直線比 0.872  減/増 45%/19%  Ink   9.5%  長さ 1.326  外 0.4%  膨らみVCC 5.245
+gowalla_colorado          113     331 m1_R1.6_rect VCC    4.320 直線比 0.773  減/増 48%/11%  Ink -14.6%  長さ 1.135  外 5.7%  膨らみVCC 5.239
+gowalla_colorado          113     331 cubu      VCC    6.387 直線比 1.143  減/増 15%/39%  Ink  50.3%  長さ 1.031  外 0.0%  膨らみVCC 5.483
+  (1 秒)
+gowalla_arizona           125     702 straight  VCC    5.021 
+gowalla_arizona           125     702 m64_R0.2_rect VCC    5.346 直線比 1.065  減/増 23%/40%  Ink  16.2%  長さ 1.419  外 0.4%  膨らみVCC 5.459
+gowalla_arizona           125     702 m1_R1.6_rect VCC    4.306 直線比 0.858  減/増 37%/15%  Ink -13.7%  長さ 1.131  外 1.4%  膨らみVCC 4.907
+gowalla_arizona           125     702 cubu      VCC    5.339 直線比 1.063  減/増 16%/30%  Ink  59.5%  長さ 1.023  外 0.0%  膨らみVCC 4.906
+  (2 秒)
+gowalla_carolinas         488    1820 straight  VCC    7.693 
+gowalla_carolinas         488    1820 m64_R0.2_rect VCC    6.854 直線比 0.891  減/増 39%/23%  Ink   7.0%  長さ 1.400  外 2.2%  膨らみVCC 8.699
+gowalla_carolinas         488    1820 m1_R1.6_rect VCC    6.045 直線比 0.786  減/増 46%/11%  Ink   3.4%  長さ 1.117  外 2.3%  膨らみVCC 8.632
+gowalla_carolinas         488    1820 cubu      VCC    8.142 直線比 1.058  減/増 21%/32%  Ink  55.5%  長さ 1.033  外 0.0%  膨らみVCC 8.145
+  (2 秒)
+gowalla_georgia           302    1082 straight  VCC    6.229 
+gowalla_georgia           302    1082 m64_R0.2_rect VCC    6.332 直線比 1.016  減/増 30%/34%  Ink  12.1%  長さ 1.468  外 0.8%  膨らみVCC 7.435
+gowalla_georgia           302    1082 m1_R1.6_rect VCC    5.410 直線比 0.869  減/増 38%/16%  Ink   5.8%  長さ 1.121  外 0.7%  膨らみVCC 6.695
+gowalla_georgia           302    1082 cubu      VCC    6.532 直線比 1.049  減/増 20%/30%  Ink  53.0%  長さ 1.032  外 0.0%  膨らみVCC 6.305
+  (2 秒)
+gowalla_ohio_valley       627    1786 straight  VCC    7.219 
+gowalla_ohio_valley       627    1786 m64_R0.2_rect VCC    6.982 直線比 0.967  減/増 33%/30%  Ink   8.4%  長さ 1.373  外 1.7%  膨らみVCC 7.842
+gowalla_ohio_valley       627    1786 m1_R1.6_rect VCC    6.029 直線比 0.835  減/増 41%/13%  Ink   1.9%  長さ 1.112  外 4.7%  膨らみVCC 7.184
+gowalla_ohio_valley       627    1786 cubu      VCC    7.742 直線比 1.072  減/増 17%/31%  Ink  51.3%  長さ 1.031  外 0.0%  膨らみVCC 7.170
+  (3 秒)
+gowalla_denmark           307    1668 straight  VCC    9.509 
+gowalla_denmark           307    1668 m64_R0.2_rect VCC    8.470 直線比 0.891  減/増 39%/30%  Ink   8.9%  長さ 1.356  外 7.2%  膨らみVCC 8.579
+gowalla_denmark           307    1668 m1_R1.6_rect VCC    7.192 直線比 0.756  減/増 46%/12%  Ink -10.2%  長さ 1.112  外 13.7%  膨らみVCC 8.399
+gowalla_denmark           307    1668 cubu      VCC   10.544 直線比 1.109  減/増 16%/38%  Ink  55.2%  長さ 1.037  外 0.0%  膨らみVCC 8.917
+  (2 秒)
+gowalla_nordics          2344   19702 straight  VCC   22.471 
+gowalla_nordics          2344   19702 m64_R0.2_rect VCC   20.761 直線比 0.924  減/増 51%/28%  Ink   0.9%  長さ 1.183  外 0.0%  膨らみVCC 21.980
+gowalla_nordics          2344   19702 m1_R1.6_rect VCC   18.117 直線比 0.806  減/増 67%/11%  Ink   2.8%  長さ 1.072  外 0.2%  膨らみVCC 21.712
+gowalla_nordics          2344   19702 cubu      VCC   23.453 直線比 1.044  減/増 29%/40%  Ink  45.4%  長さ 1.047  外 0.0%  膨らみVCC 21.594
+  (14 秒)
+gowalla_austria_swiss     666    2885 straight  VCC    9.982 
+gowalla_austria_swiss     666    2885 m64_R0.2_rect VCC    9.296 直線比 0.931  減/増 42%/27%  Ink  16.1%  長さ 1.343  外 0.7%  膨らみVCC 10.370
+gowalla_austria_swiss     666    2885 m1_R1.6_rect VCC    7.850 直線比 0.786  減/増 55%/11%  Ink  11.1%  長さ 1.105  外 3.8%  膨らみVCC 9.667
+gowalla_austria_swiss     666    2885 cubu      VCC   11.107 直線比 1.113  減/増 19%/41%  Ink  51.4%  長さ 1.039  外 0.0%  膨らみVCC 9.774
+  (3 秒)
+gowalla_poland            172     812 straight  VCC    6.920 
+gowalla_poland            172     812 m64_R0.2_rect VCC    6.427 直線比 0.929  減/増 41%/22%  Ink   4.5%  長さ 1.321  外 0.5%  膨らみVCC 7.083
+gowalla_poland            172     812 m1_R1.6_rect VCC    6.198 直線比 0.896  減/増 44%/15%  Ink   0.5%  長さ 1.071  外 2.2%  膨らみVCC 6.889
+gowalla_poland            172     812 cubu      VCC    7.099 直線比 1.026  減/増 24%/31%  Ink  48.1%  長さ 1.042  外 0.0%  膨らみVCC 6.778
+  (2 秒)
+gowalla_netherlands      1168    6123 straight  VCC   11.262 
+gowalla_netherlands      1168    6123 m64_R0.2_rect VCC   10.474 直線比 0.930  減/増 45%/28%  Ink  17.8%  長さ 1.269  外 0.8%  膨らみVCC 12.621
+gowalla_netherlands      1168    6123 m1_R1.6_rect VCC    9.304 直線比 0.826  減/増 54%/15%  Ink  11.1%  長さ 1.109  外 4.5%  膨らみVCC 11.988
+gowalla_netherlands      1168    6123 cubu      VCC   12.486 直線比 1.109  減/増 19%/49%  Ink  48.7%  長さ 1.056  外 0.0%  膨らみVCC 11.686
+  (8 秒)
+gowalla_us_all           5032   77369 straight  VCC   44.421 
+gowalla_us_all           5032   77369 m64_R0.2_rect VCC   39.547 直線比 0.890  減/増 66%/21%  Ink  -1.3%  長さ 1.102  外 0.1%  膨らみVCC 42.649
+gowalla_us_all           5032   77369 m1_R1.6_rect VCC   34.734 直線比 0.782  減/増 79%/7%  Ink  -1.0%  長さ 1.055  外 0.5%  膨らみVCC 43.004
+gowalla_us_all           5032   77369 cubu      VCC   49.277 直線比 1.109  減/増 24%/56%  Ink  33.9%  長さ 1.058  外 0.0%  膨らみVCC 42.990
+  (59 秒)
+gowalla_europe_all       5043   40009 straight  VCC   20.931 
+gowalla_europe_all       5043   40009 m64_R0.2_rect VCC   18.908 直線比 0.903  減/増 49%/28%  Ink   1.7%  長さ 1.221  外 0.0%  膨らみVCC 21.181
+gowalla_europe_all       5043   40009 m1_R1.6_rect VCC   16.325 直線比 0.780  減/増 63%/12%  Ink   5.1%  長さ 1.105  外 0.1%  膨らみVCC 20.519
+gowalla_europe_all       5043   40009 cubu      VCC   24.140 直線比 1.153  減/増 19%/46%  Ink  36.6%  長さ 1.045  外 0.0%  膨らみVCC 20.219
+  (25 秒)
+brightkite_nyc_city       421    1249 straight  VCC    8.394 
+brightkite_nyc_city       421    1249 m64_R0.2_rect VCC    8.288 直線比 0.987  減/増 33%/37%  Ink  16.9%  長さ 1.480  外 0.3%  膨らみVCC 9.540
+brightkite_nyc_city       421    1249 m1_R1.6_rect VCC    6.873 直線比 0.819  減/増 49%/15%  Ink   7.7%  長さ 1.172  外 0.9%  膨らみVCC 8.439
+brightkite_nyc_city       421    1249 cubu      VCC    9.170 直線比 1.092  減/増 20%/43%  Ink  44.7%  長さ 1.045  外 0.0%  膨らみVCC 8.153
+  (2 秒)
+brightkite_bay_area_city    474    2098 straight  VCC   12.080 
+brightkite_bay_area_city    474    2098 m64_R0.2_rect VCC    9.999 直線比 0.828  減/増 55%/23%  Ink  16.7%  長さ 1.296  外 0.0%  膨らみVCC 12.964
+brightkite_bay_area_city    474    2098 m1_R1.6_rect VCC    8.554 直線比 0.708  減/増 64%/10%  Ink   4.6%  長さ 1.140  外 0.6%  膨らみVCC 13.180
+brightkite_bay_area_city    474    2098 cubu      VCC   12.189 直線比 1.009  減/増 34%/38%  Ink  47.4%  長さ 1.059  外 0.0%  膨らみVCC 14.541
+  (3 秒)
+brightkite_la_city        629    2455 straight  VCC   12.716 
+brightkite_la_city        629    2455 m64_R0.2_rect VCC   11.991 直線比 0.943  減/増 46%/33%  Ink  27.5%  長さ 1.348  外 0.7%  膨らみVCC 13.830
+brightkite_la_city        629    2455 m1_R1.6_rect VCC   10.383 直線比 0.816  減/増 60%/13%  Ink   3.0%  長さ 1.187  外 7.3%  膨らみVCC 13.339
+brightkite_la_city        629    2455 cubu      VCC   13.670 直線比 1.075  減/増 24%/50%  Ink  44.1%  長さ 1.064  外 0.0%  膨らみVCC 13.023
+  (3 秒)
+brightkite_chicago_city    247     811 straight  VCC    8.365 
+brightkite_chicago_city    247     811 m64_R0.2_rect VCC    8.032 直線比 0.960  減/増 36%/32%  Ink  19.6%  長さ 1.557  外 10.7%  膨らみVCC 9.564
+brightkite_chicago_city    247     811 m1_R1.6_rect VCC    6.707 直線比 0.802  減/増 51%/14%  Ink   0.5%  長さ 1.273  外 20.7%  膨らみVCC 9.281
+brightkite_chicago_city    247     811 cubu      VCC    9.203 直線比 1.100  減/増 17%/47%  Ink  49.6%  長さ 1.050  外 0.0%  膨らみVCC 8.746
+  (2 秒)
+brightkite_boston_city    195     643 straight  VCC    7.163 
+brightkite_boston_city    195     643 m64_R0.2_rect VCC    7.190 直線比 1.004  減/増 34%/37%  Ink  24.7%  長さ 1.594  外 1.4%  膨らみVCC 7.785
+brightkite_boston_city    195     643 m1_R1.6_rect VCC    6.090 直線比 0.850  減/増 49%/17%  Ink  -0.8%  長さ 1.192  外 1.8%  膨らみVCC 6.992
+brightkite_boston_city    195     643 cubu      VCC    8.218 直線比 1.147  減/増 13%/52%  Ink  47.3%  長さ 1.044  外 0.0%  膨らみVCC 6.890
+  (2 秒)
+brightkite_dc_city        271     894 straight  VCC    8.048 
+brightkite_dc_city        271     894 m64_R0.2_rect VCC    8.710 直線比 1.082  減/増 28%/45%  Ink  29.0%  長さ 1.656  外 0.1%  膨らみVCC 9.856
+brightkite_dc_city        271     894 m1_R1.6_rect VCC    6.921 直線比 0.860  減/増 49%/15%  Ink   2.1%  長さ 1.146  外 0.7%  膨らみVCC 8.136
+brightkite_dc_city        271     894 cubu      VCC    8.635 直線比 1.073  減/増 19%/44%  Ink  49.7%  長さ 1.052  外 0.0%  膨らみVCC 7.934
+  (2 秒)
+brightkite_denver_city    317    1651 straight  VCC   10.442 
+brightkite_denver_city    317    1651 m64_R0.2_rect VCC   10.308 直線比 0.987  減/増 40%/36%  Ink  35.8%  長さ 1.386  外 1.4%  膨らみVCC 10.210
+brightkite_denver_city    317    1651 m1_R1.6_rect VCC    8.585 直線比 0.822  減/増 57%/14%  Ink  12.7%  長さ 1.143  外 6.4%  膨らみVCC 9.814
+brightkite_denver_city    317    1651 cubu      VCC   10.999 直線比 1.053  減/増 24%/43%  Ink  54.6%  長さ 1.050  外 0.0%  膨らみVCC 9.863
+  (2 秒)
+brightkite_seattle_city    207     778 straight  VCC    7.733 
+brightkite_seattle_city    207     778 m64_R0.2_rect VCC    7.505 直線比 0.971  減/増 38%/32%  Ink  24.4%  長さ 1.422  外 4.3%  膨らみVCC 8.942
+brightkite_seattle_city    207     778 m1_R1.6_rect VCC    6.712 直線比 0.868  減/増 50%/17%  Ink   4.7%  長さ 1.161  外 8.7%  膨らみVCC 8.258
+brightkite_seattle_city    207     778 cubu      VCC    8.432 直線比 1.090  減/増 19%/46%  Ink  50.9%  長さ 1.057  外 0.0%  膨らみVCC 7.788
+  (2 秒)
+brightkite_colorado       166     976 straight  VCC    5.655 
+brightkite_colorado       166     976 m64_R0.2_rect VCC    6.135 直線比 1.085  減/増 25%/42%  Ink   4.1%  長さ 1.518  外 0.1%  膨らみVCC 6.849
+brightkite_colorado       166     976 m1_R1.6_rect VCC    5.014 直線比 0.887  減/増 37%/14%  Ink -10.2%  長さ 1.157  外 0.4%  膨らみVCC 5.986
+brightkite_colorado       166     976 cubu      VCC    6.174 直線比 1.092  減/増 17%/36%  Ink  49.9%  長さ 1.036  外 0.0%  膨らみVCC 5.735
+  (2 秒)
+brightkite_new_england    388    1096 straight  VCC    7.102 
+brightkite_new_england    388    1096 m64_R0.2_rect VCC    6.925 直線比 0.975  減/増 36%/33%  Ink   9.0%  長さ 1.490  外 0.5%  膨らみVCC 7.754
+brightkite_new_england    388    1096 m1_R1.6_rect VCC    5.691 直線比 0.801  減/増 47%/14%  Ink -11.3%  長さ 1.154  外 1.7%  膨らみVCC 7.083
+brightkite_new_england    388    1096 cubu      VCC    7.682 直線比 1.082  減/増 18%/37%  Ink  42.7%  長さ 1.033  外 0.0%  膨らみVCC 6.879
+  (2 秒)
+brightkite_mid_atlantic    877    3524 straight  VCC   13.112 
+brightkite_mid_atlantic    877    3524 m64_R0.2_rect VCC   11.327 直線比 0.864  減/増 38%/35%  Ink  18.8%  長さ 1.367  外 1.3%  膨らみVCC 12.013
+brightkite_mid_atlantic    877    3524 m1_R1.6_rect VCC    9.680 直線比 0.738  減/増 50%/14%  Ink  12.5%  長さ 1.129  外 5.1%  膨らみVCC 11.460
+brightkite_mid_atlantic    877    3524 cubu      VCC   14.768 直線比 1.126  減/増 16%/45%  Ink  52.8%  長さ 1.038  外 0.0%  膨らみVCC 11.773
+  (3 秒)
+brightkite_pacific_nw     283    1006 straight  VCC    6.737 
+brightkite_pacific_nw     283    1006 m64_R0.2_rect VCC    6.486 直線比 0.963  減/増 33%/31%  Ink  -1.0%  長さ 1.460  外 0.0%  膨らみVCC 7.093
+brightkite_pacific_nw     283    1006 m1_R1.6_rect VCC    5.463 直線比 0.811  減/増 41%/12%  Ink -22.1%  長さ 1.123  外 0.0%  膨らみVCC 6.422
+brightkite_pacific_nw     283    1006 cubu      VCC    7.718 直線比 1.146  減/増 10%/39%  Ink  48.5%  長さ 1.023  外 0.0%  膨らみVCC 6.701
+  (2 秒)
+brightkite_japan_fine     410    5562 straight  VCC   13.244 
+brightkite_japan_fine     410    5562 m64_R0.2_rect VCC   12.764 直線比 0.964  減/増 40%/38%  Ink  10.3%  長さ 1.452  外 0.0%  膨らみVCC 12.864
+brightkite_japan_fine     410    5562 m1_R1.6_rect VCC   10.791 直線比 0.815  減/増 53%/18%  Ink  -2.2%  長さ 1.159  外 0.1%  膨らみVCC 13.175
+brightkite_japan_fine     410    5562 cubu      VCC   14.168 直線比 1.070  減/増 22%/46%  Ink  52.5%  長さ 1.041  外 0.0%  膨らみVCC 14.044
+  (4 秒)
+brightkite_us_all        4642   50353 straight  VCC   41.086 
+brightkite_us_all        4642   50353 m64_R0.2_rect VCC   36.531 直線比 0.889  減/増 63%/22%  Ink  -1.4%  長さ 1.145  外 0.1%  膨らみVCC 36.894
+brightkite_us_all        4642   50353 m1_R1.6_rect VCC   31.826 直線比 0.775  減/増 75%/8%  Ink  -0.9%  長さ 1.066  外 0.7%  膨らみVCC 39.128
+brightkite_us_all        4642   50353 cubu      VCC   48.381 直線比 1.178  減/増 16%/60%  Ink  35.2%  長さ 1.057  外 0.0%  膨らみVCC 39.333
+  (40 秒)
+flywire_side_50         27939   58695 straight  VCC   82.328 
+flywire_side_50         27939   58695 m64_R0.2_rect VCC   74.491 直線比 0.905  減/増 73%/19%  Ink   2.0%  長さ 1.083  外 0.0%  膨らみVCC 88.549
+flywire_side_50         27939   58695 m1_R1.6_rect VCC   70.419 直線比 0.855  減/増 82%/11%  Ink  -4.5%  長さ 1.101  外 1.9%  膨らみVCC 89.643
+flywire_side_50         27939   58695 cubu      VCC   91.344 直線比 1.110  減/増 17%/75%  Ink   7.7%  長さ 1.087  外 0.0%  膨らみVCC 88.781
+  (48 秒)
+flywire_side_100        10237   14288 straight  VCC   52.075 
+flywire_side_100        10237   14288 m64_R0.2_rect VCC   46.892 直線比 0.900  減/増 68%/22%  Ink  12.2%  長さ 1.094  外 0.0%  膨らみVCC 55.953
+flywire_side_100        10237   14288 m1_R1.6_rect VCC   43.937 直線比 0.844  減/増 79%/12%  Ink  -1.9%  長さ 1.114  外 2.4%  膨らみVCC 56.699
+flywire_side_100        10237   14288 cubu      VCC   56.919 直線比 1.093  減/増 22%/69%  Ink  16.0%  長さ 1.082  外 0.0%  膨らみVCC 55.505
+  (14 秒)
+flywire_side_200         1988    2089 straight  VCC   22.375 
+flywire_side_200         1988    2089 m64_R0.2_rect VCC   20.549 直線比 0.918  減/増 54%/29%  Ink  29.6%  長さ 1.136  外 0.4%  膨らみVCC 27.015
+flywire_side_200         1988    2089 m1_R1.6_rect VCC   18.511 直線比 0.827  減/増 71%/13%  Ink  16.4%  長さ 1.137  外 6.3%  膨らみVCC 27.033
+flywire_side_200         1988    2089 cubu      VCC   24.131 直線比 1.078  減/増 24%/58%  Ink  38.0%  長さ 1.067  外 0.0%  膨らみVCC 25.312
+  (3 秒)
+flywire_pos_top_50      30634   64397 straight  VCC   65.665 
+flywire_pos_top_50      30634   64397 m64_R0.2_rect VCC   59.736 直線比 0.910  減/増 69%/23%  Ink  -1.3%  長さ 1.058  外 0.0%  膨らみVCC 73.259
+flywire_pos_top_50      30634   64397 m1_R1.6_rect VCC   48.751 直線比 0.742  減/増 85%/9%  Ink  -9.5%  長さ 1.082  外 0.4%  膨らみVCC 75.017
+flywire_pos_top_50      30634   64397 cubu      VCC   69.739 直線比 1.062  減/増 31%/59%  Ink   6.7%  長さ 1.079  外 0.0%  膨らみVCC 74.813
+  (257 秒)
+flywire_pos_top_100     11103   15472 straight  VCC   42.244 
+flywire_pos_top_100     11103   15472 m64_R0.2_rect VCC   37.945 直線比 0.898  減/増 66%/24%  Ink  -0.2%  長さ 1.077  外 0.0%  膨らみVCC 46.753
+flywire_pos_top_100     11103   15472 m1_R1.6_rect VCC   33.541 直線比 0.794  減/増 80%/11%  Ink  -8.5%  長さ 1.101  外 0.8%  膨らみVCC 47.903
+flywire_pos_top_100     11103   15472 cubu      VCC   45.681 直線比 1.081  減/増 27%/61%  Ink  12.1%  長さ 1.073  外 0.0%  膨らみVCC 46.526
+  (35 秒)
+flywire_pos_top_200      2078    2180 straight  VCC   22.160 
+flywire_pos_top_200      2078    2180 m64_R0.2_rect VCC   20.169 直線比 0.910  減/増 58%/25%  Ink  20.6%  長さ 1.110  外 0.4%  膨らみVCC 24.219
+flywire_pos_top_200      2078    2180 m1_R1.6_rect VCC   18.257 直線比 0.824  減/増 69%/15%  Ink   8.9%  長さ 1.116  外 4.7%  膨らみVCC 24.318
+flywire_pos_top_200      2078    2180 cubu      VCC   23.839 直線比 1.076  減/増 26%/56%  Ink  28.4%  長さ 1.067  外 0.0%  膨らみVCC 23.535
+  (4 秒)
+flywire_top_30          53131  154298 straight  VCC   81.236 
+flywire_top_30          53131  154298 m64_R0.2_rect VCC   72.648 直線比 0.894  減/増 73%/20%  Ink  -3.6%  長さ 1.060  外 0.3%  膨らみVCC 88.153
+flywire_top_30          53131  154298 m1_R1.6_rect VCC   66.579 直線比 0.820  減/増 83%/11%  Ink -10.4%  長さ 1.088  外 2.0%  膨らみVCC 90.065
+flywire_top_30          53131  154298 cubu      VCC   85.568 直線比 1.053  減/増 30%/59%  Ink   5.4%  長さ 1.078  外 0.0%  膨らみVCC 89.439
+  (115 秒)
+flywire_pos_30          58100  169389 straight  VCC   63.379 
+flywire_pos_30          58100  169389 m64_R0.2_rect VCC   54.378 直線比 0.858  減/増 76%/16%  Ink  -1.3%  長さ 1.061  外 0.0%  膨らみVCC 68.766
+flywire_pos_30          58100  169389 m1_R1.6_rect VCC   48.695 直線比 0.768  減/増 86%/8%  Ink  -5.5%  長さ 1.083  外 0.1%  膨らみVCC 70.165
+flywire_pos_30          58100  169389 cubu      VCC   68.679 直線比 1.084  減/増 29%/60%  Ink   3.6%  長さ 1.082  外 0.0%  膨らみVCC 70.072
+  (121 秒)
