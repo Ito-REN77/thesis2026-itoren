@@ -34,7 +34,7 @@ def features(path):
 def result(n):
     """論文の値と m1_R1.6 の、直線に対する VCC の比、CUBu に対する比、凸包の外。
     30 で足したデータは strong/<name>.s30.eval.json、それ以外は 29 の評価から読む。"""
-    f30 = [E / "strong" / f"{n}.s{t}.eval.json" for t in ("30", "31", "32") if (E / "strong" / f"{n}.s{t}.eval.json").exists()]
+    f30 = [E / "strong" / f"{n}.s{t}.eval.json" for t in ("30", "31", "32", "33") if (E / "strong" / f"{n}.s{t}.eval.json").exists()]
     if f30:
         r = json.load(open(f30[0])); p = r["m64_R0.2_rect"]
     else:

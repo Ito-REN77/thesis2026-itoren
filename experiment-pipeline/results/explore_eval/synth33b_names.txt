@@ -1,0 +1,16 @@
+synth2_s0.08_a0_K30_N20k
+synth2_s0.08_a0_K30_N60k
+synth2_s0.08_a0_K120_N20k
+synth2_s0.08_a0_K120_N60k
+synth2_s0.08_a0.5_K30_N20k
+synth2_s0.08_a0.5_K30_N60k
+synth2_s0.08_a0.5_K120_N20k
+synth2_s0.08_a0.5_K120_N60k
+synth2_s0.16_a0_K30_N20k
+synth2_s0.16_a0_K30_N60k
+synth2_s0.16_a0_K120_N20k
+synth2_s0.16_a0_K120_N60k
+synth2_s0.16_a0.5_K30_N20k
+synth2_s0.16_a0.5_K30_N60k
+synth2_s0.16_a0.5_K120_N20k
+synth2_s0.16_a0.5_K120_N60k
