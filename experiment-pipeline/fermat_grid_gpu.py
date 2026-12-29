@@ -479,9 +479,10 @@ def smooth(P, iters, lam):
 
 def run_bundling(pos, src, tgt, *, rg_rel, eps_rel, screen_rel, grid_rel, margin_rel,
                  n_samples, smooth_iters, smooth_lambda, limit=None, workers=None, verbose=True,
-                 max_tiles=6_000_000, inner=16, delta=64.0, fft_max=4096, info=None):
+                 max_tiles=6_000_000, inner=16, delta=64.0, fft_max=4096, info=None, n_cap=None):
     """CPU 版の run_bundling と同じ引数・同じ形の結果。workers は使わない。
-    max_tiles は 1 バッチのタイル数の上限（1 タイル約 280 バイト）。info に辞書を渡すと内訳を書く。"""
+    max_tiles は 1 バッチのタイル数の上限（1 タイル約 280 バイト）。info に辞書を渡すと内訳を書く。
+    n_cap（reports/35 の試し、論文では使わない）: n をこの値で頭打ちにする（1 以上。None なら頭打ちにしない）。"""
     module()                                   # カーネルのコンパイルは時間に含めない（初回だけ）
     stats = {"tiles": 0, "rounds": 0, "unconverged": 0, "retry": 0, "batches": 0}
     t0 = time.perf_counter()
@@ -493,6 +494,9 @@ def run_bundling(pos, src, tgt, *, rg_rel, eps_rel, screen_rel, grid_rel, margin
     par = np.array([(m, eps * eps, R, N, 0)], PAR)
     pos_c = (pos - origin) / grid - 0.5
     n, tab = build_n_grid(pos_c, m, eps, R, N, par, fft_max)      # tab は par から参照するので残しておく
+    if n_cap is not None:
+        assert n_cap >= 1                          # n >= 1 を使って探索を打ち切っているので、1 より下げない
+        cp.minimum(n, cp.float32(n_cap), out=n)
     par = to_device(par)
     cp.cuda.get_current_stream().synchronize()
     t1 = time.perf_counter()
