@@ -1,0 +1,6 @@
+synth3_er_n10k_k5
+synth3_er_n5k_k10
+synth3_er_n20k_k3
+synth3_ba_n10k_k2
+synth3_ws_n10k_k2
+synth3_reg_n10k_k4

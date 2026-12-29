@@ -33,7 +33,12 @@ SETS = {"23": [("m64_rect", 64.0, 0.2, 1.0), ("m64_full", 64.0, 0.2, 1e6), ("m12
         # reports/34: 33 で最も良かった合成データで m と R を振る（見た目を良くするため）
         "34": [(f"m{m:g}_R{r:g}_rect", float(m), r, 1.0) for m in (1, 4, 16, 64, 256) for r in (0.1, 0.2, 0.4, 0.8, 1.6)],
         # reports/35: 同じデータで n に上限（5 番目の値）をつける
-        "35": [(f"m{m:g}_R{r:g}_cap{c:g}", float(m), r, 1.0, c) for m, r in ((64, 0.2), (16, 0.2), (4, 0.4)) for c in (1.5, 2, 3, 5, 10, 30)]}
+        "35": [(f"m{m:g}_R{r:g}_cap{c:g}", float(m), r, 1.0, c) for m, r in ((64, 0.2), (16, 0.2), (4, 0.4)) for c in (1.5, 2, 3, 5, 10, 30)],
+        # reports/36: すべての評価で CUBu に勝てるデータを探す。曲がりを小さくする向き（m が小さい）と、n の上限 2
+        "36": [(f"m{m:g}_R{r:g}_rect", float(m), r, 1.0) for m in (0.5, 1, 2, 4) for r in (0.4, 0.8, 1.6)]
+              + [(f"m{m:g}_R{r:g}_cap2", float(m), r, 1.0, 2.0) for m, r in ((1, 0.8), (2, 0.8), (4, 0.8), (1, 1.6))],
+        # reports/36 の 2 回目: 上限をつけると Ink と長さの釣り合いが良くなったので、上限をつけたまま m を上げる
+        "36b": [(f"m{m:g}_R{r:g}_cap{c:g}", float(m), r, 1.0, float(c)) for m in (4, 8, 16, 32) for r in (0.4, 0.8) for c in (2, 3)]}
 SET = "23"
 if "--set" in sys.argv:
     i = sys.argv.index("--set"); SET = sys.argv[i + 1]; del sys.argv[i:i + 2]
@@ -119,7 +124,7 @@ def table(names):
             e = r[v]
             t = f"{json.load(open(LOG / f'{name}.{v}.json'))['total_ms'] / 1e3:.1f}" if v != "cubu" else ""
             o.append(f"| | {v} | {e['vcc']:.3f}（{e['ratio']:.3f}） | {e['bulge_vcc']:.3f} | {e['ink_reduction']:.1%} | {e['distortion']:.3f} | {e['outside']:.1%} | {t} |")
-    (ROOT / "reports" / ("23_strong_full_tables.md" if SET == "23" else {"24": "24_strong_range_tables.md", "26": "26_picked_params_tables.md", "29": "29_best_tuning_tables.md", "29b": "29_best_tuning_tables_b.md", "29c": "29_best_tuning_tables_c.md", "30": "30_new_data_tables.md", "31": "31_more_data_tables.md", "32": "32_lbsn_tables.md", "33": "33_synth_tables.md", "34": "34_synth_param_tables.md", "35": "35_field_cap_tables.md"}[SET])).write_text("\n".join(o) + "\n", encoding="utf-8")
+    (ROOT / "reports" / ("23_strong_full_tables.md" if SET == "23" else {"24": "24_strong_range_tables.md", "26": "26_picked_params_tables.md", "29": "29_best_tuning_tables.md", "29b": "29_best_tuning_tables_b.md", "29c": "29_best_tuning_tables_c.md", "30": "30_new_data_tables.md", "31": "31_more_data_tables.md", "32": "32_lbsn_tables.md", "33": "33_synth_tables.md", "34": "34_synth_param_tables.md", "35": "35_field_cap_tables.md", "36": "36_win_all_tables.md", "36b": "36_win_all_tables_b.md"}[SET])).write_text("\n".join(o) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

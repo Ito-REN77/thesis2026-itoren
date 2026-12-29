@@ -38,3 +38,4 @@
 | 33 | [33_synth.md](33_synth.md) | 提案手法が有利になる合成データ（町と重力モデルのエッジ）を 38 個作り、条件を 1 つずつ変えて比べた。町が広く、エッジが長いほど良い。最も良いものは実データより CUBu との差が大きい。ただし曲線が町のまわりで輪になる | （official-baselines の PR） |
 | 34 | [34_synth_param.md](34_synth_param.md) | 33 で最も良かった合成データで m と R を 25 通り振った。m と R の積がある大きさのとき VCC が最も低い。R を大きくするほど町のまわりの輪が増え、m と R だけでは輪は消えない | （official-baselines の PR） |
 | 35 | [35_field_cap.md](35_field_cap.md) | 合成データの輪を減らすため、場 n に上限をつけた（GPU 版に n_cap を足した。既定は変えていない）。上限 2〜3 で VCC が下がり、大きい町の輪は減ったが、小さい町の輪は残った | （official-baselines の PR） |
+| 36 | [36_win_all.md](36_win_all.md) | すべての評価で CUBu に負けないデータを探した。Fruchterman–Reingold で置いた次数の偏ったグラフ（Barabási–Albert、Watts–Strogatz、gnutella25）で、上限つきの提案手法が VCC・Ink・長さ・膨らみで勝ち、凸包の外で引き分けた | （official-baselines の PR） |

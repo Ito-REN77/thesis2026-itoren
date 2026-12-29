@@ -6,6 +6,7 @@
 基準の値から 1 つずつ変えて、どの性質が効くかを見る。乱数の種は固定（0）。
     python experiments/explore_tools/make_synth.py        # 1 回目（基準から 1 つずつ変える）
     python experiments/explore_tools/make_synth.py 2      # 2 回目（1 回目で効いた向きを組み合わせる）
+    python experiments/explore_tools/make_synth.py 3      # reports/36: 乱数のグラフを Fruchterman–Reingold で置いたもの
 """
 import sys
 from pathlib import Path
@@ -91,7 +92,37 @@ JOBS["synth_best"] = {**BASE, "sigma": 0.01, "alpha": 0.5, "place": "corridor"} 
 JOBS2 = {f"synth2_s{sg:g}_a{a:g}_K{K}_N{N // 1000}k": {**BASE, "sigma": sg, "alpha": a, "K": K, "N": N}
          for sg in (0.08, 0.16) for a in (0.0, 0.5) for K in (30, 120) for N in (20000, 60000)}
 
+
+
+def fr_random(name, kind, n, k, seed=0):
+    """reports/36: 位置のない乱数のグラフを、最大の連結成分だけ Fruchterman–Reingold（igraph、500 反復）で置く。
+    kind: er（Erdős–Rényi、平均次数 k）、ba（Barabási–Albert、1 ノードあたり k 本）、ws（Watts–Strogatz、近所 k、張り替え 0.1）、
+    reg（次数 k の正則グラフ）。"""
+    import random
+    import igraph as ig
+    random.seed(seed)                       # igraph は Python の random を使う
+    if kind == "er":
+        g = ig.Graph.Erdos_Renyi(n=n, m=n * k // 2)
+    elif kind == "ba":
+        g = ig.Graph.Barabasi(n, k)
+    elif kind == "ws":
+        g = ig.Graph.Watts_Strogatz(1, n, k, 0.1)
+    elif kind == "reg":
+        g = ig.Graph.K_Regular(n, k)
+    g = g.simplify().connected_components().giant()
+    P = np.array(g.layout_fruchterman_reingold(niter=500).coords)
+    m.write(name, {i: tuple(p) for i, p in enumerate(P)}, g.get_edgelist())
+
+
+JOBS3 = {"synth3_er_n10k_k5": ("er", 10000, 5), "synth3_er_n5k_k10": ("er", 5000, 10), "synth3_er_n20k_k3": ("er", 20000, 3),
+         "synth3_ba_n10k_k2": ("ba", 10000, 2), "synth3_ws_n10k_k2": ("ws", 10000, 2), "synth3_reg_n10k_k4": ("reg", 10000, 4)}
+
 if __name__ == "__main__":
+    if ROUND == "3":
+        for n, a in JOBS3.items():
+            fr_random(n, *a)
+        (HERE.parents[1] / "results" / "explore_eval" / "synth36_names.txt").write_text("\n".join(JOBS3) + "\n", encoding="utf-8")
+        sys.exit()
     jobs, out = (JOBS, "synth33_names.txt") if ROUND == "1" else (JOBS2, "synth33b_names.txt")
     for n, kw in jobs.items():
         make(n, **kw)
