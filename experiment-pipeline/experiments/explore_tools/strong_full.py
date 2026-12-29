@@ -29,7 +29,9 @@ SETS = {"23": [("m64_rect", 64.0, 0.2, 1.0), ("m64_full", 64.0, 0.2, 1e6), ("m12
         "30": [("m64_R0.2_rect", 64.0, 0.2, 1.0), ("m1_R1.6_rect", 1.0, 1.6, 1.0)],
         "31": [("m64_R0.2_rect", 64.0, 0.2, 1.0), ("m1_R1.6_rect", 1.0, 1.6, 1.0)],           # reports/31: 30 と同じ比べ方
         "32": [("m64_R0.2_rect", 64.0, 0.2, 1.0), ("m1_R1.6_rect", 1.0, 1.6, 1.0)],           # reports/32: 30 と同じ比べ方
-        "33": [("m64_R0.2_rect", 64.0, 0.2, 1.0), ("m1_R1.6_rect", 1.0, 1.6, 1.0)]}           # reports/33: 合成データで 30 と同じ比べ方
+        "33": [("m64_R0.2_rect", 64.0, 0.2, 1.0), ("m1_R1.6_rect", 1.0, 1.6, 1.0)],           # reports/33: 合成データで 30 と同じ比べ方
+        # reports/34: 33 で最も良かった合成データで m と R を振る（見た目を良くするため）
+        "34": [(f"m{m:g}_R{r:g}_rect", float(m), r, 1.0) for m in (1, 4, 16, 64, 256) for r in (0.1, 0.2, 0.4, 0.8, 1.6)]}
 SET = "23"
 if "--set" in sys.argv:
     i = sys.argv.index("--set"); SET = sys.argv[i + 1]; del sys.argv[i:i + 2]
@@ -114,7 +116,7 @@ def table(names):
             e = r[v]
             t = f"{json.load(open(LOG / f'{name}.{v}.json'))['total_ms'] / 1e3:.1f}" if v != "cubu" else ""
             o.append(f"| | {v} | {e['vcc']:.3f}（{e['ratio']:.3f}） | {e['bulge_vcc']:.3f} | {e['ink_reduction']:.1%} | {e['distortion']:.3f} | {e['outside']:.1%} | {t} |")
-    (ROOT / "reports" / ("23_strong_full_tables.md" if SET == "23" else {"24": "24_strong_range_tables.md", "26": "26_picked_params_tables.md", "29": "29_best_tuning_tables.md", "29b": "29_best_tuning_tables_b.md", "29c": "29_best_tuning_tables_c.md", "30": "30_new_data_tables.md", "31": "31_more_data_tables.md", "32": "32_lbsn_tables.md", "33": "33_synth_tables.md"}[SET])).write_text("\n".join(o) + "\n", encoding="utf-8")
+    (ROOT / "reports" / ("23_strong_full_tables.md" if SET == "23" else {"24": "24_strong_range_tables.md", "26": "26_picked_params_tables.md", "29": "29_best_tuning_tables.md", "29b": "29_best_tuning_tables_b.md", "29c": "29_best_tuning_tables_c.md", "30": "30_new_data_tables.md", "31": "31_more_data_tables.md", "32": "32_lbsn_tables.md", "33": "33_synth_tables.md", "34": "34_synth_param_tables.md"}[SET])).write_text("\n".join(o) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -36,3 +36,4 @@
 | 31 | [31_more_checkins.md](31_more_checkins.md) | 30 の傾向に合うデータをさらに 50 個（チェックインの都市・地域・全体、FlyWire の別の向き）。論文の値で 47 個が CUBu より VCC が低い。広い範囲を細かく分けたものが良い | （official-baselines の PR） |
 | 32 | [32_lbsn.md](32_lbsn.md) | 182 個の上位（チェックインの友人関係と FlyWire）を分析し、新しく入手した Foursquare と Weeplaces から似たデータ 50 個を作って試した。論文の値で 50 個すべてが CUBu より VCC が低く、米国北東部が最も良い | （official-baselines の PR） |
 | 33 | [33_synth.md](33_synth.md) | 提案手法が有利になる合成データ（町と重力モデルのエッジ）を 38 個作り、条件を 1 つずつ変えて比べた。町が広く、エッジが長いほど良い。最も良いものは実データより CUBu との差が大きい。ただし曲線が町のまわりで輪になる | （official-baselines の PR） |
+| 34 | [34_synth_param.md](34_synth_param.md) | 33 で最も良かった合成データで m と R を 25 通り振った。m と R の積がある大きさのとき VCC が最も低い。R を大きくするほど町のまわりの輪が増え、m と R だけでは輪は消えない | （official-baselines の PR） |
