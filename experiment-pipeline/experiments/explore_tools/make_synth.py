@@ -7,6 +7,7 @@
     python experiments/explore_tools/make_synth.py        # 1 回目（基準から 1 つずつ変える）
     python experiments/explore_tools/make_synth.py 2      # 2 回目（1 回目で効いた向きを組み合わせる）
     python experiments/explore_tools/make_synth.py 3      # reports/36: 乱数のグラフを Fruchterman–Reingold で置いたもの
+    python experiments/explore_tools/make_synth.py 4      # reports/37: エッジのないノードの「壁」と、その外にだけある端点
 """
 import sys
 from pathlib import Path
@@ -117,7 +118,67 @@ def fr_random(name, kind, n, k, seed=0):
 JOBS3 = {"synth3_er_n10k_k5": ("er", 10000, 5), "synth3_er_n5k_k10": ("er", 5000, 10), "synth3_er_n20k_k3": ("er", 20000, 3),
          "synth3_ba_n10k_k2": ("ba", 10000, 2), "synth3_ws_n10k_k2": ("ws", 10000, 2), "synth3_reg_n10k_k4": ("reg", 10000, 4)}
 
+def lattice(inside, s, rng):
+    """1 × 1 の中で inside(x, y) が真の所に、間隔 s の格子点を少しずらして置く。"""
+    g = np.arange(s / 2, 1, s); X, Y = np.meshgrid(g, g); P = np.stack([X.ravel(), Y.ravel()], 1)
+    P = P + (rng.random(P.shape) - .5) * .6 * s
+    return P[inside(P[:, 0], P[:, 1])]
+
+
+def walls(name, kind, n_end=3000, E=5000, s=0.004, local=False, seed=0, **kw):
+    """reports/37: エッジのないノードを密に並べた「壁」と、壁の外にだけ置いた端点。エッジは端点どうしだけ。
+    kind: pass（縦の壁に gaps 個のすき間、エッジは左右をまたぐ）、blocks（k × k の街区、エッジは長さ 0.3 以上）、
+    lakes（半径 0.04〜0.09 の円を k 個、エッジは長さ 0.3 以上）。local=True なら壁のノードも最も近い 1 点と短いエッジで結ぶ。"""
+    rng = np.random.default_rng(seed)
+    if kind == "pass":
+        gaps = kw["gaps"]; gw = kw.get("gw", 0.06); yc = (np.arange(gaps) + .5) / gaps
+        wall = lambda x, y: (np.abs(x - .5) < .05) & (np.abs(y[:, None] - yc[None]).min(1) > gw / 2)
+        free = lambda x, y: np.abs(x - .5) > .1
+    elif kind == "blocks":
+        k = kw["k"]; st = kw.get("street", 0.06); b = (1 - st * (k + 1)) / k
+        u = lambda z: ((z - st) % (b + st) < b) & (z > st) & (z < 1 - st)
+        wall = lambda x, y: u(x) & u(y)
+        free = lambda x, y: ~wall(x, y)
+    elif kind == "lakes":
+        C, r = [], []
+        while len(C) < kw["k"]:
+            c, q = rng.random(2) * .8 + .1, rng.uniform(.04, .09)
+            if all(np.hypot(*(c - c2)) > q + q2 + .05 for c2, q2 in zip(C, r)):
+                C.append(c); r.append(q)
+        C, r = np.array(C), np.array(r)
+        wall = lambda x, y: (np.hypot(x[:, None] - C[None, :, 0], y[:, None] - C[None, :, 1]) < r[None]).any(1)
+        free = lambda x, y: (np.hypot(x[:, None] - C[None, :, 0], y[:, None] - C[None, :, 1]) > r[None] + .015).all(1)
+    W = lattice(wall, s, rng)
+    Q = rng.random((n_end * 20, 2)); Q = Q[free(Q[:, 0], Q[:, 1])][:n_end]
+    pairs = set()
+    while len(pairs) < E:
+        a, b = rng.integers(len(Q), size=2)
+        if kind == "pass" and (Q[a, 0] - .5) * (Q[b, 0] - .5) >= 0:
+            continue
+        if kind != "pass" and np.hypot(*(Q[a] - Q[b])) < .3:
+            continue
+        if a != b:
+            pairs.add((int(a), int(b)))
+    xy = {("e", i): tuple(p) for i, p in enumerate(Q.tolist())} | {("w", i): tuple(p) for i, p in enumerate(W.tolist())}
+    pr = [(("e", a), ("e", b)) for a, b in pairs]
+    if local:
+        from scipy.spatial import cKDTree
+        j = cKDTree(W).query(W, k=2)[1][:, 1]
+        pr += [(("w", i), ("w", int(x))) for i, x in enumerate(j)]
+    m.write(name, xy, pr, keep_all=True)
+
+
+JOBS4 = {"synth4_pass1": dict(kind="pass", gaps=1), "synth4_pass2": dict(kind="pass", gaps=2), "synth4_pass3": dict(kind="pass", gaps=3),
+         "synth4_pass2_local": dict(kind="pass", gaps=2, local=True),
+         "synth4_blocks3": dict(kind="blocks", k=3), "synth4_blocks4": dict(kind="blocks", k=4),
+         "synth4_lakes12": dict(kind="lakes", k=12), "synth4_lakes25": dict(kind="lakes", k=25)}
+
 if __name__ == "__main__":
+    if ROUND == "4":
+        for n, a in JOBS4.items():
+            walls(n, **a)
+        (HERE.parents[1] / "results" / "explore_eval" / "synth37_names.txt").write_text("\n".join(JOBS4) + "\n", encoding="utf-8")
+        sys.exit()
     if ROUND == "3":
         for n, a in JOBS3.items():
             fr_random(n, *a)
