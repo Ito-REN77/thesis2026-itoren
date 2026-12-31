@@ -40,3 +40,4 @@
 | 35 | [35_field_cap.md](35_field_cap.md) | 合成データの輪を減らすため、場 n に上限をつけた（GPU 版に n_cap を足した。既定は変えていない）。上限 2〜3 で VCC が下がり、大きい町の輪は減ったが、小さい町の輪は残った | （official-baselines の PR） |
 | 36 | [36_win_all.md](36_win_all.md) | すべての評価で CUBu に負けないデータを探した。Fruchterman–Reingold で置いた次数の偏ったグラフ（Barabási–Albert、Watts–Strogatz、gnutella25）で、上限つきの提案手法が VCC・Ink・長さ・膨らみで勝ち、凸包の外で引き分けた | （official-baselines の PR） |
 | 37 | [37_walls.md](37_walls.md) | エッジのないノードを密に並べた「壁」と、壁の外にだけある端点の合成データ。街区のデータでは論文の値のままで、解像度 500 でも 1000 でも Ink と VCC で CUBu に勝ち、曲線は道に沿って流れた。長さと凸包の外では負けた | （official-baselines の PR） |
+| 38 | [38_context.md](38_context.md) | ノードはすべて置き、エッジは一部だけを描く実データ 12 個（OpenFlights の 1 社の路線、郡間の引っ越し、arXiv、日本の国内線と全駅）。Ink はすべてで解像度 500 でも 1000 でも CUBu に負けた。実データでは端点が密な所の中にあり、37 の壁の条件にならない | （official-baselines の PR） |

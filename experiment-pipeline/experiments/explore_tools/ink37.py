@@ -1,6 +1,7 @@
 """reports/37: 解像度 500 と 1000 で Ink（直線に対するインクの減り）を出す。しきい値は評価と同じ 50。
 数え方は ink_check36.py と同じ（範囲は全部の曲線とノードを含む正方形）。表を reports/37_walls_ink.md に書く。
     python experiments/explore_tools/ink37.py synth4_pass1 synth4_pass2 ...
+    python experiments/explore_tools/ink37.py --set 38 of_FR_europe ...   # reports/38（表は reports/38_context_ink.md）
 """
 import sys
 from pathlib import Path
@@ -11,8 +12,9 @@ from matplotlib.collections import LineCollection
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
 from fermat_grid_eb import load_dataset  # noqa: E402
-sys.argv[1:1] = ["--set", "37"]
-from strong_full import VARIANTS  # noqa: E402  （strong_full が --set 37 を sys.argv から取り除く）
+if "--set" not in sys.argv:
+    sys.argv[1:1] = ["--set", "37"]
+from strong_full import VARIANTS, SET  # noqa: E402  （strong_full が --set 37 を sys.argv から取り除く）
 OUT = ROOT / "external" / "datasets" / "out"
 RES = (500, 1000)
 
@@ -26,7 +28,7 @@ def ink(L, lo, ext, res):
     return int(((im[..., 0] < 10) & (im[..., 1] > 50)).sum())
 
 
-o = ["# 37 の Ink を解像度 500 と 1000 で（experiments/explore_tools/ink37.py が作る）", "",
+o = [f"# {SET} の Ink を解像度 500 と 1000 で（experiments/explore_tools/ink37.py が作る）", "",
      "直線に対するインクの減り。大きいほど良い。しきい値 50（評価と同じ）。", "",
      "| データ | 描画 | Ink 500 | Ink 1000 |", "|---|---|--:|--:|"]
 for name in sys.argv[1:]:
@@ -41,4 +43,4 @@ for name in sys.argv[1:]:
         if k != "直線":
             o.append(f"| {name if k == VARIANTS[0][0] else ''} | {k} | " + " | ".join(f"{1 - n[k][i] / n['直線'][i]:.1%}" for i in range(len(RES))) + " |")
     print(name, "done", flush=True)
-(ROOT / "reports" / "37_walls_ink.md").write_text("\n".join(o) + "\n", encoding="utf-8")
+(ROOT / "reports" / {"37": "37_walls_ink.md", "38": "38_context_ink.md"}[SET]).write_text("\n".join(o) + "\n", encoding="utf-8")
