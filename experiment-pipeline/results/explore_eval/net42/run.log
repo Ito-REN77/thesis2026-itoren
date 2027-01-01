@@ -1,0 +1,58 @@
+as19971108_fr m64_R0.2_rect: 1.6 秒
+as19971108_fr m32_R0.4_cap3: 0.1 秒
+as19980311_fr m64_R0.2_rect: 0.3 秒
+as19980311_fr m32_R0.4_cap3: 0.2 秒
+as19980920_fr m64_R0.2_rect: 0.4 秒
+as19980920_fr m32_R0.4_cap3: 0.2 秒
+as19990325_fr m64_R0.2_rect: 0.5 秒
+as19990325_fr m32_R0.4_cap3: 0.3 秒
+as19990731_fr m64_R0.2_rect: 0.6 秒
+as19990731_fr m32_R0.4_cap3: 0.4 秒
+as19991001_fr m64_R0.2_rect: 0.7 秒
+as19991001_fr m32_R0.4_cap3: 0.5 秒
+as_caida20040105_fr m64_R0.2_rect: 3.7 秒
+as_caida20040105_fr m32_R0.4_cap3: 2.9 秒
+as_caida20051003_fr m64_R0.2_rect: 5.4 秒
+as_caida20051003_fr m32_R0.4_cap3: 4.3 秒
+oregon1_010407_fr m64_R0.2_rect: 2.0 秒
+oregon1_010407_fr m32_R0.4_cap3: 1.5 秒
+oregon1_010428_fr m64_R0.2_rect: 2.3 秒
+oregon1_010428_fr m32_R0.4_cap3: 1.6 秒
+oregon1_010512_fr m64_R0.2_rect: 2.1 秒
+oregon1_010512_fr m32_R0.4_cap3: 1.6 秒
+oregon1_010526_fr m64_R0.2_rect: 2.1 秒
+oregon1_010526_fr m32_R0.4_cap3: 1.6 秒
+oregon2_010331_fr m64_R0.2_rect: 2.3 秒
+oregon2_010331_fr m32_R0.4_cap3: 1.7 秒
+oregon2_010414_fr m64_R0.2_rect: 2.6 秒
+oregon2_010414_fr m32_R0.4_cap3: 1.9 秒
+oregon2_010505_fr m64_R0.2_rect: 2.6 秒
+oregon2_010505_fr m32_R0.4_cap3: 1.9 秒
+oregon2_010526_fr m64_R0.2_rect: 2.9 秒
+oregon2_010526_fr m32_R0.4_cap3: 2.2 秒
+p2p_gnutella05_fr m64_R0.2_rect: 4.3 秒
+p2p_gnutella05_fr m32_R0.4_cap3: 3.0 秒
+p2p_gnutella06_fr m64_R0.2_rect: 4.2 秒
+p2p_gnutella06_fr m32_R0.4_cap3: 2.9 秒
+tech_routers_rf_fr m64_R0.2_rect: 0.2 秒
+tech_routers_rf_fr m32_R0.4_cap3: 0.1 秒
+tech_pgp_fr m64_R0.2_rect: 0.8 秒
+tech_pgp_fr m32_R0.4_cap3: 0.5 秒
+tech_internet_as_fr m64_R0.2_rect: 18.1 秒
+tech_internet_as_fr m32_R0.4_cap3: 16.4 秒
+tech_whois_fr m64_R0.2_rect: 2.7 秒
+tech_whois_fr m32_R0.4_cap3: 1.5 秒
+inf_power_fr m64_R0.2_rect: 0.4 秒
+inf_power_fr m32_R0.4_cap3: 0.1 秒
+Traceback (most recent call last):
+  File "C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\explore_tools\strong_full.py", line 138, in <module>
+    {"run": run, "eval": evaluate, "fig": fig, "table": table}[sys.argv[1]](sys.argv[2:])
+  File "C:\Users\lotus\thesis2026-itoren\experiment-pipeline\experiments\explore_tools\strong_full.py", line 65, in run
+    _, pos, src, tgt = g.load_dataset(path(name))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lotus\thesis2026-itoren\experiment-pipeline\fermat_grid_eb.py", line 51, in load_dataset
+    with open(path, "r", encoding="utf-8") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\lotus\\thesis2026-itoren\\experiment-pipeline\\tech_as_caida2007.json'
+tech_as_caida2007_fr m64_R0.2_rect: 9.2 秒
+tech_as_caida2007_fr m32_R0.4_cap3: 7.5 秒
