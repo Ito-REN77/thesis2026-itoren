@@ -41,3 +41,4 @@
 | 36 | [36_win_all.md](36_win_all.md) | すべての評価で CUBu に負けないデータを探した。Fruchterman–Reingold で置いた次数の偏ったグラフ（Barabási–Albert、Watts–Strogatz、gnutella25）で、上限つきの提案手法が VCC・Ink・長さ・膨らみで勝ち、凸包の外で引き分けた | （official-baselines の PR） |
 | 37 | [37_walls.md](37_walls.md) | エッジのないノードを密に並べた「壁」と、壁の外にだけある端点の合成データ。街区のデータでは論文の値のままで、解像度 500 でも 1000 でも Ink と VCC で CUBu に勝ち、曲線は道に沿って流れた。長さと凸包の外では負けた | （official-baselines の PR） |
 | 38 | [38_context.md](38_context.md) | ノードはすべて置き、エッジは一部だけを描く実データ 12 個（OpenFlights の 1 社の路線、郡間の引っ越し、arXiv、日本の国内線と全駅）。Ink はすべてで解像度 500 でも 1000 でも CUBu に負けた。実データでは端点が密な所の中にあり、37 の壁の条件にならない | （official-baselines の PR） |
+| 39 | [39_summary.md](39_summary.md) | 報告書 20〜38 のまとめ。VCC では広く勝ち、Ink では実データのすべてで負ける。向いているデータ、曲線の動き方、パラメータ、Ink の解像度による違い、まだ決めていないことを整理した | （official-baselines の PR） |
