@@ -43,3 +43,4 @@
 | 38 | [38_context.md](38_context.md) | ノードはすべて置き、エッジは一部だけを描く実データ 12 個（OpenFlights の 1 社の路線、郡間の引っ越し、arXiv、日本の国内線と全駅）。Ink はすべてで解像度 500 でも 1000 でも CUBu に負けた。実データでは端点が密な所の中にあり、37 の壁の条件にならない | （official-baselines の PR） |
 | 39 | [39_summary.md](39_summary.md) | 報告書 20〜38 のまとめ。VCC では広く勝ち、Ink では実データのすべてで負ける。向いているデータ、曲線の動き方、パラメータ、Ink の解像度による違い、まだ決めていないことを整理した | （official-baselines の PR） |
 | 40 | [40_tally.md](40_tally.md) | 論文の値で評価した実データ 281 個の勝ち負けを、データを選んだ回ごとに数えた。CUBu の VCC はほぼすべてで直線より高く、提案手法の VCC はほとんどで CUBu より低い。Ink で勝ったのは FR で置いたグラフの一部だけ | （official-baselines の PR） |
+| 41 | [41_cubu_worst.md](41_cubu_worst.md) | CUBu の VCC が直線より悪くなるデータを、実データ 281 個から探した。Twitch（UMAP で置いた）と米国東部のチェックインが最も悪い。悪化はおよそ 1.2 倍台が上限で、特徴量との相関は弱い | （official-baselines の PR） |
