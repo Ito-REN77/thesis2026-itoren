@@ -17,6 +17,13 @@
 - Ink で CUBu に勝ったデータは少なく、すべて Fruchterman–Reingold で置いたグラフだった（27、28）。36 と同じく、解像度を下げると逆転する可能性がある（確かめていない）。
 - 25 で一覧に足した候補のうち 10 個は、論文の値での評価がなかった（表の下に名前を出した）。
 
+## Ink が CUBu より良かったデータ
+
+Ink の差が大きかった 6 個（cora_fr、citeseer_fr、lastfm_asia_fr、bitcoinalpha_fr、as20000102_fr、ca_grqc_fr）を並べて描き、解像度 500 と 1000 で Ink を数えた（`experiments/explore_tools/ink_good40.py`、表 [40_ink_good.md](40_ink_good.md)、図 [40_ink_good.png](figures/40_ink_good.png)）。
+
+- 6 個すべてで、解像度 1000 では提案手法が上、解像度 500 では CUBu が上だった。36 と同じである。
+- 提案手法は、ノードの間を細かい網の目で埋める。CUBu は、中心から外へ伸びる太い幹を作り、幹の間が空く。
+
 ## 問題
 
 - これらは GPU 版の結果である。GPU 版と CPU 版は、点列が完全には一致しない（20）。論文に使うなら、どちらで出したかを書くか、論文のパイプラインで走らせ直す必要がある。
