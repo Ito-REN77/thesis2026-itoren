@@ -1,0 +1,97 @@
+[
+[
+"gridkit",
+"europe",
+"外した（エッジ 17276、グリッド 21703²）"
+],
+[
+"iscas89_circuits",
+"s38584.1",
+"外した（エッジ 34135、グリッド 9679²）"
+],
+[
+"kujala_public_transport",
+"sydney_v1.0",
+"外した（エッジ 28695、グリッド 13456²）"
+],
+[
+"national_public_transport",
+"ch_stations",
+"外した（エッジ 48420、グリッド 29576²）"
+],
+[
+"obo_ontologies",
+"mondo_2026",
+"外した（エッジ 115380、グリッド 23629²）"
+],
+[
+"peeringdb",
+"2022_07_01",
+"作れなかった: ValueError"
+],
+[
+"us_roads",
+"RI",
+"外した（エッジ 66650、グリッド 8383²）"
+],
+[
+"viabundus",
+"v1_3",
+"作れなかった: ValueError"
+],
+[
+"kujala_public_transport",
+"adelaide_v1.0",
+"外した（エッジ 9221、グリッド 11633²）"
+],
+[
+"openstreetmap",
+"48-TX-urbanized_areas-street_networks:89326_Tyler_TX_Urbanized_Area",
+"外した（エッジ 62、グリッド 0²）"
+],
+[
+"peeringdb",
+"2017_04_01",
+"作れなかった: ValueError"
+],
+[
+"peeringdb",
+"2014_04_01",
+"作れなかった: ValueError"
+],
+[
+"peeringdb",
+"2020_01_01",
+"作れなかった: ValueError"
+],
+[
+"openstreetmap",
+"47-TN-counties-street_networks:47089_Jefferson_County",
+"外した（エッジ 62、グリッド 0²）"
+],
+[
+"peeringdb",
+"2012_10_01",
+"作れなかった: ValueError"
+],
+[
+"kujala_public_transport",
+"melbourne_v1.0",
+"外した（エッジ 21434、グリッド 17028²）"
+],
+[
+"obo_ontologies",
+"go_2016",
+"外した（エッジ 94721、グリッド 8007²）"
+],
+[
+"openstreetmap",
+"48-TX-counties-street_networks:48139_Ellis_County",
+"外した（エッジ 62、グリッド 0²）"
+],
+[
+"peeringdb",
+"2021_07_01",
+"作れなかった: ValueError"
+]
+]

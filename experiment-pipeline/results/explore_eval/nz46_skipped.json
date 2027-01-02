@@ -1,0 +1,67 @@
+[
+[
+"peeringdb",
+"2012_02_01",
+"作れなかった: ValueError"
+],
+[
+"kujala_public_transport",
+"sydney",
+"外した（エッジ 28695、グリッド 13456²）"
+],
+[
+"peeringdb",
+"2022_01_01",
+"作れなかった: ValueError"
+],
+[
+"kujala_public_transport",
+"lisbon_v1.0",
+"外した（エッジ 8815、グリッド 10973²）"
+],
+[
+"peeringdb",
+"2015_05_01",
+"作れなかった: ValueError"
+],
+[
+"kujala_public_transport",
+"brisbane",
+"外した（エッジ 11681、グリッド 10782²）"
+],
+[
+"openstreetmap",
+"44-RI-counties-street_networks:44009_Washington_County",
+"外した（エッジ 62、グリッド 0²）"
+],
+[
+"peeringdb",
+"2018_12_01",
+"作れなかった: ValueError"
+],
+[
+"openstreetmap",
+"37-NC-counties-street_networks:37141_Pender_County",
+"外した（エッジ 62、グリッド 0²）"
+],
+[
+"peeringdb",
+"2013_04_01",
+"作れなかった: ValueError"
+],
+[
+"kujala_public_transport",
+"paris",
+"外した（エッジ 13726、グリッド 8949²）"
+],
+[
+"openstreetmap",
+"48-TX-counties-street_networks:48303_Lubbock_County",
+"外した（エッジ 62、グリッド 0²）"
+],
+[
+"peeringdb",
+"2020_12_01",
+"作れなかった: ValueError"
+]
+]

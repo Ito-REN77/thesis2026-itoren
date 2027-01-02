@@ -1,0 +1,11 @@
+ss_ag_monien_bfly_fr
+ss_dimacs10_nh2010_fr
+ss_gaertner_big_fr
+ss_gleich_wb_cs_stanford_fr
+ss_hb_bcspwr10_fr
+ss_ml_graph_usps_norm_5nn_fr
+ss_tamu_smartgridcenter_activsg2000_fr
+ss_dimacs10_fe_sphere_fr
+ss_pajek_geom_fr
+ss_dimacs10_fe_4elt2_fr
+ss_dimacs10_vt2010_fr

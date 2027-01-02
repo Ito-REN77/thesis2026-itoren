@@ -43,4 +43,4 @@ for name in sys.argv[1:]:
         if k != "直線":
             o.append(f"| {name if k == VARIANTS[0][0] else ''} | {k} | " + " | ".join(f"{1 - n[k][i] / n['直線'][i]:.1%}" for i in range(len(RES))) + " |")
     print(name, "done", flush=True)
-(ROOT / "reports" / {"37": "37_walls_ink.md", "38": "38_context_ink.md", "42": "42_internet_ink.md", "43": "43_nz300_ink.md"}[SET]).write_text("\n".join(o) + "\n", encoding="utf-8")
+(ROOT / "reports" / {"37": "37_walls_ink.md", "38": "38_context_ink.md", "42": "42_internet_ink.md", "43": "43_nz300_ink.md", "44": "44_nz_sparse_ink.md", "45": "44_ss_sparse_ink.md", "46": "44_nz_sparse2_ink.md"}[SET]).write_text("\n".join(o) + "\n", encoding="utf-8")

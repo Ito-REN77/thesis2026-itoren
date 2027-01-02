@@ -1,4 +1,4 @@
-# 43 の数（experiments/explore_tools/tally43.py が作る）
+# 43 の数（experiments/explore_tools/tally43.py 43 が作る）
 
 論文の値（m64_R0.2_rect、GPU 版）。膨らみは同じ長さだけ外へ膨らませた線の VCC。Ink の解像度 500 は reports/43_nz300_ink.md の値。
 

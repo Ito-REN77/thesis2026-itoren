@@ -1,0 +1,513 @@
+[
+{
+"coll": "cptond_china_transit",
+"net": "taian_bus",
+"N": 4099,
+"E": 8460,
+"props": [
+"name",
+"name_en",
+"stop_id",
+"num_routes",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "kujala_public_transport",
+"net": "dublin_v1.0",
+"N": 4571,
+"E": 5567,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "obo_ontologies",
+"net": "hpo_2018",
+"N": 13867,
+"E": 17755,
+"props": [
+"term_id",
+"name",
+"definition",
+"synonyms",
+"xrefs",
+"subsets",
+"_pos"
+]
+},
+{
+"coll": "openstreetmap",
+"net": "05-AR-cities-street_networks:0535710_Jonesboro",
+"N": 4038,
+"E": 10230,
+"props": [
+"_graphml_vertex_id",
+"highway",
+"osmid",
+"ref",
+"x",
+"y"
+]
+},
+{
+"coll": "peeringdb",
+"net": "2012_02_01",
+"N": 5025,
+"E": 20026,
+"props": [
+"kind",
+"name",
+"peeringdb_id",
+"asn",
+"aka",
+"info_type",
+"info_scope",
+"info_traffic",
+"info_ratio",
+"policy_general",
+"irr_as_set",
+"info_prefixes4",
+"info_prefixes6",
+"city",
+"country",
+"region_continent",
+"latitude",
+"longitude",
+"created"
+]
+},
+{
+"coll": "cptond_china_transit",
+"net": "chengdu_bus",
+"N": 13817,
+"E": 33587,
+"props": [
+"name",
+"name_en",
+"stop_id",
+"num_routes",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "kujala_public_transport",
+"net": "sydney",
+"N": 24063,
+"E": 28815,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "obo_ontologies",
+"net": "go_2018",
+"N": 45032,
+"E": 95877,
+"props": [
+"term_id",
+"name",
+"namespace",
+"definition",
+"synonyms",
+"xrefs",
+"subsets",
+"_pos"
+]
+},
+{
+"coll": "openstreetmap",
+"net": "17-IL-counties-street_networks:17097_Lake_County",
+"N": 26681,
+"E": 68068,
+"props": [
+"_graphml_vertex_id",
+"highway",
+"osmid",
+"ref",
+"x",
+"y"
+]
+},
+{
+"coll": "peeringdb",
+"net": "2022_01_01",
+"N": 51614,
+"E": 112696,
+"props": [
+"kind",
+"name",
+"peeringdb_id",
+"asn",
+"aka",
+"info_type",
+"info_scope",
+"info_traffic",
+"info_ratio",
+"policy_general",
+"irr_as_set",
+"info_prefixes4",
+"info_prefixes6",
+"city",
+"country",
+"region_continent",
+"latitude",
+"longitude",
+"created"
+]
+},
+{
+"coll": "cptond_china_transit",
+"net": "shijiazhuang_bus",
+"N": 5146,
+"E": 11351,
+"props": [
+"name",
+"name_en",
+"stop_id",
+"num_routes",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "kujala_public_transport",
+"net": "lisbon_v1.0",
+"N": 7073,
+"E": 8982,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "obo_ontologies",
+"net": "uberon_2021",
+"N": 14439,
+"E": 32834,
+"props": [
+"term_id",
+"name",
+"namespace",
+"definition",
+"synonyms",
+"xrefs",
+"subsets",
+"is_external",
+"_pos"
+]
+},
+{
+"coll": "openstreetmap",
+"net": "05-AR-counties-street_networks:05115_Pope_County",
+"N": 5927,
+"E": 14193,
+"props": [
+"_graphml_vertex_id",
+"highway",
+"osmid",
+"ref",
+"x",
+"y"
+]
+},
+{
+"coll": "peeringdb",
+"net": "2015_05_01",
+"N": 9601,
+"E": 35955,
+"props": [
+"kind",
+"name",
+"peeringdb_id",
+"asn",
+"aka",
+"info_type",
+"info_scope",
+"info_traffic",
+"info_ratio",
+"policy_general",
+"irr_as_set",
+"info_prefixes4",
+"info_prefixes6",
+"city",
+"country",
+"region_continent",
+"latitude",
+"longitude",
+"created"
+]
+},
+{
+"coll": "cptond_china_transit",
+"net": "wuxi_bus",
+"N": 6972,
+"E": 17384,
+"props": [
+"name",
+"name_en",
+"stop_id",
+"num_routes",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "kujala_public_transport",
+"net": "brisbane",
+"N": 9645,
+"E": 11738,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "obo_ontologies",
+"net": "go_2010",
+"N": 31596,
+"E": 59358,
+"props": [
+"term_id",
+"name",
+"namespace",
+"definition",
+"synonyms",
+"xrefs",
+"subsets",
+"_pos"
+]
+},
+{
+"coll": "openstreetmap",
+"net": "44-RI-counties-street_networks:44009_Washington_County",
+"N": 9368,
+"E": 22648,
+"props": [
+"_graphml_vertex_id",
+"highway",
+"osmid",
+"ref",
+"x",
+"y"
+]
+},
+{
+"coll": "peeringdb",
+"net": "2018_12_01",
+"N": 32048,
+"E": 68903,
+"props": [
+"kind",
+"name",
+"peeringdb_id",
+"asn",
+"aka",
+"info_type",
+"info_scope",
+"info_traffic",
+"info_ratio",
+"policy_general",
+"irr_as_set",
+"info_prefixes4",
+"info_prefixes6",
+"city",
+"country",
+"region_continent",
+"latitude",
+"longitude",
+"created"
+]
+},
+{
+"coll": "cptond_china_transit",
+"net": "huizhou_bus",
+"N": 4181,
+"E": 9652,
+"props": [
+"name",
+"name_en",
+"stop_id",
+"num_routes",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "kujala_public_transport",
+"net": "detroit_v1.0",
+"N": 5683,
+"E": 5946,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "obo_ontologies",
+"net": "uberon_2012",
+"N": 7828,
+"E": 22098,
+"props": [
+"term_id",
+"name",
+"namespace",
+"definition",
+"synonyms",
+"xrefs",
+"subsets",
+"is_external",
+"_pos"
+]
+},
+{
+"coll": "openstreetmap",
+"net": "37-NC-counties-street_networks:37141_Pender_County",
+"N": 5016,
+"E": 11506,
+"props": [
+"_graphml_vertex_id",
+"highway",
+"osmid",
+"ref",
+"x",
+"y"
+]
+},
+{
+"coll": "peeringdb",
+"net": "2013_04_01",
+"N": 6083,
+"E": 23985,
+"props": [
+"kind",
+"name",
+"peeringdb_id",
+"asn",
+"aka",
+"info_type",
+"info_scope",
+"info_traffic",
+"info_ratio",
+"policy_general",
+"irr_as_set",
+"info_prefixes4",
+"info_prefixes6",
+"city",
+"country",
+"region_continent",
+"latitude",
+"longitude",
+"created"
+]
+},
+{
+"coll": "cptond_china_transit",
+"net": "qingdao_bus",
+"N": 9295,
+"E": 22353,
+"props": [
+"name",
+"name_en",
+"stop_id",
+"num_routes",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "kujala_public_transport",
+"net": "paris",
+"N": 11950,
+"E": 14781,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "obo_ontologies",
+"net": "go_2020",
+"N": 44117,
+"E": 90483,
+"props": [
+"term_id",
+"name",
+"namespace",
+"definition",
+"synonyms",
+"xrefs",
+"subsets",
+"_pos"
+]
+},
+{
+"coll": "openstreetmap",
+"net": "48-TX-counties-street_networks:48303_Lubbock_County",
+"N": 14737,
+"E": 40523,
+"props": [
+"_graphml_vertex_id",
+"highway",
+"osmid",
+"ref",
+"x",
+"y"
+]
+},
+{
+"coll": "peeringdb",
+"net": "2020_12_01",
+"N": 45750,
+"E": 96800,
+"props": [
+"kind",
+"name",
+"peeringdb_id",
+"asn",
+"aka",
+"info_type",
+"info_scope",
+"info_traffic",
+"info_ratio",
+"policy_general",
+"irr_as_set",
+"info_prefixes4",
+"info_prefixes6",
+"city",
+"country",
+"region_continent",
+"latitude",
+"longitude",
+"created"
+]
+}
+]

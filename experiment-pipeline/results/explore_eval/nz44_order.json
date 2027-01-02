@@ -1,0 +1,1225 @@
+[
+{
+"coll": "as_topology_sources",
+"net": "bgp_updates",
+"N": 17417,
+"E": 42484,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "biogrid",
+"net": "worm_v3.5.188",
+"N": 5789,
+"E": 22381,
+"props": [
+"name",
+"systematic_name",
+"biogrid_id",
+"entrez_id"
+]
+},
+{
+"coll": "bioplex",
+"net": "1.0_293T",
+"N": 7668,
+"E": 23744,
+"props": [
+"name",
+"symbol",
+"uniprot",
+"is_bait",
+"_pos"
+]
+},
+{
+"coll": "cptond_china_transit",
+"net": "shanghai_bus",
+"N": 17058,
+"E": 41912,
+"props": [
+"name",
+"name_en",
+"stop_id",
+"num_routes",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "debian_dependencies",
+"net": "potato",
+"N": 5447,
+"E": 19091,
+"props": [
+"name",
+"kind",
+"version",
+"component",
+"section",
+"priority",
+"essential",
+"architecture",
+"source",
+"maintainer",
+"installed_size",
+"size",
+"description",
+"_pos"
+]
+},
+{
+"coll": "digg_reply",
+"net": "digg_reply",
+"N": 30398,
+"E": 87627,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "erdos_collaboration",
+"net": "erdos99",
+"N": 6100,
+"E": 9939,
+"props": [
+"name",
+"erdos_number",
+"_pos"
+]
+},
+{
+"coll": "fullerene_structures",
+"net": "C4860",
+"N": 4860,
+"E": 7290,
+"props": [
+"label",
+"_pos"
+]
+},
+{
+"coll": "gb_public_transport",
+"net": "west_midlands",
+"N": 11743,
+"E": 15034,
+"props": [
+"station_id",
+"pos",
+"_pos"
+]
+},
+{
+"coll": "genetic_multiplex",
+"net": "Mus",
+"N": 7747,
+"E": 19843,
+"props": [
+"name",
+"nodeLabel",
+"_pos"
+]
+},
+{
+"coll": "gridkit",
+"net": "europe",
+"N": 13871,
+"E": 18804,
+"props": [
+"vid",
+"type",
+"voltage",
+"frequency",
+"name",
+"operator",
+"ref",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "hint_interactomes",
+"net": "mouse_cocomplex",
+"N": 6311,
+"E": 19495,
+"props": [
+"name",
+"gene",
+"_pos"
+]
+},
+{
+"coll": "human_brains",
+"net": "MRN1313_F6V_1_DTI_DS06481",
+"N": 6480,
+"E": 23702,
+"props": [
+"_graphml_vertex_id"
+]
+},
+{
+"coll": "human_interactome_2014",
+"net": "Lit-BM-13",
+"N": 5545,
+"E": 11045,
+"props": [
+"entrez_id",
+"name",
+"_pos"
+]
+},
+{
+"coll": "human_interactomes_ndex",
+"net": "huang2018_hprd",
+"N": 9465,
+"E": 37039,
+"props": [
+"represents",
+"name",
+"entrez_id"
+]
+},
+{
+"coll": "humannet",
+"net": "v2_mm_lc",
+"N": 5120,
+"E": 11336,
+"props": [
+"entrez_id",
+"name"
+]
+},
+{
+"coll": "huri",
+"net": "HI-II-14",
+"N": 4182,
+"E": 13633,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "inploid",
+"net": "inploid",
+"N": 39749,
+"E": 57276,
+"props": [
+"name",
+"rep",
+"t1",
+"t2",
+"t3",
+"t4",
+"t5",
+"_pos"
+]
+},
+{
+"coll": "iscas89_circuits",
+"net": "s38584.1",
+"N": 20717,
+"E": 34182,
+"props": [
+"name",
+"type",
+"primary_output",
+"_pos"
+]
+},
+{
+"coll": "itc99",
+"net": "b17_C",
+"N": 33741,
+"E": 63297,
+"props": [
+"name",
+"type"
+]
+},
+{
+"coll": "kleinberg_web",
+"net": "epa",
+"N": 4772,
+"E": 8965,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "kujala_public_transport",
+"net": "sydney_v1.0",
+"N": 24063,
+"E": 28815,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "matpower",
+"net": "case13659pegase",
+"N": 13659,
+"E": 20467,
+"props": [
+"bus_id",
+"bus_type",
+"pd",
+"qd",
+"gs",
+"bs",
+"area",
+"vm",
+"va",
+"base_kv",
+"zone",
+"vmax",
+"vmin",
+"n_gen",
+"gen_p",
+"gen_q",
+"gen_qmax",
+"gen_qmin",
+"gen_pmax",
+"gen_pmin",
+"_pos"
+]
+},
+{
+"coll": "mist",
+"net": "ppi_rat",
+"N": 7050,
+"E": 14969,
+"props": [
+"gene",
+"tax_id",
+"_pos"
+]
+},
+{
+"coll": "national_public_transport",
+"net": "ch_stations",
+"N": 35497,
+"E": 98368,
+"props": [
+"station_id",
+"name",
+"lat",
+"lon",
+"num_stops",
+"_pos"
+]
+},
+{
+"coll": "network_science_book",
+"net": "email",
+"N": 57194,
+"E": 103731,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "obo_ontologies",
+"net": "mondo_2026",
+"N": 59125,
+"E": 117320,
+"props": [
+"term_id",
+"name",
+"definition",
+"synonyms",
+"xrefs",
+"subsets",
+"is_external",
+"is_obsolete",
+"_pos"
+]
+},
+{
+"coll": "ocds_procurement",
+"net": "united_kingdom_119",
+"N": 6947,
+"E": 19010,
+"props": [
+"name",
+"identifier_scheme",
+"identifier_id",
+"country",
+"is_buyer",
+"is_supplier",
+"_pos"
+]
+},
+{
+"coll": "openstreetmap",
+"net": "12-FL-counties-street_networks:12099_Palm_Beach_County",
+"N": 48382,
+"E": 118149,
+"props": [
+"_graphml_vertex_id",
+"highway",
+"osmid",
+"ref",
+"x",
+"y"
+]
+},
+{
+"coll": "peeringdb",
+"net": "2022_07_01",
+"N": 54610,
+"E": 119073,
+"props": [
+"kind",
+"name",
+"peeringdb_id",
+"asn",
+"aka",
+"info_type",
+"info_scope",
+"info_traffic",
+"info_ratio",
+"policy_general",
+"irr_as_set",
+"info_prefixes4",
+"info_prefixes6",
+"city",
+"country",
+"region_continent",
+"latitude",
+"longitude",
+"created"
+]
+},
+{
+"coll": "pypsa_eur_grid",
+"net": "v0.6",
+"N": 6737,
+"E": 9974,
+"props": [
+"name",
+"voltage",
+"dc",
+"symbol",
+"under_construction",
+"osm_ids",
+"latitude",
+"longitude",
+"country",
+"_pos"
+]
+},
+{
+"coll": "python_dependency",
+"net": "python_dependency",
+"N": 58743,
+"E": 108399,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "rocketfuel",
+"net": "routers_1239",
+"N": 10332,
+"E": 12912,
+"props": [
+"uid",
+"name",
+"location",
+"location_from_dns",
+"backbone",
+"no_alias_response",
+"radius",
+"n_external",
+"_pos"
+]
+},
+{
+"coll": "rt_retweets",
+"net": "lolgop",
+"N": 9765,
+"E": 10324,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "scigrid_gas",
+"net": "v1.1.2",
+"N": 4675,
+"E": 6323,
+"props": [
+"name",
+"label",
+"latitude",
+"longitude",
+"country",
+"nuts_id",
+"num_compressors",
+"num_lngs",
+"num_storages",
+"num_productions",
+"num_consumers",
+"num_border_points",
+"_pos"
+]
+},
+{
+"coll": "tntp",
+"net": "sydney",
+"N": 33113,
+"E": 75379,
+"props": [
+"is_zone",
+"pos"
+]
+},
+{
+"coll": "us_roads",
+"net": "RI",
+"N": 53658,
+"E": 69213,
+"props": [
+"la",
+"lo",
+"_pos"
+]
+},
+{
+"coll": "viabundus",
+"net": "v1_3",
+"N": 17587,
+"E": 19283,
+"props": [
+"node_id",
+"has_record",
+"latitude",
+"longitude",
+"parent_id",
+"name",
+"alternative_names",
+"links",
+"zoomlevel",
+"is_settlement",
+"settlement_from",
+"settlement_to",
+"settlement_description",
+"is_town",
+"town_from",
+"town_to",
+"town_description",
+"is_fair",
+"fair_from",
+"fair_to",
+"fair_description",
+"is_toll",
+"toll_from",
+"toll_to",
+"toll_description",
+"is_bridge",
+"bridge_from",
+"bridge_to",
+"bridge_description",
+"is_staple",
+"staple_from",
+"staple_to",
+"staple_duration_of_stay",
+"staple_description",
+"is_ferry",
+"ferry_from",
+"ferry_to",
+"ferry_description",
+"is_harbour",
+"harbour_from",
+"harbour_to",
+"harbour_description",
+"is_lock",
+"lock_from",
+"lock_to",
+"lock_description",
+"ready",
+"_pos"
+]
+},
+{
+"coll": "virus_host_db",
+"net": "release_225",
+"N": 33502,
+"E": 33506,
+"props": [
+"tax_id",
+"is_virus",
+"name",
+"lineage",
+"refseq_ids",
+"kegg_genome",
+"kegg_disease",
+"disease",
+"_pos"
+]
+},
+{
+"coll": "wiki_talk",
+"net": "lv",
+"N": 41424,
+"E": 73900,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "word_adjacency",
+"net": "spanish",
+"N": 11586,
+"E": 45129,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "cptond_china_transit",
+"net": "luan_bus",
+"N": 6612,
+"E": 13528,
+"props": [
+"name",
+"name_en",
+"stop_id",
+"num_routes",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "human_interactomes_ndex",
+"net": "wright2025_bind",
+"N": 6109,
+"E": 16726,
+"props": [
+"represents",
+"name",
+"entrez_id"
+]
+},
+{
+"coll": "iscas89_circuits",
+"net": "s13207",
+"N": 8651,
+"E": 11834,
+"props": [
+"name",
+"type",
+"primary_output",
+"_pos"
+]
+},
+{
+"coll": "itc99",
+"net": "b21_opt_C",
+"N": 13168,
+"E": 27176,
+"props": [
+"name",
+"type"
+]
+},
+{
+"coll": "kujala_public_transport",
+"net": "adelaide_v1.0",
+"N": 7548,
+"E": 9257,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "matpower",
+"net": "case_ACTIVSg10k",
+"N": 10000,
+"E": 12706,
+"props": [
+"bus_id",
+"bus_type",
+"pd",
+"qd",
+"gs",
+"bs",
+"area",
+"vm",
+"va",
+"base_kv",
+"zone",
+"vmax",
+"vmin",
+"name",
+"n_gen",
+"gen_p",
+"gen_q",
+"gen_qmax",
+"gen_qmin",
+"gen_pmax",
+"gen_pmin",
+"_pos"
+]
+},
+{
+"coll": "obo_ontologies",
+"net": "mondo_2019",
+"N": 21875,
+"E": 39990,
+"props": [
+"term_id",
+"name",
+"definition",
+"synonyms",
+"xrefs",
+"subsets",
+"is_external",
+"is_obsolete",
+"_pos"
+]
+},
+{
+"coll": "openstreetmap",
+"net": "48-TX-urbanized_areas-street_networks:89326_Tyler_TX_Urbanized_Area",
+"N": 6427,
+"E": 17319,
+"props": [
+"_graphml_vertex_id",
+"highway",
+"osmid",
+"ref",
+"x",
+"y"
+]
+},
+{
+"coll": "peeringdb",
+"net": "2017_04_01",
+"N": 21041,
+"E": 47978,
+"props": [
+"kind",
+"name",
+"peeringdb_id",
+"asn",
+"aka",
+"info_type",
+"info_scope",
+"info_traffic",
+"info_ratio",
+"policy_general",
+"irr_as_set",
+"info_prefixes4",
+"info_prefixes6",
+"city",
+"country",
+"region_continent",
+"latitude",
+"longitude",
+"created"
+]
+},
+{
+"coll": "pypsa_eur_grid",
+"net": "v0.3",
+"N": 5848,
+"E": 8487,
+"props": [
+"name",
+"voltage",
+"dc",
+"symbol",
+"under_construction",
+"latitude",
+"longitude",
+"country",
+"_pos"
+]
+},
+{
+"coll": "rt_retweets",
+"net": "bahrain",
+"N": 4676,
+"E": 8007,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "tntp",
+"net": "birmingham",
+"N": 14639,
+"E": 33937,
+"props": [
+"is_zone",
+"pos"
+]
+},
+{
+"coll": "virus_host_db",
+"net": "release_209",
+"N": 17455,
+"E": 17823,
+"props": [
+"tax_id",
+"is_virus",
+"name",
+"lineage",
+"refseq_ids",
+"kegg_genome",
+"kegg_disease",
+"disease",
+"_pos"
+]
+},
+{
+"coll": "cptond_china_transit",
+"net": "tangshan_bus",
+"N": 4499,
+"E": 10242,
+"props": [
+"name",
+"name_en",
+"stop_id",
+"num_routes",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "itc99",
+"net": "b15_C",
+"N": 9371,
+"E": 17763,
+"props": [
+"name",
+"type"
+]
+},
+{
+"coll": "kujala_public_transport",
+"net": "prague",
+"N": 5147,
+"E": 6754,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "obo_ontologies",
+"net": "uberon_2014",
+"N": 12583,
+"E": 31544,
+"props": [
+"term_id",
+"name",
+"namespace",
+"definition",
+"synonyms",
+"xrefs",
+"subsets",
+"is_external",
+"_pos"
+]
+},
+{
+"coll": "openstreetmap",
+"net": "09-CT-counties-street_networks:09015_Windham_County",
+"N": 5032,
+"E": 12655,
+"props": [
+"_graphml_vertex_id",
+"highway",
+"osmid",
+"ref",
+"x",
+"y"
+]
+},
+{
+"coll": "peeringdb",
+"net": "2014_04_01",
+"N": 7598,
+"E": 29048,
+"props": [
+"kind",
+"name",
+"peeringdb_id",
+"asn",
+"aka",
+"info_type",
+"info_scope",
+"info_traffic",
+"info_ratio",
+"policy_general",
+"irr_as_set",
+"info_prefixes4",
+"info_prefixes6",
+"city",
+"country",
+"region_continent",
+"latitude",
+"longitude",
+"created"
+]
+},
+{
+"coll": "rt_retweets",
+"net": "p2",
+"N": 4902,
+"E": 6031,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "virus_host_db",
+"net": "release_204",
+"N": 16182,
+"E": 16273,
+"props": [
+"tax_id",
+"is_virus",
+"name",
+"lineage",
+"refseq_ids",
+"kegg_genome",
+"kegg_disease",
+"disease",
+"_pos"
+]
+},
+{
+"coll": "cptond_china_transit",
+"net": "hefei_bus",
+"N": 9051,
+"E": 20246,
+"props": [
+"name",
+"name_en",
+"stop_id",
+"num_routes",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "itc99",
+"net": "b21_C",
+"N": 21061,
+"E": 39505,
+"props": [
+"name",
+"type"
+]
+},
+{
+"coll": "kujala_public_transport",
+"net": "berlin_v1.0",
+"N": 4601,
+"E": 12094,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "obo_ontologies",
+"net": "go_2023",
+"N": 42769,
+"E": 86112,
+"props": [
+"term_id",
+"name",
+"namespace",
+"definition",
+"synonyms",
+"xrefs",
+"subsets",
+"_pos"
+]
+},
+{
+"coll": "openstreetmap",
+"net": "17-IL-counties-street_networks:17167_Sangamon_County",
+"N": 10883,
+"E": 28513,
+"props": [
+"_graphml_vertex_id",
+"highway",
+"osmid",
+"ref",
+"x",
+"y"
+]
+},
+{
+"coll": "peeringdb",
+"net": "2020_01_01",
+"N": 38988,
+"E": 82659,
+"props": [
+"kind",
+"name",
+"peeringdb_id",
+"asn",
+"aka",
+"info_type",
+"info_scope",
+"info_traffic",
+"info_ratio",
+"policy_general",
+"irr_as_set",
+"info_prefixes4",
+"info_prefixes6",
+"city",
+"country",
+"region_continent",
+"latitude",
+"longitude",
+"created"
+]
+},
+{
+"coll": "rt_retweets",
+"net": "mittromney",
+"N": 7974,
+"E": 8597,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "virus_host_db",
+"net": "release_213",
+"N": 17485,
+"E": 18087,
+"props": [
+"tax_id",
+"is_virus",
+"name",
+"lineage",
+"refseq_ids",
+"kegg_genome",
+"kegg_disease",
+"disease",
+"_pos"
+]
+},
+{
+"coll": "cptond_china_transit",
+"net": "xuancheng_bus",
+"N": 4502,
+"E": 9240,
+"props": [
+"name",
+"name_en",
+"stop_id",
+"num_routes",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "itc99",
+"net": "b15_opt",
+"N": 7577,
+"E": 16305,
+"props": [
+"name",
+"type"
+]
+},
+{
+"coll": "kujala_public_transport",
+"net": "winnipeg",
+"N": 5079,
+"E": 5846,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "obo_ontologies",
+"net": "hpo_2022",
+"N": 16810,
+"E": 21071,
+"props": [
+"term_id",
+"name",
+"definition",
+"synonyms",
+"xrefs",
+"subsets",
+"_pos"
+]
+},
+{
+"coll": "openstreetmap",
+"net": "47-TN-counties-street_networks:47089_Jefferson_County",
+"N": 4781,
+"E": 10968,
+"props": [
+"_graphml_vertex_id",
+"highway",
+"osmid",
+"ref",
+"x",
+"y"
+]
+},
+{
+"coll": "peeringdb",
+"net": "2012_10_01",
+"N": 5609,
+"E": 22237,
+"props": [
+"kind",
+"name",
+"peeringdb_id",
+"asn",
+"aka",
+"info_type",
+"info_scope",
+"info_traffic",
+"info_ratio",
+"policy_general",
+"irr_as_set",
+"info_prefixes4",
+"info_prefixes6",
+"city",
+"country",
+"region_continent",
+"latitude",
+"longitude",
+"created"
+]
+},
+{
+"coll": "cptond_china_transit",
+"net": "shaoxing_bus",
+"N": 12041,
+"E": 29565,
+"props": [
+"name",
+"name_en",
+"stop_id",
+"num_routes",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "itc99",
+"net": "b22_C",
+"N": 30686,
+"E": 57518,
+"props": [
+"name",
+"type"
+]
+},
+{
+"coll": "kujala_public_transport",
+"net": "melbourne_v1.0",
+"N": 19493,
+"E": 21737,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "obo_ontologies",
+"net": "go_2016",
+"N": 43896,
+"E": 94742,
+"props": [
+"term_id",
+"name",
+"namespace",
+"definition",
+"synonyms",
+"xrefs",
+"subsets",
+"_pos"
+]
+},
+{
+"coll": "openstreetmap",
+"net": "48-TX-counties-street_networks:48139_Ellis_County",
+"N": 21407,
+"E": 49366,
+"props": [
+"_graphml_vertex_id",
+"highway",
+"osmid",
+"ref",
+"x",
+"y"
+]
+},
+{
+"coll": "peeringdb",
+"net": "2021_07_01",
+"N": 49436,
+"E": 106436,
+"props": [
+"kind",
+"name",
+"peeringdb_id",
+"asn",
+"aka",
+"info_type",
+"info_scope",
+"info_traffic",
+"info_ratio",
+"policy_general",
+"irr_as_set",
+"info_prefixes4",
+"info_prefixes6",
+"city",
+"country",
+"region_continent",
+"latitude",
+"longitude",
+"created"
+]
+}
+]

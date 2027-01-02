@@ -13,20 +13,31 @@
     python experiments/explore_tools/make_nz.py select     # external/datasets/nz_meta/nets.json から順位つきの一覧
     python experiments/explore_tools/make_nz.py download   # 一覧の CSV を落とす
     python experiments/explore_tools/make_nz.py build      # 作る。results/explore_eval/nz43_names.txt に名前
+2 回目からは --batch 44 などを付ける（reports/44。BATCH に条件。前の回までに順位に入れたものは除く）。
 """
 import csv, io, json, math, re, subprocess, sys, zipfile
 from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
-CMD = sys.argv[1]; sys.argv = sys.argv[:1]
+CMD = sys.argv[1]
+B = sys.argv[sys.argv.index("--batch") + 1] if "--batch" in sys.argv else "43"
+sys.argv = sys.argv[:1]
 sys.path.insert(0, str(HERE))
 import make_large as m          # noqa: E402
 import make_more as mm          # noqa: E402
 D = m.D
 META = D / "nz_meta"; RAW = D / "nz"
 ROOT = HERE.parents[1]
-NAMES = ROOT / "results" / "explore_eval" / "nz43_names.txt"
-LIST = ROOT / "results" / "explore_eval" / "nz43_order.json"
+NAMES = ROOT / "results" / "explore_eval" / f"nz{B}_names.txt"
+LIST = ROOT / "results" / "explore_eval" / f"nz{B}_order.json"
+# 回ごとの条件: (ノードの範囲, エッジの範囲, エッジ数 / ノード数の範囲, 作る数の上限)。
+# 44: 43 で VCC が良かった向き（ノードが多く、まばら）に限る。43 の結果を見て決め、44 の結果を見る前に固定した
+BATCH = {"43": ((300, 30000), (500, 80000), (0, 1e9), 300),
+         "44": ((4000, 60000), (4000, 120000), (1, 4), 10 ** 6),
+         # 46: 44 と同じ条件。44・45（SuiteSparse）で 100 個に届かなかったので、候補が 20 個以上ある集まりから、別の分位点でもう 6 個まで取る
+         #（Network Repository も見たが、条件に合うものはほとんどが使ったデータの写しだった）
+         "46": ((4000, 60000), (4000, 120000), (1, 4), 10 ** 6)}
+QUANT_B = {"46": ((0.05, 20), (0.95, 20), (0.35, 20), (0.65, 20), (0.15, 20), (0.85, 20))}
 csv.field_size_limit(1 << 30)
 # これまでに使ったものと同じデータ
 EXCLUDE = {"amazon_coauthor_shchur", "bitcoin_alpha", "bitcoin_trust", "citeseer_linqs", "cora", "cora_linqs", "deezer_friends",
@@ -39,6 +50,11 @@ GEO = (("latitude", "longitude"), ("lat", "lon"), ("lat", "lng"), ("lat", "long"
 
 def select():
     d = json.load(open(META / "nets.json", encoding="utf-8"))
+    (n0, n1), (e0, e1), (r0, r1), _ = BATCH[B]
+    used = set()
+    for b in BATCH:                              # 前の回までに順位に入れたもの
+        if int(b) < int(B) and (ROOT / "results" / "explore_eval" / f"nz{b}_order.json").exists() and b != "45":
+            used |= {(o["coll"], o["net"]) for o in json.load(open(ROOT / "results" / "explore_eval" / f"nz{b}_order.json"))}
     coll = {}
     for k, v in sorted(d.items()):
         if v["restricted"] or k in EXCLUDE:
@@ -47,13 +63,14 @@ def select():
         items = [(k, k, an)] if len(v["nets"]) == 1 and "num_vertices" in an else [(k, n, an[n]) for n in v["nets"] if n in an]
         for c, n, a in items:
             N, E = a.get("num_vertices") or 0, a.get("num_edges") or 0
-            if 300 <= N <= 30000 and 500 <= E <= 80000 and not a.get("is_bipartite"):
+            if (c, n) not in used and n0 <= N <= n1 and e0 <= E <= e1 and r0 <= E / max(N, 1) <= r1 and not a.get("is_bipartite"):
                 props = [p[0] for p in a.get("vertex_properties", [])]
                 coll.setdefault(c, []).append((E, n, N, props))
-    tiers = [[] for _ in QUANT]
+    Q = QUANT_B.get(B, QUANT)
+    tiers = [[] for _ in Q]
     for c, L in sorted(coll.items()):
         L.sort()
-        for T, (q, k) in zip(tiers, QUANT):
+        for T, (q, k) in zip(tiers, Q):
             if len(L) >= k:
                 T.append((c, L[min(len(L) - 1, int(q * len(L)))]))
     order, seen = [], set()
@@ -69,7 +86,7 @@ def zpath(o):
     return RAW / f"{o['coll']}__{o['net']}.csv.zip"
 
 
-def download(limit=420):
+def download(limit=10 ** 6):
     RAW.mkdir(exist_ok=True)
     for o in json.load(open(LIST))[:limit]:
         f = zpath(o)
@@ -130,7 +147,8 @@ def check(n):
     return grid <= 8000, len(g["edges"]), grid
 
 
-def build(target=300):
+def build():
+    target = BATCH[B][3]
     ok, log = [], []
     fail = ROOT / "results" / "explore_eval" / "strong" / "cubu_failed.txt"
     fail = {l.split("\t")[0] for l in fail.read_text(encoding="utf-8").splitlines()} if fail.exists() else set()
@@ -151,7 +169,7 @@ def build(target=300):
         else:
             log.append((o["coll"], o["net"], f"外した（エッジ {E}、グリッド {grid:.0f}²）"))
         NAMES.write_text("\n".join(ok) + "\n", newline="\n")
-    json.dump(log, open(ROOT / "results" / "explore_eval" / "nz43_skipped.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    json.dump(log, open(ROOT / "results" / "explore_eval" / f"nz{B}_skipped.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(f"作った {len(ok)} 個、外した {len(log)} 個")
 
 

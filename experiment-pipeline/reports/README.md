@@ -46,3 +46,4 @@
 | 41 | [41_cubu_worst.md](41_cubu_worst.md) | CUBu の VCC が直線より悪くなるデータを、実データ 281 個から探した。Twitch（UMAP で置いた）と米国東部のチェックインが最も悪い。悪化はおよそ 1.2 倍台が上限で、特徴量との相関は弱い | （official-baselines の PR） |
 | 42 | [42_internet.md](42_internet.md) | 40・41 で釣り合いの良かった種類（まばらでハブのある、FR で置いたグラフ）を新しく 24 個入手した（SNAP の AS・Oregon・Gnutella、Network Repository）。上限つきの組は VCC が 24 個すべてで直線と CUBu より低く、Ink は解像度 1000 で 20 個が CUBu より良い。解像度 500 では Ink はすべて負け | （official-baselines の PR） |
 | 43 | [43_nz300.md](43_nz300.md) | Netzschleuder から、結果を見る前に決めた選び方で新しいデータを 300 個取った（1 つの集まりから多くても 6 個）。VCC が直線より低いのは 300 個中 61 個、CUBu より低いのは 185 個で、40 までより弱い。ノードが多くまばらなほど良く、ノードが少なく密なほど悪い。解像度 500 の Ink と長さはすべて負け | （official-baselines の PR） |
+| 44 | [44_sparse_until100.md](44_sparse_until100.md) | 43 の傾向（ノードが多くまばら）に合うデータを、VCC が直線と CUBu の両方より低いものが 100 個になるまで取った（Netzschleuder 2 回、SuiteSparse 1 回）。絞った 91 個中 45 個が勝ち、43 と合わせて 106 個で止めた。解像度 500 の Ink と長さは 43 と同じく負け | （official-baselines の PR） |

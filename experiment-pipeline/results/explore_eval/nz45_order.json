@@ -1,0 +1,86 @@
+[
+{
+"coll": "AG-Monien",
+"net": "bfly",
+"N": 49152,
+"E": 98304.0,
+"kind": "undirected graph sequence"
+},
+{
+"coll": "DIMACS10",
+"net": "nh2010",
+"N": 48837,
+"E": 117275.0,
+"kind": "undirected weighted graph"
+},
+{
+"coll": "Gaertner",
+"net": "big",
+"N": 13209,
+"E": 45732.5,
+"kind": "directed weighted graph"
+},
+{
+"coll": "Gleich",
+"net": "wb-cs-stanford",
+"N": 9914,
+"E": 36854,
+"kind": "directed graph"
+},
+{
+"coll": "HB",
+"net": "bcspwr10",
+"N": 5300,
+"E": 10921.0,
+"kind": "power network problem"
+},
+{
+"coll": "ML_Graph",
+"net": "usps_norm_5NN",
+"N": 11000,
+"E": 40556.0,
+"kind": "undirected weighted graph"
+},
+{
+"coll": "Pajek",
+"net": "dictionary28",
+"N": 52652,
+"E": 89038.0,
+"kind": "undirected graph"
+},
+{
+"coll": "TAMU_SmartGridCenter",
+"net": "ACTIVSg2000",
+"N": 4000,
+"E": 14668.0,
+"kind": "power network problem"
+},
+{
+"coll": "DIMACS10",
+"net": "fe_sphere",
+"N": 16386,
+"E": 49152.0,
+"kind": "undirected graph"
+},
+{
+"coll": "Pajek",
+"net": "geom",
+"N": 7343,
+"E": 11898.0,
+"kind": "undirected weighted graph"
+},
+{
+"coll": "DIMACS10",
+"net": "fe_4elt2",
+"N": 11143,
+"E": 32818.0,
+"kind": "undirected graph"
+},
+{
+"coll": "DIMACS10",
+"net": "vt2010",
+"N": 32580,
+"E": 77799.0,
+"kind": "undirected weighted graph"
+}
+]

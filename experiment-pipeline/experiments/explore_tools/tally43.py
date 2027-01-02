@@ -1,20 +1,39 @@
 """reports/43: Netzschleuder の 300 個（論文の値 m64_R0.2_rect）で、CUBu・直線・膨らみとの勝ち負けを数える。
 strong_full.py eval --set 43 と ink37.py --set 43 の後に走らせる。表を reports/43_nz300_count_tables.md に書く。
-1 段目だけ（1 つの集まりから 1 個）の数と、置き方（緯度経度か FR か）と、集まりの分野（Netzschleuder の最初のタグ）ごとの数も出す。
+1 段目だけ（1 つの集まりから 1 個）の数と、置き方（緯度経度か FR か）と、集まりの分野（Netzschleuder の最初のタグ、SuiteSparse は kind）ごとの数も出す。
     python experiments/explore_tools/tally43.py
+    python experiments/explore_tools/tally43.py 44     # reports/44（表は reports/44_nz_sparse_count_tables.md）
+    python experiments/explore_tools/tally43.py wins   # 43〜46 で VCC が直線と CUBu の両方より低いものの一覧（reports/44_wins.md）
 """
-import json, re
+import json, re, sys
 from collections import defaultdict
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 EV = ROOT / "results" / "explore_eval"
 V = "m64_R0.2_rect"
-names = EV.joinpath("nz43_names.txt").read_text().split()
-order = json.load(open(EV / "nz43_order.json"))
+SET = sys.argv[1] if len(sys.argv) > 1 else "43"
+if SET == "wins":
+    o = ["# 43〜46 で VCC が直線と CUBu の両方より低かったもの（experiments/explore_tools/tally43.py wins が作る）", "",
+         "論文の値（m64_R0.2_rect、GPU 版）。", "", "| 回 | データ | ノード | エッジ | VCC 直線 | VCC 提案 | VCC CUBu | Ink 提案（1000） | Ink CUBu（1000） |", "|---|---|--:|--:|--:|--:|--:|--:|--:|"]
+    k = 0
+    for b in ("43", "44", "45", "46"):
+        for n in EV.joinpath(f"nz{b}_names.txt").read_text().split():
+            r = json.load(open(EV / "strong" / f"{n}.s{b}.eval.json"))
+            if r[V]["vcc"] < r["straight"]["vcc"] and r[V]["vcc"] < r["cubu"]["vcc"]:
+                g = json.load(open(ROOT / "external" / "datasets" / "built" / f"{n}.json")); k += 1
+                o.append(f"| {b} | {n} | {len(g['nodes'])} | {len(g['edges'])} | {r['straight']['vcc']:.3f} | {r[V]['vcc']:.3f} | {r['cubu']['vcc']:.3f} | "
+                         f"{r[V]['ink_reduction']:.1%} | {r['cubu']['ink_reduction']:.1%} |")
+    o.insert(3, f"合計 {k} 個。")
+    (ROOT / "reports" / "44_wins.md").write_text("\n".join(o) + "\n", encoding="utf-8"); print(k); sys.exit()
+STEM = {"43": "43_nz300", "44": "44_nz_sparse", "45": "44_ss_sparse", "46": "44_nz_sparse2"}[SET]
+names = EV.joinpath(f"nz{SET}_names.txt").read_text().split()
+order = json.load(open(EV / f"nz{SET}_order.json"))
 meta = json.load(open(ROOT / "external" / "datasets" / "nz_meta" / "nets.json", encoding="utf-8"))
 
 
 def nm(o):
+    if "kind" in o:                                    # 45（SuiteSparse、make_ss45.py の名前）
+        return "ss_" + (o["coll"] + "_" + o["net"]).lower().replace("-", "_").replace(".", "_")
     s = o["coll"] if o["net"] == o["coll"] else f"{o['coll']}_{o['net']}"
     return "nz_" + re.sub(r"[^a-z0-9_]", "_", s.lower())[:60]
 
@@ -30,7 +49,7 @@ for o in order:
 # Ink を 2 つの解像度で（ink37 の表）
 ink = {}
 cur = None
-for l in (ROOT / "reports" / "43_nz300_ink.md").read_text(encoding="utf-8").splitlines():
+for l in (ROOT / "reports" / f"{STEM}_ink.md").read_text(encoding="utf-8").splitlines():
     c = [x.strip() for x in l.strip("|").split("|")]
     if len(c) == 4 and c[2].endswith("%") and c[1] in (V, "cubu"):
         cur = c[0] or cur
@@ -48,16 +67,16 @@ ROWS = [("VCC が直線より低い", lambda r, n: r[V]["vcc"] < r["straight"]["
         ("VCC と Ink（1000）の両方で CUBu に勝つ", lambda r, n: r[V]["vcc"] < r["cubu"]["vcc"] and r[V]["ink_reduction"] > r["cubu"]["ink_reduction"]),
         ("5 つの評価すべてで CUBu に負けない（Ink は 1000）", lambda r, n: r[V]["vcc"] < r["cubu"]["vcc"] and r[V]["ink_reduction"] > r["cubu"]["ink_reduction"]
          and r[V]["distortion"] <= r["cubu"]["distortion"] and r[V]["outside"] <= r["cubu"]["outside"] and r[V]["vcc"] < r[V]["bulge_vcc"])]
-R = {n: json.load(open(EV / "strong" / f"{n}.s43.eval.json")) for n in names}
-groups = {"300 個すべて": names, "1 段目だけ（1 つの集まりから 1 個）": [n for n in names if info[n].get("tier1")],
+R = {n: json.load(open(EV / "strong" / f"{n}.s{SET}.eval.json")) for n in names}
+groups = {f"{len(names)} 個すべて": names, "1 段目だけ（1 つの集まりから 1 個）": [n for n in names if info[n].get("tier1")],
           "緯度経度で置いたもの": [n for n in names if n.endswith("_geo")], "FR で置いたもの": [n for n in names if n.endswith("_fr")]}
-o = ["# 43 の数（experiments/explore_tools/tally43.py が作る）", "",
-     f"論文の値（{V}、GPU 版）。膨らみは同じ長さだけ外へ膨らませた線の VCC。Ink の解像度 500 は reports/43_nz300_ink.md の値。", "",
+o = [f"# {SET} の数（experiments/explore_tools/tally43.py {SET} が作る）", "",
+     f"論文の値（{V}、GPU 版）。膨らみは同じ長さだけ外へ膨らませた線の VCC。Ink の解像度 500 は reports/{STEM}_ink.md の値。", "",
      "| | " + " | ".join(f"{g}（{len(L)}）" for g, L in groups.items()) + " |", "|---|" + "--:|" * len(groups)]
 for k, f in ROWS:
     o.append(f"| {k} | " + " | ".join(str(sum(bool(f(R[n], n)) for n in L)) for L in groups.values()) + " |")
 # 分野ごと
-tag = {n: (meta[info[n]["coll"]]["tags"] or ["なし"])[0] for n in names}
+tag = {n: info[n]["kind"] if "kind" in info[n] else (meta[info[n]["coll"]]["tags"] or ["なし"])[0] for n in names}
 by = defaultdict(list)
 for n in names:
     by[tag[n]].append(n)
@@ -89,5 +108,5 @@ for n in names:
     o.append(f"| {n} | {info[n]['coll']} | {tag[n]} | {len(g['nodes'])} | {len(g['edges'])} | {r['straight']['vcc']:.3f} | {r[V]['vcc']:.3f} | {r['cubu']['vcc']:.3f} | "
              f"{r[V]['bulge_vcc']:.3f} | {r[V]['ink_reduction']:.1%} | {r['cubu']['ink_reduction']:.1%} | {ink[n, V][0]:.1%} | {ink[n, 'cubu'][0]:.1%} | "
              f"{r[V]['distortion']:.3f} | {r['cubu']['distortion']:.3f} |")
-(ROOT / "reports" / "43_nz300_count_tables.md").write_text("\n".join(o) + "\n", encoding="utf-8")
+(ROOT / "reports" / f"{STEM}_count_tables.md").write_text("\n".join(o) + "\n", encoding="utf-8")
 print("\n".join(o[:6 + len(ROWS)]))
