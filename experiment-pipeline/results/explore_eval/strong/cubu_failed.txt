@@ -1,1 +1,2 @@
 nz_obo_ontologies_go_2009_fr	IndexError: index 0 is out of bounds for axis 0 with size 0
+eb_amazon0302_fr	IndexError: index 0 is out of bounds for axis 0 with size 0

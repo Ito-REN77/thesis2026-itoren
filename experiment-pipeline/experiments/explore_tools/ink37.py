@@ -14,7 +14,7 @@ sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
 from fermat_grid_eb import load_dataset  # noqa: E402
 if "--set" not in sys.argv:
     sys.argv[1:1] = ["--set", "37"]
-from strong_full import VARIANTS, SET  # noqa: E402  （strong_full が --set 37 を sys.argv から取り除く）
+from strong_full import VARIANTS, SET, path  # noqa: E402  （strong_full が --set 37 を sys.argv から取り除く）
 OUT = ROOT / "external" / "datasets" / "out"
 RES = (500, 1000)
 
@@ -32,7 +32,7 @@ o = [f"# {SET} の Ink を解像度 500 と 1000 で（experiments/explore_tools
      "直線に対するインクの減り。大きいほど良い。しきい値 50（評価と同じ）。", "",
      "| データ | 描画 | Ink 500 | Ink 1000 |", "|---|---|--:|--:|"]
 for name in sys.argv[1:]:
-    _, pos, s, t = load_dataset(ROOT / "external" / "datasets" / "built" / f"{name}.json")
+    _, pos, s, t = load_dataset(path(name))          # built になければ <ROOT>/<name>.json（airlines、eurosis）
     C = {"直線": np.stack([pos[s], pos[t]], 1).astype(float)}
     C |= {v: np.load(OUT / f"{name}.{v}.npy").astype(float) for v, *_ in VARIANTS}
     C["cubu"] = np.load(OUT / f"{name}.cubu.npy").astype(float)
@@ -43,4 +43,4 @@ for name in sys.argv[1:]:
         if k != "直線":
             o.append(f"| {name if k == VARIANTS[0][0] else ''} | {k} | " + " | ".join(f"{1 - n[k][i] / n['直線'][i]:.1%}" for i in range(len(RES))) + " |")
     print(name, "done", flush=True)
-(ROOT / "reports" / {"37": "37_walls_ink.md", "38": "38_context_ink.md", "42": "42_internet_ink.md", "43": "43_nz300_ink.md", "44": "44_nz_sparse_ink.md", "45": "44_ss_sparse_ink.md", "46": "44_nz_sparse2_ink.md"}[SET]).write_text("\n".join(o) + "\n", encoding="utf-8")
+(ROOT / "reports" / {"37": "37_walls_ink.md", "38": "38_context_ink.md", "42": "42_internet_ink.md", "43": "43_nz300_ink.md", "44": "44_nz_sparse_ink.md", "45": "44_ss_sparse_ink.md", "46": "44_nz_sparse2_ink.md", "eb": "45_eb_bench_ink.md"}[SET]).write_text("\n".join(o) + "\n", encoding="utf-8")
