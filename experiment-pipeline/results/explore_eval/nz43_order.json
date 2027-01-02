@@ -1,0 +1,5207 @@
+[
+{
+"coll": "advogato",
+"net": "advogato",
+"N": 14008,
+"E": 56461,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "air500",
+"net": "air500",
+"N": 500,
+"E": 24009,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "airports_struc2vec",
+"net": "usa",
+"N": 1190,
+"E": 13599,
+"props": [
+"id",
+"activity",
+"_pos"
+]
+},
+{
+"coll": "amazon_webbase",
+"net": "amazon_webbase",
+"N": 2880,
+"E": 5037,
+"props": [
+"url",
+"_pos"
+]
+},
+{
+"coll": "aminer_social_influence",
+"net": "coauthors_T24_sub0",
+"N": 1127,
+"E": 6690,
+"props": [
+"name",
+"papers",
+"_pos"
+]
+},
+{
+"coll": "anybeat",
+"net": "anybeat",
+"N": 12645,
+"E": 67053,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "arabidopsis_interactome",
+"net": "arabidopsis_interactome",
+"N": 4866,
+"E": 11374,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "arxiv_authors",
+"net": "GrQc",
+"N": 26197,
+"E": 28980,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "as_topology_sources",
+"net": "whois",
+"N": 7485,
+"E": 56973,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "austria_comorbidity",
+"net": "raw_icd_male",
+"N": 1080,
+"E": 35926,
+"props": [
+"name",
+"icd_code",
+"description",
+"short_description",
+"long_description",
+"patients",
+"_pos"
+]
+},
+{
+"coll": "baad_terrorist_orgs",
+"net": "co_location",
+"N": 394,
+"E": 4545,
+"props": [
+"name",
+"fatalities19982005",
+"statespond",
+"masterccode",
+"orgage",
+"containrelig",
+"containethno",
+"leftnoreligethno",
+"ordsize",
+"purerelig",
+"pureethno",
+"religethno",
+"containrelig2",
+"containethno2",
+"islam",
+"degree",
+"terrstrong",
+"_pos"
+]
+},
+{
+"coll": "bible_nouns",
+"net": "bible_nouns",
+"N": 1773,
+"E": 9131,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "biogrid",
+"net": "fission_yeast_v3.5.188",
+"N": 4502,
+"E": 79129,
+"props": [
+"name",
+"systematic_name",
+"biogrid_id",
+"entrez_id"
+]
+},
+{
+"coll": "bioplex",
+"net": "3.0_HCT116_directed",
+"N": 10115,
+"E": 77184,
+"props": [
+"name",
+"symbol",
+"is_bait",
+"_pos"
+]
+},
+{
+"coll": "bnlearn",
+"net": "munin",
+"N": 1041,
+"E": 1397,
+"props": [
+"name",
+"n_states",
+"states",
+"_pos"
+]
+},
+{
+"coll": "board_directors",
+"net": "net1m_2007-05-01",
+"N": 1546,
+"E": 4441,
+"props": [
+"vid",
+"name",
+"gender",
+"_pos"
+]
+},
+{
+"coll": "brain_coactivation",
+"net": "rsfmri",
+"N": 638,
+"E": 18625,
+"props": [
+"coord",
+"_pos"
+]
+},
+{
+"coll": "budapest_connectome",
+"net": "all_20k",
+"N": 1015,
+"E": 71604,
+"props": [
+"dn_fsname",
+"dn_hemisphere",
+"dn_name",
+"dn_region",
+"_pos"
+]
+},
+{
+"coll": "california_estuaries",
+"net": "metaweb",
+"N": 500,
+"E": 11270,
+"props": [
+"node_id",
+"species_id",
+"stage_id",
+"stage",
+"name",
+"organismal_group",
+"node_type",
+"resolution",
+"resolution_notes",
+"feeding",
+"lifestyle_stage",
+"lifestyle_species",
+"consumer_strategy",
+"mobility",
+"kingdom",
+"phylum",
+"subphylum",
+"class",
+"subclass",
+"order",
+"suborder",
+"family",
+"genus",
+"specific_epithet",
+"notes",
+"in_csm",
+"in_epb",
+"in_bsq",
+"_pos"
+]
+},
+{
+"coll": "celegans_2019",
+"net": "male_chemical_corrected",
+"N": 575,
+"E": 5306,
+"props": [
+"node_type",
+"node_subtype",
+"name",
+"_pos"
+]
+},
+{
+"coll": "celegans_genetic_byrne",
+"net": "celegans_genetic_byrne",
+"N": 454,
+"E": 49651,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "celegans_interactomes",
+"net": "Phenotypes",
+"N": 912,
+"E": 22738,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "celegans_metabolic",
+"net": "celegans_metabolic",
+"N": 453,
+"E": 4596,
+"props": [
+"_graphml_vertex_id",
+"id",
+"name",
+"x",
+"y",
+"z",
+"_pos"
+]
+},
+{
+"coll": "chess",
+"net": "chess",
+"N": 7301,
+"E": 65053,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "chicago_road",
+"net": "chicago_road",
+"N": 12982,
+"E": 39018,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "cisco_hosts",
+"net": "g12",
+"N": 2454,
+"E": 55451,
+"props": [
+"host_id"
+]
+},
+{
+"coll": "cjeu_citations",
+"net": "cjeu_citations",
+"N": 14323,
+"E": 43780,
+"props": [
+"celex",
+"has_metadata",
+"case_label",
+"ecli",
+"case_type",
+"judge",
+"advocate",
+"country",
+"chamber",
+"lodge_date",
+"document_date",
+"ruling_title",
+"ruling_name",
+"ruling_type",
+"ruling_content",
+"joined_cases",
+"topics",
+"_pos"
+]
+},
+{
+"coll": "codex_kg",
+"net": "codex_s",
+"N": 2034,
+"E": 36543,
+"props": [
+"wikidata_id",
+"label",
+"description",
+"wikipedia_url",
+"types",
+"_pos"
+]
+},
+{
+"coll": "collectri",
+"net": "source",
+"N": 7792,
+"E": 48681,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "collins_philosophers",
+"net": "master_pupil",
+"N": 1307,
+"E": 779,
+"props": [
+"name",
+"info",
+"date",
+"stature",
+"school",
+"_pos"
+]
+},
+{
+"coll": "collins_yeast",
+"net": "collins_yeast",
+"N": 1622,
+"E": 9070,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "compgeom_collab",
+"net": "compgeom_collab",
+"N": 7343,
+"E": 11898,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "congress_twitter",
+"net": "congress_twitter",
+"N": 475,
+"E": 13289,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "copenhagen",
+"net": "sms",
+"N": 568,
+"E": 24333,
+"props": [
+"id",
+"female",
+"_pos"
+]
+},
+{
+"coll": "cora_arxiv_dblp",
+"net": "arxiv_acl",
+"N": 12820,
+"E": 24638,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "cpan",
+"net": "distributions",
+"N": 2740,
+"E": 5426,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "cptond_china_transit",
+"net": "beijing_bus",
+"N": 16306,
+"E": 44283,
+"props": [
+"name",
+"name_en",
+"stop_id",
+"num_routes",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "cricsheet",
+"net": "matches",
+"N": 535,
+"E": 23193,
+"props": [
+"name",
+"gender",
+"team_type",
+"_pos"
+]
+},
+{
+"coll": "cs_phd",
+"net": "cs_phd",
+"N": 1025,
+"E": 1043,
+"props": [
+"name",
+"year",
+"_pos"
+]
+},
+{
+"coll": "cube_sudoku",
+"net": "cube_sudoku",
+"N": 386,
+"E": 4428,
+"props": [
+"x",
+"y",
+"z",
+"faces",
+"face_count",
+"givens",
+"solution",
+"_pos"
+]
+},
+{
+"coll": "darkweb",
+"net": "darkweb",
+"N": 7178,
+"E": 25104,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "debian_dependencies",
+"net": "woody",
+"N": 10913,
+"E": 44972,
+"props": [
+"name",
+"kind",
+"version",
+"component",
+"section",
+"priority",
+"essential",
+"architecture",
+"source",
+"maintainer",
+"installed_size",
+"size",
+"description",
+"_pos"
+]
+},
+{
+"coll": "dnc",
+"net": "dnc",
+"N": 2029,
+"E": 12085,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "dracor",
+"net": "ger_kraus-die-letzten-tage-der-menschheit",
+"N": 925,
+"E": 12425,
+"props": [
+"name",
+"id",
+"sex",
+"gender",
+"role",
+"is_group",
+"wikidata",
+"num_scenes",
+"num_speech_acts",
+"num_words",
+"_pos"
+]
+},
+{
+"coll": "drosophila_flybi",
+"net": "drosophila_flybi",
+"N": 2939,
+"E": 8723,
+"props": [
+"code",
+"name",
+"_pos"
+]
+},
+{
+"coll": "ecoli_transcription",
+"net": "v1.1",
+"N": 423,
+"E": 578,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "ego_social",
+"net": "gplus_100329698645326486178",
+"N": 2213,
+"E": 79586,
+"props": [
+"name",
+"feat",
+"circles",
+"_pos"
+]
+},
+{
+"coll": "endow_sites",
+"net": "mosuo_yongning",
+"N": 347,
+"E": 517,
+"props": [
+"name",
+"ability_to_work",
+"age",
+"birth_year",
+"gender",
+"group",
+"household",
+"location",
+"marital_status",
+"occupation",
+"relationship_to_head",
+"status",
+"wealth",
+"years_of_education",
+"_pos"
+]
+},
+{
+"coll": "erdos_collaboration",
+"net": "erdos02",
+"N": 6927,
+"E": 11850,
+"props": [
+"name",
+"erdos_number",
+"_pos"
+]
+},
+{
+"coll": "eu_airlines",
+"net": "eu_airlines",
+"N": 450,
+"E": 3588,
+"props": [
+"name",
+"nodeLabel",
+"nodeLong",
+"nodeLat",
+"_pos"
+]
+},
+{
+"coll": "euroroad",
+"net": "euroroad",
+"N": 1177,
+"E": 1469,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "eva_ownership",
+"net": "eva_ownership",
+"N": 8325,
+"E": 6726,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "faa_routes",
+"net": "faa_routes",
+"N": 1226,
+"E": 2615,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "facebook_friends",
+"net": "facebook_friends",
+"N": 362,
+"E": 1988,
+"props": [
+"_graphml_vertex_id",
+"context_0",
+"context_1",
+"context_2",
+"context_3",
+"_pos"
+]
+},
+{
+"coll": "facebook_organizations",
+"net": "L1",
+"N": 5793,
+"E": 45266,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "facebook_slavko",
+"net": "facebook_slavko",
+"N": 334,
+"E": 2218,
+"props": []
+},
+{
+"coll": "faculty_hiring_us",
+"net": "academia",
+"N": 3284,
+"E": 61936,
+"props": [
+"id",
+"name",
+"ranked",
+"non_attrition",
+"attrition",
+"_pos"
+]
+},
+{
+"coll": "fedivertex",
+"net": "pleroma_federation_2026_01",
+"N": 450,
+"E": 77681,
+"props": [
+"host",
+"has_record",
+"version",
+"users",
+"statuses",
+"languages",
+"registration_enabled",
+"_pos"
+]
+},
+{
+"coll": "fifa_committees",
+"net": "2015",
+"N": 450,
+"E": 5022,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "fullerene_structures",
+"net": "C6000",
+"N": 6000,
+"E": 9000,
+"props": [
+"label",
+"_pos"
+]
+},
+{
+"coll": "fungal_networks",
+"net": "Ag_M_I+4R_U_N_42d_1",
+"N": 2366,
+"E": 3665,
+"props": [
+"coordinates",
+"_pos"
+]
+},
+{
+"coll": "game_thrones",
+"net": "all_books",
+"N": 796,
+"E": 2823,
+"props": [
+"name",
+"id",
+"_pos"
+]
+},
+{
+"coll": "garfield_citations",
+"net": "zewail",
+"N": 6752,
+"E": 54253,
+"props": [
+"name",
+"year",
+"gcs",
+"reference",
+"_pos"
+]
+},
+{
+"coll": "gb_public_transport",
+"net": "london",
+"N": 16259,
+"E": 18295,
+"props": [
+"station_id",
+"pos",
+"_pos"
+]
+},
+{
+"coll": "gd2006_java",
+"net": "gd2006_java",
+"N": 1538,
+"E": 8032,
+"props": [
+"name"
+]
+},
+{
+"coll": "genetic_multiplex",
+"net": "Sacchpomb",
+"N": 4092,
+"E": 63677,
+"props": [
+"name",
+"nodeLabel",
+"_pos"
+]
+},
+{
+"coll": "german_autobahn",
+"net": "german_autobahn",
+"N": 1168,
+"E": 1243,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "gerstein_regulatory",
+"net": "yeast",
+"N": 4441,
+"E": 12873,
+"props": [
+"name",
+"level",
+"hierarchy_level",
+"_pos"
+]
+},
+{
+"coll": "gridkit",
+"net": "north_america",
+"N": 16174,
+"E": 22459,
+"props": [
+"vid",
+"type",
+"voltage",
+"frequency",
+"name",
+"operator",
+"ref",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "hamsterster",
+"net": "full",
+"N": 2426,
+"E": 16631,
+"props": [
+"name",
+"joined",
+"species",
+"coloring",
+"gender",
+"birthday",
+"age",
+"hometown",
+"favorite_toy",
+"favorite_food",
+"_pos"
+]
+},
+{
+"coll": "hint_interactomes",
+"net": "fly_cocomplex",
+"N": 7373,
+"E": 53845,
+"props": [
+"name",
+"gene",
+"_pos"
+]
+},
+{
+"coll": "host_pathogen_eid2",
+"net": "species",
+"N": 15024,
+"E": 22515,
+"props": [
+"name",
+"cargo_class",
+"carrier_class",
+"_pos"
+]
+},
+{
+"coll": "human_brains",
+"net": "NKIENH_0182376_1_DTI_DS06481",
+"N": 6480,
+"E": 79881,
+"props": [
+"_graphml_vertex_id"
+]
+},
+{
+"coll": "human_connectomes_multiscale",
+"net": "hcp_18_layer0",
+"N": 1014,
+"E": 46070,
+"props": [
+"name",
+"x",
+"y",
+"z",
+"_pos"
+]
+},
+{
+"coll": "human_interactome_2014",
+"net": "HI-II-14",
+"N": 4303,
+"E": 13944,
+"props": [
+"entrez_id",
+"name",
+"_pos"
+]
+},
+{
+"coll": "human_interactomes_ndex",
+"net": "wright2025_matrixdb",
+"N": 11578,
+"E": 75802,
+"props": [
+"represents",
+"name",
+"entrez_id"
+]
+},
+{
+"coll": "human_microbiome",
+"net": "human_microbiome",
+"N": 305,
+"E": 4433,
+"props": [
+"name",
+"nodeLabel",
+"_pos"
+]
+},
+{
+"coll": "humannet",
+"net": "v2_ht",
+"N": 12641,
+"E": 78627,
+"props": [
+"entrez_id",
+"name"
+]
+},
+{
+"coll": "humap_complexes",
+"net": "v1_complex_pairs",
+"N": 7778,
+"E": 64048,
+"props": [
+"uniprot",
+"gene_id",
+"name",
+"_pos"
+]
+},
+{
+"coll": "huri",
+"net": "HI-union",
+"N": 9094,
+"E": 64006,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "india_bus_routes",
+"net": "delhi",
+"N": 1554,
+"E": 4285,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "intact",
+"net": "evidence_negative",
+"N": 745,
+"E": 985,
+"props": [
+"id",
+"name",
+"taxid",
+"organism",
+"type"
+]
+},
+{
+"coll": "interactome_figeys",
+"net": "interactome_figeys",
+"N": 2239,
+"E": 6452,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "interactome_stelzl",
+"net": "interactome_stelzl",
+"N": 1706,
+"E": 6207,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "interactome_vidal",
+"net": "maayan",
+"N": 3133,
+"E": 6726,
+"props": [
+"name",
+"uniprot_human",
+"uniprot_mouse",
+"_pos"
+]
+},
+{
+"coll": "interactome_yeast",
+"net": "interactome_yeast",
+"N": 1870,
+"E": 2277,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "internet_top_pop",
+"net": "Kdl",
+"N": 754,
+"E": 899,
+"props": [
+"Country",
+"Internal",
+"Latitude",
+"Longitude",
+"geocode_append",
+"geocode_id",
+"hyperedge",
+"id",
+"label",
+"_pos"
+]
+},
+{
+"coll": "iscas89_circuits",
+"net": "s38584",
+"N": 20717,
+"E": 34208,
+"props": [
+"name",
+"type",
+"primary_output",
+"_pos"
+]
+},
+{
+"coll": "isle_of_man_genealogy",
+"net": "isle_of_man_genealogy",
+"N": 3940,
+"E": 6570,
+"props": [
+"name",
+"sex",
+"birth",
+"death",
+"birth_place",
+"death_place",
+"burial",
+"burial_place",
+"physical_description",
+"residence",
+"residence_place",
+"note",
+"christening",
+"christening_place",
+"title",
+"confirmation",
+"confirmation_place",
+"occupation",
+"reference_number",
+"baptism",
+"baptism_place",
+"graduation",
+"graduation_place",
+"events",
+"religion",
+"cremation",
+"cremation_place",
+"naturalization",
+"naturalization_place",
+"census",
+"census_place",
+"will",
+"will_place",
+"emigration",
+"emigration_place",
+"immigration",
+"immigration_place",
+"first_communion",
+"first_communion_place",
+"_pos"
+]
+},
+{
+"coll": "itc99",
+"net": "b22",
+"N": 29951,
+"E": 57518,
+"props": [
+"name",
+"type"
+]
+},
+{
+"coll": "iui_collab",
+"net": "iui_collab",
+"N": 2288,
+"E": 4191,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "jlaw_citegraph",
+"net": "laws_2026-10-20",
+"N": 8981,
+"E": 70774,
+"props": [
+"law_id",
+"name",
+"type",
+"url",
+"enforcement_date",
+"next_enforcement_date",
+"pending_versions"
+]
+},
+{
+"coll": "kegg_metabolic",
+"net": "hsa",
+"N": 1917,
+"E": 6084,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "kleinberg_web",
+"net": "california",
+"N": 9664,
+"E": 16150,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "kujala_public_transport",
+"net": "dublin_walk",
+"N": 4620,
+"E": 61512,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "lastfm_finland",
+"net": "lastfm_finland",
+"N": 8003,
+"E": 16824,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "librec_trust",
+"net": "ciaodvd_trust",
+"N": 4658,
+"E": 40133,
+"props": [
+"user_id",
+"_pos"
+]
+},
+{
+"coll": "lightning_network",
+"net": "2022_06_05",
+"N": 15855,
+"E": 78577,
+"props": [
+"pubkey",
+"alias",
+"rgb_color",
+"features",
+"addresses",
+"timestamp",
+"city",
+"region",
+"country",
+"postal",
+"timezone",
+"org",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "liner_shipping",
+"net": "2015",
+"N": 977,
+"E": 16680,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "malaria_genes",
+"net": "combined",
+"N": 307,
+"E": 35306,
+"props": [
+"name",
+"CysPoLV",
+"UPS",
+"_pos"
+]
+},
+{
+"coll": "mangal",
+"net": "hines_et_al_2019",
+"N": 714,
+"E": 51496,
+"props": [
+"name",
+"node_id",
+"node_level",
+"taxon",
+"rank",
+"ncbi",
+"tsn",
+"gbif",
+"eol",
+"bold",
+"col",
+"_pos"
+]
+},
+{
+"coll": "matpower",
+"net": "case_ACTIVSg25k",
+"N": 25000,
+"E": 32230,
+"props": [
+"bus_id",
+"bus_type",
+"pd",
+"qd",
+"gs",
+"bs",
+"area",
+"vm",
+"va",
+"base_kv",
+"zone",
+"vmax",
+"vmin",
+"name",
+"n_gen",
+"gen_p",
+"gen_q",
+"gen_qmax",
+"gen_qmin",
+"gen_pmax",
+"gen_pmin",
+"_pos"
+]
+},
+{
+"coll": "messal_shale",
+"net": "messal_shale",
+"N": 700,
+"E": 6444,
+"props": [
+"name",
+"group",
+"_pos"
+]
+},
+{
+"coll": "mist",
+"net": "ppi_mouse",
+"N": 18838,
+"E": 75110,
+"props": [
+"gene",
+"tax_id",
+"_pos"
+]
+},
+{
+"coll": "mosquito_ppi",
+"net": "mosquito_ppi",
+"N": 6263,
+"E": 64449,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "mouse_mesoscale",
+"net": "model",
+"N": 426,
+"E": 32822,
+"props": [
+"name",
+"hemisphere",
+"major_region",
+"full_name",
+"voxel_count",
+"_pos"
+]
+},
+{
+"coll": "mturk_workers",
+"net": "mturk_workers",
+"N": 10354,
+"E": 5268,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "myocardial_inflamome",
+"net": "myocardial_inflamome",
+"N": 2531,
+"E": 6131,
+"props": [
+"name",
+"is_seed",
+"is_biomarker",
+"module",
+"submodule",
+"traffic",
+"_pos"
+]
+},
+{
+"coll": "national_public_transport",
+"net": "ie_stops",
+"N": 14177,
+"E": 20362,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"parent_station",
+"platform_code",
+"_pos"
+]
+},
+{
+"coll": "netscience",
+"net": "netscience",
+"N": 1589,
+"E": 2742,
+"props": [
+"label",
+"_pos"
+]
+},
+{
+"coll": "network_science_book",
+"net": "metabolic",
+"N": 1039,
+"E": 5802,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "new_zealand_collab",
+"net": "new_zealand_collab",
+"N": 1511,
+"E": 4273,
+"props": [
+"_graphml_vertex_id",
+"_pos"
+]
+},
+{
+"coll": "obo_ontologies",
+"net": "go_2009",
+"N": 28803,
+"E": 52348,
+"props": [
+"term_id",
+"name",
+"namespace",
+"definition",
+"synonyms",
+"xrefs",
+"subsets",
+"_pos"
+]
+},
+{
+"coll": "ocds_procurement",
+"net": "bulgaria_162",
+"N": 8371,
+"E": 30598,
+"props": [
+"name",
+"identifier_scheme",
+"identifier_id",
+"country",
+"is_buyer",
+"is_supplier",
+"_pos"
+]
+},
+{
+"coll": "odlis",
+"net": "odlis",
+"N": 2909,
+"E": 18419,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "openstreetmap",
+"net": "42-PA-urbanized_areas-street_networks:01495_Allentown_PA--NJ_Urbanized_Area",
+"N": 28207,
+"E": 77195,
+"props": [
+"_graphml_vertex_id",
+"highway",
+"osmid",
+"ref",
+"x",
+"y"
+]
+},
+{
+"coll": "paris_transportation",
+"net": "paris_transportation",
+"N": 15497,
+"E": 51931,
+"props": [
+"name",
+"type",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "parlnet",
+"net": "fr_an2002",
+"N": 594,
+"E": 33299,
+"props": [
+"name",
+"sex",
+"born",
+"party",
+"partyname",
+"lr",
+"constituency",
+"nyears",
+"url",
+"n_au",
+"n_co",
+"n_bills",
+"_pos"
+]
+},
+{
+"coll": "pchic_blood_cells",
+"net": "pchic_vs_rchic",
+"N": 13584,
+"E": 53319,
+"props": [
+"fragment_id",
+"chr",
+"start",
+"end",
+"genes",
+"is_bait",
+"_pos"
+]
+},
+{
+"coll": "peeringdb",
+"net": "2018_08_01",
+"N": 29916,
+"E": 64770,
+"props": [
+"kind",
+"name",
+"peeringdb_id",
+"asn",
+"aka",
+"info_type",
+"info_scope",
+"info_traffic",
+"info_ratio",
+"policy_general",
+"irr_as_set",
+"info_prefixes4",
+"info_prefixes6",
+"city",
+"country",
+"region_continent",
+"latitude",
+"longitude",
+"created"
+]
+},
+{
+"coll": "physics_collab",
+"net": "arXiv",
+"N": 14488,
+"E": 59026,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "pira_gill",
+"net": "period3",
+"N": 526,
+"E": 1025,
+"props": [
+"name",
+"gender",
+"university",
+"marital_status",
+"age_at_recruitment",
+"antrim_brigade",
+"derry_brigade",
+"armagh_brigade",
+"down_brigade",
+"tyrone_brigade",
+"fermanagh_brigade",
+"vio",
+"nonvio",
+"vforop",
+"senior",
+"gun",
+"ied_c",
+"ied_p",
+"forop",
+"rob",
+"_pos"
+]
+},
+{
+"coll": "plant_hypocotyl",
+"net": "poppy_3",
+"N": 4417,
+"E": 21867,
+"props": [
+"label",
+"cell_type",
+"_pos"
+]
+},
+{
+"coll": "platynereis_connectome",
+"net": "platynereis_connectome",
+"N": 2675,
+"E": 14066,
+"props": [
+"name",
+"skid",
+"celltype",
+"class",
+"segment",
+"side",
+"module",
+"module_name",
+"_pos"
+]
+},
+{
+"coll": "product_space",
+"net": "HS",
+"N": 866,
+"E": 2532,
+"props": [
+"pid",
+"community",
+"size",
+"pos",
+"leamer",
+"name",
+"_pos"
+]
+},
+{
+"coll": "pypsa_eur_grid",
+"net": "v0.7",
+"N": 6863,
+"E": 10146,
+"props": [
+"name",
+"voltage",
+"dc",
+"symbol",
+"under_construction",
+"osm_ids",
+"latitude",
+"longitude",
+"country",
+"_pos"
+]
+},
+{
+"coll": "ragusa_genealogy",
+"net": "ragusa",
+"N": 5999,
+"E": 11317,
+"props": [
+"name",
+"sex",
+"birth",
+"death",
+"_pos"
+]
+},
+{
+"coll": "railway_delays",
+"net": "italy",
+"N": 2415,
+"E": 8556,
+"props": [
+"name",
+"pos",
+"osm_name",
+"railway",
+"region",
+"pop",
+"capacity",
+"rain",
+"delay_q10",
+"delay_q50",
+"delay_q90",
+"delay_mean",
+"_pos"
+]
+},
+{
+"coll": "rat_brain_bams",
+"net": "2013",
+"N": 496,
+"E": 33020,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "rhea_reactions",
+"net": "hierarchy",
+"N": 6277,
+"E": 5365,
+"props": [
+"rhea_id",
+"name",
+"status",
+"is_transport",
+"is_balanced",
+"ec",
+"directional_ids",
+"citations",
+"_pos"
+]
+},
+{
+"coll": "rocketfuel",
+"net": "routers_7018",
+"N": 11800,
+"E": 14293,
+"props": [
+"uid",
+"name",
+"location",
+"location_from_dns",
+"backbone",
+"no_alias_response",
+"radius",
+"n_external",
+"_pos"
+]
+},
+{
+"coll": "roget_thesaurus",
+"net": "roget_thesaurus",
+"N": 1022,
+"E": 5075,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "roman_roads",
+"net": "roman_roads",
+"N": 10406,
+"E": 14769,
+"props": [
+"latitude",
+"longitude"
+]
+},
+{
+"coll": "rome_roads",
+"net": "rome_roads",
+"N": 3353,
+"E": 8870,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "rt_retweets",
+"net": "pol",
+"N": 18470,
+"E": 61157,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "russian_troll_mentions",
+"net": "russian_troll_mentions",
+"N": 1245,
+"E": 2974,
+"props": [
+"name",
+"activity",
+"account_type",
+"account_category",
+"region",
+"language",
+"max_following",
+"min_following",
+"max_followers",
+"min_followers",
+"first_post",
+"last_post",
+"_pos"
+]
+},
+{
+"coll": "sanak_food_webs",
+"net": "nearshore",
+"N": 513,
+"E": 6774,
+"props": [
+"name",
+"tsn",
+"phylum",
+"_pos"
+]
+},
+{
+"coll": "scigrid_gas",
+"net": "v1.1.1",
+"N": 4787,
+"E": 6462,
+"props": [
+"name",
+"label",
+"latitude",
+"longitude",
+"country",
+"nuts_id",
+"num_compressors",
+"num_lngs",
+"num_storages",
+"num_productions",
+"num_consumers",
+"num_border_points",
+"_pos"
+]
+},
+{
+"coll": "scn_functional_networks",
+"net": "scn1",
+"N": 541,
+"E": 1686,
+"props": [
+"pos",
+"bioluminescence",
+"_pos"
+]
+},
+{
+"coll": "sep_hyperlinks",
+"net": "2018_fall",
+"N": 1618,
+"E": 16207,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "signed_biological",
+"net": "ecoli",
+"N": 1461,
+"E": 3215,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "slovenian_cs_collab",
+"net": "slovenian_cs_collab",
+"N": 961,
+"E": 1925,
+"props": [
+"researcher_id",
+"group",
+"_pos"
+]
+},
+{
+"coll": "soccer_passing",
+"net": "england",
+"N": 514,
+"E": 79497,
+"props": [
+"player_id",
+"name",
+"first_name",
+"last_name",
+"role",
+"team",
+"nationality",
+"birth_date",
+"height",
+"weight_kg",
+"foot",
+"_pos"
+]
+},
+{
+"coll": "socnet_coauthors",
+"net": "socnet_coauthors",
+"N": 475,
+"E": 625,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "software_callgraphs",
+"net": "linux",
+"N": 5420,
+"E": 11460,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "software_dependencies",
+"net": "java",
+"N": 2379,
+"E": 34858,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "software_documentation",
+"net": "java",
+"N": 1368,
+"E": 11079,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "sp_high_school",
+"net": "facebook",
+"N": 329,
+"E": 1437,
+"props": [
+"id",
+"class",
+"gender",
+"_pos"
+]
+},
+{
+"coll": "sp_infectious",
+"net": "day_2009_07_15",
+"N": 422,
+"E": 2841,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "sp_sfhh_conference",
+"net": "sp_sfhh_conference",
+"N": 403,
+"E": 70261,
+"props": [
+"id",
+"_pos"
+]
+},
+{
+"coll": "sp_south_african_households",
+"net": "sp_south_african_households",
+"N": 340,
+"E": 70271,
+"props": [
+"id",
+"household",
+"site",
+"age_group",
+"sex",
+"role",
+"sars_cov_2",
+"susceptible",
+"smoker",
+"bmi",
+"sleeps_with_index",
+"cared_by_index",
+"index_age_group",
+"index_sex",
+"index_ct_cat1",
+"index_ct_cat2",
+"index_variant",
+"_pos"
+]
+},
+{
+"coll": "spanish_highschools",
+"net": "6",
+"N": 534,
+"E": 12812,
+"props": [
+"name",
+"Curso",
+"Grupo",
+"Sexo",
+"prosocial",
+"crttotal",
+"_pos"
+]
+},
+{
+"coll": "stem_forma_mentis",
+"net": "students",
+"N": 4483,
+"E": 10628,
+"props": [
+"name",
+"valence",
+"_pos"
+]
+},
+{
+"coll": "swissrailnet",
+"net": "space_of_changes",
+"N": 1626,
+"E": 37945,
+"props": [
+"name",
+"bpuic",
+"canton",
+"municipality",
+"company",
+"latitude",
+"longitude",
+"elevation",
+"avg_daily_traffic",
+"avg_daily_traffic_weekdays",
+"avg_daily_traffic_weekends",
+"traffic_valid",
+"_pos"
+]
+},
+{
+"coll": "terrorist_attacks",
+"net": "colocation",
+"N": 1293,
+"E": 3172,
+"props": [
+"name",
+"attack_type",
+"features",
+"_pos"
+]
+},
+{
+"coll": "tflink",
+"net": "zebrafish",
+"N": 13773,
+"E": 25960,
+"props": [
+"uniprot",
+"gene_id",
+"name",
+"tflink_orthologs",
+"other_orthologs"
+]
+},
+{
+"coll": "tntp",
+"net": "philadelphia",
+"N": 13389,
+"E": 40003,
+"props": [
+"is_zone",
+"pos"
+]
+},
+{
+"coll": "tree-of-life",
+"net": "9031",
+"N": 5208,
+"E": 70943,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "trrust",
+"net": "human",
+"N": 2862,
+"E": 9396,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "trumpworld",
+"net": "trumpworld",
+"N": 2669,
+"E": 3380,
+"props": [
+"name",
+"type",
+"_pos"
+]
+},
+{
+"coll": "truth_social",
+"net": "quotes",
+"N": 3092,
+"E": 10508,
+"props": [
+"user_id",
+"has_record",
+"username",
+"created",
+"follower_count",
+"following_count",
+"time_scraped",
+"finished_follower_scrape",
+"finished_following_scrape",
+"finished_truth_scrape",
+"_pos"
+]
+},
+{
+"coll": "turkish_program_preferences",
+"net": "turkish_program_preferences",
+"N": 622,
+"E": 6136,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "uc_irvine_messages",
+"net": "uc_irvine_messages",
+"N": 1899,
+"E": 59835,
+"props": [
+"id",
+"registered",
+"_pos"
+]
+},
+{
+"coll": "ugandan_village",
+"net": "friendship-4",
+"N": 320,
+"E": 2302,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "uni_email",
+"net": "uni_email",
+"N": 1133,
+"E": 10903,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "urban_streets",
+"net": "ahmedabad",
+"N": 2870,
+"E": 4387,
+"props": [
+"pos",
+"_pos"
+]
+},
+{
+"coll": "us_agencies",
+"net": "california",
+"N": 4292,
+"E": 50898,
+"props": [
+"vid",
+"url",
+"name",
+"year",
+"pages",
+"traffic",
+"_pos"
+]
+},
+{
+"coll": "us_airports",
+"net": "bts_2010",
+"N": 1574,
+"E": 28236,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "us_congress",
+"net": "H112",
+"N": 450,
+"E": 77872,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "us_county_fb",
+"net": "strong_ties",
+"N": 3106,
+"E": 22574,
+"props": [
+"fips",
+"sh050m",
+"sh100m",
+"sh500m",
+"income_2012",
+"migration_2012",
+"birth_2012",
+"death_2012",
+"education_2012",
+"unemployment_2012",
+"election_2012",
+"income_2016",
+"migration_2016",
+"birth_2016",
+"death_2016",
+"education_2016",
+"unemployment_2016",
+"election_2016",
+"_pos"
+]
+},
+{
+"coll": "us_roads",
+"net": "DC",
+"N": 9559,
+"E": 14909,
+"props": [
+"la",
+"lo",
+"_pos"
+]
+},
+{
+"coll": "us_rollcall",
+"net": "H60",
+"N": 398,
+"E": 78626,
+"props": [
+"icpsr",
+"name",
+"state",
+"state_code",
+"district",
+"party_code",
+"_pos"
+]
+},
+{
+"coll": "utah_schools",
+"net": "elem1_day2",
+"N": 339,
+"E": 79822,
+"props": [
+"id",
+"grade",
+"class",
+"gender",
+"_pos"
+]
+},
+{
+"coll": "viabundus",
+"net": "v2",
+"N": 18840,
+"E": 22613,
+"props": [
+"node_id",
+"has_record",
+"latitude",
+"longitude",
+"parent_id",
+"name",
+"links",
+"zoomlevel",
+"is_settlement",
+"settlement_from",
+"settlement_to",
+"settlement_description",
+"is_town",
+"town_from",
+"town_to",
+"town_description",
+"is_fair",
+"fair_from",
+"fair_to",
+"gregorian_calendar",
+"fair_description",
+"is_toll",
+"toll_from",
+"toll_to",
+"toll_primary_owner",
+"toll_description",
+"is_bridge",
+"bridge_from",
+"bridge_to",
+"bridge_description",
+"is_staple",
+"staple_from",
+"staple_to",
+"staple_duration_of_stay",
+"staple_description",
+"is_ferry",
+"ferry_from",
+"ferry_to",
+"ferry_description",
+"is_harbour",
+"harbour_from",
+"harbour_to",
+"harbour_description",
+"is_lock",
+"lock_from",
+"lock_to",
+"lock_description",
+"ready",
+"_pos"
+]
+},
+{
+"coll": "virus_host_db",
+"net": "release_220",
+"N": 20594,
+"E": 21012,
+"props": [
+"tax_id",
+"is_virus",
+"name",
+"lineage",
+"refseq_ids",
+"kegg_genome",
+"kegg_disease",
+"disease",
+"_pos"
+]
+},
+{
+"coll": "water_distribution_exeter",
+"net": "bwsn_network_2",
+"N": 12527,
+"E": 14831,
+"props": [
+"name",
+"type",
+"elevation",
+"demand",
+"coordinates"
+]
+},
+{
+"coll": "webkb",
+"net": "webkb_wisconsin_cocite",
+"N": 348,
+"E": 33250,
+"props": [
+"name",
+"student",
+"_pos"
+]
+},
+{
+"coll": "wiki_norms",
+"net": "wiki_norms",
+"N": 1976,
+"E": 17235,
+"props": [
+"name",
+"creation_date",
+"type",
+"community",
+"ec",
+"pageviews",
+"edits",
+"editors",
+"talk_edits",
+"talk_editors",
+"size",
+"words",
+"topics",
+"_pos"
+]
+},
+{
+"coll": "wiki_science",
+"net": "wiki_science",
+"N": 687,
+"E": 6523,
+"props": [
+"Class",
+"WikipediaUrl",
+"name",
+"_pos"
+]
+},
+{
+"coll": "wiki_talk",
+"net": "gl",
+"N": 8097,
+"E": 63809,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "wikilens_ratings",
+"net": "links",
+"N": 5788,
+"E": 7430,
+"props": [
+"name",
+"category",
+"hits",
+"_pos"
+]
+},
+{
+"coll": "wikipedia_article_networks",
+"net": "chameleon",
+"N": 2277,
+"E": 31421,
+"props": [
+"traffic",
+"features",
+"_pos"
+]
+},
+{
+"coll": "wikipedia_link",
+"net": "nah",
+"N": 4331,
+"E": 10840,
+"props": [
+"name",
+"is_redirect",
+"length",
+"_pos"
+]
+},
+{
+"coll": "wikispeedia",
+"net": "navigation",
+"N": 4604,
+"E": 58960,
+"props": [
+"name",
+"categories",
+"sources",
+"targets",
+"_pos"
+]
+},
+{
+"coll": "word_adjacency",
+"net": "darwin",
+"N": 7381,
+"E": 46281,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "word_assoc_usf",
+"net": "word_assoc_usf",
+"N": 10617,
+"E": 72176,
+"props": [
+"word",
+"normed",
+"set_size",
+"frequency",
+"concreteness",
+"homograph",
+"part_of_speech",
+"mean_connectivity",
+"resonance_probability",
+"resonance_strength",
+"use_code",
+"_pos"
+]
+},
+{
+"coll": "yeast_biogrid_2007",
+"net": "yeast_biogrid_2007",
+"N": 5151,
+"E": 31201,
+"props": [
+"name"
+]
+},
+{
+"coll": "yeast_interactome_ccsb",
+"net": "y2h_union",
+"N": 2018,
+"E": 2930,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "yeast_pin",
+"net": "yeast_pin",
+"N": 2361,
+"E": 7182,
+"props": [
+"name",
+"description",
+"pin_class",
+"_pos"
+]
+},
+{
+"coll": "yeast_transcription",
+"net": "yeast_transcription",
+"N": 916,
+"E": 1094,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "youtube_interactions",
+"net": "contacts",
+"N": 15088,
+"E": 76765,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "aminer_social_influence",
+"net": "coauthors_T145_sub0",
+"N": 671,
+"E": 2237,
+"props": [
+"name",
+"papers",
+"_pos"
+]
+},
+{
+"coll": "austria_comorbidity",
+"net": "icd_male_age_60-69",
+"N": 1080,
+"E": 3224,
+"props": [
+"name",
+"icd_code",
+"description",
+"short_description",
+"long_description",
+"_pos"
+]
+},
+{
+"coll": "biogrid",
+"net": "escherichia_coli_k12_mg1655_v4.4.249",
+"N": 1335,
+"E": 2421,
+"props": [
+"name",
+"systematic_name",
+"biogrid_id",
+"entrez_id"
+]
+},
+{
+"coll": "bioplex",
+"net": "HCT116_2019-05",
+"N": 3242,
+"E": 5774,
+"props": [
+"name",
+"symbol",
+"is_bait",
+"_pos"
+]
+},
+{
+"coll": "bnlearn",
+"net": "munin3",
+"N": 1041,
+"E": 1306,
+"props": [
+"name",
+"n_states",
+"states",
+"_pos"
+]
+},
+{
+"coll": "board_directors",
+"net": "net1m_2010-12-01",
+"N": 1444,
+"E": 3902,
+"props": [
+"vid",
+"name",
+"gender",
+"_pos"
+]
+},
+{
+"coll": "celegans_2019",
+"net": "male_chemical_synapse",
+"N": 514,
+"E": 3531,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "celegans_interactomes",
+"net": "wi2007",
+"N": 1496,
+"E": 1816,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "cptond_china_transit",
+"net": "yibin_bus",
+"N": 1542,
+"E": 3526,
+"props": [
+"name",
+"name_en",
+"stop_id",
+"num_routes",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "debian_dependencies",
+"net": "hamm",
+"N": 2312,
+"E": 6276,
+"props": [
+"name",
+"kind",
+"version",
+"component",
+"section",
+"priority",
+"essential",
+"architecture",
+"source",
+"maintainer",
+"installed_size",
+"size",
+"description",
+"_pos"
+]
+},
+{
+"coll": "ego_social",
+"net": "gplus_101133961721621664586",
+"N": 780,
+"E": 21662,
+"props": [
+"name",
+"feat",
+"circles",
+"_pos"
+]
+},
+{
+"coll": "faculty_hiring_us",
+"net": "field_cell_biology",
+"N": 649,
+"E": 3031,
+"props": [
+"id",
+"name",
+"ranked",
+"non_attrition",
+"attrition",
+"_pos"
+]
+},
+{
+"coll": "fedivertex",
+"net": "misskey_active_user_2025_07",
+"N": 869,
+"E": 12195,
+"props": [
+"host",
+"has_record",
+"users_count",
+"posts_count",
+"languages",
+"description_language",
+"_pos"
+]
+},
+{
+"coll": "fullerene_structures",
+"net": "C2160",
+"N": 2160,
+"E": 3240,
+"props": [
+"label",
+"_pos"
+]
+},
+{
+"coll": "fungal_networks",
+"net": "Pv_M_5xI_U_N_18d_1",
+"N": 1032,
+"E": 1252,
+"props": [
+"coordinates",
+"_pos"
+]
+},
+{
+"coll": "garfield_citations",
+"net": "kohonen",
+"N": 4470,
+"E": 12731,
+"props": [
+"name",
+"year",
+"gcs",
+"_pos"
+]
+},
+{
+"coll": "gb_public_transport",
+"net": "manchester",
+"N": 10742,
+"E": 12275,
+"props": [
+"station_id",
+"pos",
+"_pos"
+]
+},
+{
+"coll": "genetic_multiplex",
+"net": "Celegans",
+"N": 3879,
+"E": 8182,
+"props": [
+"name",
+"nodeLabel",
+"_pos"
+]
+},
+{
+"coll": "gerstein_regulatory",
+"net": "ecoli",
+"N": 1471,
+"E": 3123,
+"props": [
+"name",
+"level",
+"hierarchy_level",
+"_pos"
+]
+},
+{
+"coll": "hint_interactomes",
+"net": "ecoli_binary",
+"N": 2552,
+"E": 4650,
+"props": [
+"name",
+"gene",
+"_pos"
+]
+},
+{
+"coll": "human_brains",
+"net": "NKIENH_0158411_1_DTI_DS01216",
+"N": 1215,
+"E": 11880,
+"props": [
+"_graphml_vertex_id"
+]
+},
+{
+"coll": "human_connectomes_multiscale",
+"net": "ul_21_layer0",
+"N": 1014,
+"E": 24528,
+"props": [
+"name",
+"x",
+"y",
+"z",
+"_pos"
+]
+},
+{
+"coll": "human_interactomes_ndex",
+"net": "wright2025_ptmcode2",
+"N": 5535,
+"E": 17541,
+"props": [
+"represents",
+"name",
+"entrez_id"
+]
+},
+{
+"coll": "humannet",
+"net": "v2_sc_lc",
+"N": 2580,
+"E": 23974,
+"props": [
+"entrez_id",
+"name"
+]
+},
+{
+"coll": "huri",
+"net": "Lit-BM",
+"N": 6047,
+"E": 13441,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "india_bus_routes",
+"net": "hyderabad",
+"N": 1086,
+"E": 2953,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "iscas89_circuits",
+"net": "s5378",
+"N": 2993,
+"E": 4391,
+"props": [
+"name",
+"type",
+"primary_output",
+"_pos"
+]
+},
+{
+"coll": "itc99",
+"net": "b12",
+"N": 1076,
+"E": 2094,
+"props": [
+"name",
+"type"
+]
+},
+{
+"coll": "jlaw_citegraph",
+"net": "laws_2026-10-03",
+"N": 9003,
+"E": 70732,
+"props": [
+"law_id",
+"name",
+"type",
+"url",
+"enforcement_date",
+"next_enforcement_date",
+"pending_versions"
+]
+},
+{
+"coll": "kegg_metabolic",
+"net": "lin",
+"N": 980,
+"E": 2722,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "kujala_public_transport",
+"net": "lisbon",
+"N": 7073,
+"E": 8982,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "lightning_network",
+"net": "2023_07_16",
+"N": 15100,
+"E": 64212,
+"props": [
+"pubkey",
+"alias",
+"rgb_color",
+"features",
+"addresses",
+"timestamp",
+"city",
+"region",
+"country",
+"postal",
+"timezone",
+"org",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "malaria_genes",
+"net": "HVR_6",
+"N": 307,
+"E": 3263,
+"props": [
+"name",
+"CysPoLV",
+"UPS",
+"_pos"
+]
+},
+{
+"coll": "matpower",
+"net": "case3120sp",
+"N": 3120,
+"E": 3693,
+"props": [
+"bus_id",
+"bus_type",
+"pd",
+"qd",
+"gs",
+"bs",
+"area",
+"vm",
+"va",
+"base_kv",
+"zone",
+"vmax",
+"vmin",
+"n_gen",
+"gen_p",
+"gen_q",
+"gen_qmax",
+"gen_qmin",
+"gen_pmax",
+"gen_pmin",
+"_pos"
+]
+},
+{
+"coll": "mist",
+"net": "ppi_fission_yeast",
+"N": 3705,
+"E": 15167,
+"props": [
+"gene",
+"tax_id",
+"_pos"
+]
+},
+{
+"coll": "obo_ontologies",
+"net": "uberon_2017",
+"N": 13908,
+"E": 31905,
+"props": [
+"term_id",
+"name",
+"namespace",
+"definition",
+"synonyms",
+"xrefs",
+"subsets",
+"is_external",
+"is_obsolete",
+"_pos"
+]
+},
+{
+"coll": "ocds_procurement",
+"net": "south_africa_143",
+"N": 7406,
+"E": 9550,
+"props": [
+"name",
+"identifier_scheme",
+"identifier_id",
+"country",
+"is_buyer",
+"is_supplier",
+"_pos"
+]
+},
+{
+"coll": "openstreetmap",
+"net": "48-TX-tracts-street_networks:48085031310",
+"N": 528,
+"E": 1280,
+"props": [
+"_graphml_vertex_id",
+"highway",
+"osmid",
+"x",
+"y"
+]
+},
+{
+"coll": "parlnet",
+"net": "fr_an1988",
+"N": 306,
+"E": 7098,
+"props": [
+"name",
+"sex",
+"born",
+"party",
+"partyname",
+"lr",
+"constituency",
+"nyears",
+"url",
+"n_au",
+"n_co",
+"n_bills",
+"_pos"
+]
+},
+{
+"coll": "peeringdb",
+"net": "2014_07_01",
+"N": 7991,
+"E": 30497,
+"props": [
+"kind",
+"name",
+"peeringdb_id",
+"asn",
+"aka",
+"info_type",
+"info_scope",
+"info_traffic",
+"info_ratio",
+"policy_general",
+"irr_as_set",
+"info_prefixes4",
+"info_prefixes6",
+"city",
+"country",
+"region_continent",
+"latitude",
+"longitude",
+"created"
+]
+},
+{
+"coll": "plant_hypocotyl",
+"net": "ara_col_1",
+"N": 2210,
+"E": 12188,
+"props": [
+"label",
+"cell_type",
+"_pos"
+]
+},
+{
+"coll": "pypsa_eur_grid",
+"net": "v0.4",
+"N": 5853,
+"E": 8495,
+"props": [
+"name",
+"voltage",
+"dc",
+"symbol",
+"under_construction",
+"latitude",
+"longitude",
+"country",
+"_pos"
+]
+},
+{
+"coll": "rocketfuel",
+"net": "routers_1221",
+"N": 3726,
+"E": 4504,
+"props": [
+"uid",
+"name",
+"location",
+"location_from_dns",
+"backbone",
+"no_alias_response",
+"radius",
+"n_external",
+"_pos"
+]
+},
+{
+"coll": "rt_retweets",
+"net": "oman",
+"N": 4904,
+"E": 6236,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "scn_functional_networks",
+"net": "scn5",
+"N": 358,
+"E": 805,
+"props": [
+"pos",
+"bioluminescence",
+"_pos"
+]
+},
+{
+"coll": "sep_hyperlinks",
+"net": "2007_spr",
+"N": 894,
+"E": 5525,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "software_callgraphs",
+"net": "xmms",
+"N": 1097,
+"E": 1901,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "software_dependencies",
+"net": "jung-c",
+"N": 1040,
+"E": 5363,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "spanish_highschools",
+"net": "1",
+"N": 409,
+"E": 8557,
+"props": [
+"name",
+"ID",
+"Curso",
+"Grupo",
+"Sexo",
+"prosocial",
+"crttotal",
+"_pos"
+]
+},
+{
+"coll": "tntp",
+"net": "chicago_sketch",
+"N": 933,
+"E": 2950,
+"props": [
+"is_zone",
+"pos"
+]
+},
+{
+"coll": "tree-of-life",
+"net": "105559",
+"N": 712,
+"E": 2571,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "ugandan_village",
+"net": "friendship-16",
+"N": 372,
+"E": 1475,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "urban_streets",
+"net": "richmond",
+"N": 697,
+"E": 1086,
+"props": [
+"pos",
+"_pos"
+]
+},
+{
+"coll": "us_agencies",
+"net": "newhampshire",
+"N": 675,
+"E": 5050,
+"props": [
+"vid",
+"url",
+"name",
+"year",
+"pages",
+"traffic",
+"_pos"
+]
+},
+{
+"coll": "us_congress",
+"net": "H104",
+"N": 445,
+"E": 62154,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "us_rollcall",
+"net": "H51",
+"N": 348,
+"E": 59767,
+"props": [
+"icpsr",
+"name",
+"state",
+"state_code",
+"district",
+"party_code",
+"_pos"
+]
+},
+{
+"coll": "utah_schools",
+"net": "mid1_day2_1m",
+"N": 591,
+"E": 45940,
+"props": [
+"id",
+"grade",
+"gender",
+"_pos"
+]
+},
+{
+"coll": "viabundus",
+"net": "v1_2",
+"N": 16026,
+"E": 19283,
+"props": [
+"node_id",
+"has_record",
+"latitude",
+"longitude",
+"parent_id",
+"name",
+"alternative_names",
+"zoomlevel",
+"geonames_id",
+"ready",
+"is_settlement",
+"settlement_from",
+"settlement_to",
+"settlement_description",
+"is_town",
+"town_from",
+"town_to",
+"town_description",
+"is_fair",
+"fair_from",
+"fair_to",
+"gregorian_calendar",
+"fair_description",
+"is_toll",
+"toll_from",
+"toll_to",
+"toll_description",
+"is_bridge",
+"bridge_from",
+"bridge_to",
+"bridge_description",
+"is_staple",
+"staple_from",
+"staple_to",
+"staple_duration_of_stay",
+"staple_description",
+"is_ferry",
+"ferry_from",
+"ferry_to",
+"ferry_description",
+"is_harbour",
+"harbour_from",
+"harbour_to",
+"harbour_description",
+"is_lock",
+"lock_from",
+"lock_to",
+"lock_description",
+"_pos"
+]
+},
+{
+"coll": "virus_host_db",
+"net": "release_91",
+"N": 13605,
+"E": 14550,
+"props": [
+"tax_id",
+"is_virus",
+"name",
+"lineage",
+"refseq_ids",
+"kegg_genome",
+"kegg_disease",
+"disease",
+"_pos"
+]
+},
+{
+"coll": "webkb",
+"net": "webkb_cornell_cocite",
+"N": 346,
+"E": 26832,
+"props": [
+"name",
+"project",
+"_pos"
+]
+},
+{
+"coll": "wiki_talk",
+"net": "br",
+"N": 1181,
+"E": 13754,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "yeast_interactome_ccsb",
+"net": "ccsb_yi1",
+"N": 1278,
+"E": 1809,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "aminer_social_influence",
+"net": "coauthors_T131_sub0",
+"N": 554,
+"E": 1238,
+"props": [
+"name",
+"papers",
+"_pos"
+]
+},
+{
+"coll": "austria_comorbidity",
+"net": "icd_female_2007-2008",
+"N": 1080,
+"E": 1857,
+"props": [
+"name",
+"icd_code",
+"description",
+"short_description",
+"long_description",
+"_pos"
+]
+},
+{
+"coll": "biogrid",
+"net": "middle-east_respiratory_syndrome-related_coronavirus_v4.4.249",
+"N": 998,
+"E": 1166,
+"props": [
+"name",
+"systematic_name",
+"biogrid_id",
+"entrez_id",
+"taxid",
+"organism",
+"is_virus"
+]
+},
+{
+"coll": "bioplex",
+"net": "HCT116_2021-05",
+"N": 2935,
+"E": 4764,
+"props": [
+"name",
+"symbol",
+"is_bait",
+"_pos"
+]
+},
+{
+"coll": "board_directors",
+"net": "net1m_2004-09-01",
+"N": 1180,
+"E": 3670,
+"props": [
+"vid",
+"name",
+"gender",
+"_pos"
+]
+},
+{
+"coll": "celegans_2019",
+"net": "male_gap_junction_corrected",
+"N": 586,
+"E": 1758,
+"props": [
+"node_type",
+"node_subtype",
+"name",
+"_pos"
+]
+},
+{
+"coll": "cptond_china_transit",
+"net": "chongzuo_bus",
+"N": 905,
+"E": 1818,
+"props": [
+"name",
+"name_en",
+"stop_id",
+"num_routes",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "ego_social",
+"net": "gplus_117503822947457399073",
+"N": 307,
+"E": 11283,
+"props": [
+"name",
+"feat",
+"circles",
+"_pos"
+]
+},
+{
+"coll": "faculty_hiring_us",
+"net": "field_biomedical_engineering",
+"N": 437,
+"E": 1966,
+"props": [
+"id",
+"name",
+"ranked",
+"non_attrition",
+"attrition",
+"_pos"
+]
+},
+{
+"coll": "fedivertex",
+"net": "lemmy_cross_instance_2025_07",
+"N": 362,
+"E": 3244,
+"props": [
+"host",
+"has_record",
+"version",
+"users",
+"posts",
+"comments",
+"communities",
+"description_language",
+"users_active_day",
+"users_active_week",
+"users_active_month",
+"users_active_half_year",
+"captcha_enabled",
+"require_email_verification",
+"_pos"
+]
+},
+{
+"coll": "fullerene_structures",
+"net": "C720",
+"N": 720,
+"E": 1080,
+"props": [
+"label",
+"_pos"
+]
+},
+{
+"coll": "fungal_networks",
+"net": "Pv_M_I+4R_U_N_35d_3",
+"N": 760,
+"E": 852,
+"props": [
+"coordinates",
+"_pos"
+]
+},
+{
+"coll": "gerstein_regulatory",
+"net": "ecoli_2006",
+"N": 1095,
+"E": 2044,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "hint_interactomes",
+"net": "worm_cocomplex",
+"N": 2496,
+"E": 2947,
+"props": [
+"name",
+"gene",
+"_pos"
+]
+},
+{
+"coll": "human_brains",
+"net": "HNU1_0025455_4_DTI_DS00446",
+"N": 445,
+"E": 5332,
+"props": [
+"_graphml_vertex_id"
+]
+},
+{
+"coll": "human_connectomes_multiscale",
+"net": "hcp_39_layer1",
+"N": 462,
+"E": 16844,
+"props": [
+"name",
+"x",
+"y",
+"z",
+"_pos"
+]
+},
+{
+"coll": "human_interactomes_ndex",
+"net": "wright2023_bmi_human_specific",
+"N": 925,
+"E": 10472,
+"props": [
+"nps_hr",
+"nps_r",
+"rat_seed",
+"name",
+"nps_h",
+"human_seed",
+"node_color",
+"entrez_id"
+]
+},
+{
+"coll": "humannet",
+"net": "v2_sc_ts",
+"N": 857,
+"E": 6005,
+"props": [
+"entrez_id",
+"name"
+]
+},
+{
+"coll": "iscas89_circuits",
+"net": "s838.1",
+"N": 512,
+"E": 819,
+"props": [
+"name",
+"type",
+"primary_output",
+"_pos"
+]
+},
+{
+"coll": "itc99",
+"net": "b11_opt_C",
+"N": 579,
+"E": 1109,
+"props": [
+"name",
+"type"
+]
+},
+{
+"coll": "kegg_metabolic",
+"net": "spm",
+"N": 820,
+"E": 2033,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "kujala_public_transport",
+"net": "canberra_v1.0",
+"N": 2764,
+"E": 3218,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "malaria_genes",
+"net": "HVR_2",
+"N": 307,
+"E": 1446,
+"props": [
+"name",
+"CysPoLV",
+"UPS",
+"_pos"
+]
+},
+{
+"coll": "matpower",
+"net": "case2383wp",
+"N": 2383,
+"E": 2896,
+"props": [
+"bus_id",
+"bus_type",
+"pd",
+"qd",
+"gs",
+"bs",
+"area",
+"vm",
+"va",
+"base_kv",
+"zone",
+"vmax",
+"vmin",
+"n_gen",
+"gen_p",
+"gen_q",
+"gen_qmax",
+"gen_qmin",
+"gen_pmax",
+"gen_pmin",
+"_pos"
+]
+},
+{
+"coll": "obo_ontologies",
+"net": "hpo_2024",
+"N": 19025,
+"E": 23383,
+"props": [
+"term_id",
+"name",
+"definition",
+"synonyms",
+"xrefs",
+"subsets",
+"_pos"
+]
+},
+{
+"coll": "openstreetmap",
+"net": "12-FL-tracts-street_networks:12031016804",
+"N": 443,
+"E": 923,
+"props": [
+"_graphml_vertex_id",
+"highway",
+"osmid",
+"x",
+"y"
+]
+},
+{
+"coll": "parlnet",
+"net": "se1994",
+"N": 398,
+"E": 4922,
+"props": [
+"name",
+"sex",
+"born",
+"party",
+"partyname",
+"lr",
+"constituency",
+"nyears",
+"url",
+"n_au",
+"n_co",
+"n_bills",
+"_pos"
+]
+},
+{
+"coll": "peeringdb",
+"net": "2012_07_01",
+"N": 5352,
+"E": 21335,
+"props": [
+"kind",
+"name",
+"peeringdb_id",
+"asn",
+"aka",
+"info_type",
+"info_scope",
+"info_traffic",
+"info_ratio",
+"policy_general",
+"irr_as_set",
+"info_prefixes4",
+"info_prefixes6",
+"city",
+"country",
+"region_continent",
+"latitude",
+"longitude",
+"created"
+]
+},
+{
+"coll": "plant_hypocotyl",
+"net": "ara_ler_3",
+"N": 1972,
+"E": 10524,
+"props": [
+"label",
+"cell_type",
+"_pos"
+]
+},
+{
+"coll": "rocketfuel",
+"net": "routers_3967",
+"N": 447,
+"E": 921,
+"props": [
+"uid",
+"name",
+"location",
+"location_from_dns",
+"backbone",
+"no_alias_response",
+"radius",
+"n_external",
+"_pos"
+]
+},
+{
+"coll": "rt_retweets",
+"net": "israel",
+"N": 3698,
+"E": 4175,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "sep_hyperlinks",
+"net": "2004_fall",
+"N": 599,
+"E": 2776,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "software_dependencies",
+"net": "sjbullet",
+"N": 309,
+"E": 1742,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "tntp",
+"net": "berlin_mitte_prenzlauerberg_friedrichshain",
+"N": 975,
+"E": 2184,
+"props": [
+"is_zone",
+"pos",
+"original_id"
+]
+},
+{
+"coll": "tree-of-life",
+"net": "680646",
+"N": 550,
+"E": 1572,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "us_agencies",
+"net": "connecticut",
+"N": 685,
+"E": 3201,
+"props": [
+"vid",
+"url",
+"name",
+"year",
+"pages",
+"traffic",
+"_pos"
+]
+},
+{
+"coll": "us_congress",
+"net": "H99",
+"N": 443,
+"E": 49764,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "us_rollcall",
+"net": "H44",
+"N": 308,
+"E": 46723,
+"props": [
+"icpsr",
+"name",
+"state",
+"state_code",
+"district",
+"party_code",
+"_pos"
+]
+},
+{
+"coll": "virus_host_db",
+"net": "release_86",
+"N": 12862,
+"E": 12345,
+"props": [
+"tax_id",
+"is_virus",
+"name",
+"lineage",
+"refseq_ids",
+"kegg_genome",
+"kegg_disease",
+"disease",
+"_pos"
+]
+},
+{
+"coll": "aminer_social_influence",
+"net": "citations_T24",
+"N": 1416,
+"E": 4176,
+"props": [
+"title",
+"cited",
+"_pos"
+]
+},
+{
+"coll": "austria_comorbidity",
+"net": "raw_icd_male_50-59_2005-2006",
+"N": 1080,
+"E": 8854,
+"props": [
+"name",
+"icd_code",
+"description",
+"short_description",
+"long_description",
+"patients",
+"_pos"
+]
+},
+{
+"coll": "biogrid",
+"net": "rat",
+"N": 3119,
+"E": 7085,
+"props": [
+"name",
+"systematic_name",
+"biogrid_id",
+"entrez_id"
+]
+},
+{
+"coll": "bioplex",
+"net": "1.0_293T_directed",
+"N": 7668,
+"E": 24296,
+"props": [
+"name",
+"symbol",
+"is_bait",
+"_pos"
+]
+},
+{
+"coll": "board_directors",
+"net": "net1m_2008-10-01",
+"N": 1522,
+"E": 4143,
+"props": [
+"vid",
+"name",
+"gender",
+"_pos"
+]
+},
+{
+"coll": "celegans_2019",
+"net": "hermaphrodite_chemical_corrected",
+"N": 454,
+"E": 4879,
+"props": [
+"node_type",
+"node_subtype",
+"name",
+"_pos"
+]
+},
+{
+"coll": "cptond_china_transit",
+"net": "jiangmen_bus",
+"N": 3668,
+"E": 7531,
+"props": [
+"name",
+"name_en",
+"stop_id",
+"num_routes",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "ego_social",
+"net": "gplus_102778563580121606331",
+"N": 1371,
+"E": 41123,
+"props": [
+"name",
+"feat",
+"circles",
+"_pos"
+]
+},
+{
+"coll": "faculty_hiring_us",
+"net": "field_computer_science",
+"N": 623,
+"E": 5247,
+"props": [
+"id",
+"name",
+"ranked",
+"non_attrition",
+"attrition",
+"_pos"
+]
+},
+{
+"coll": "fedivertex",
+"net": "peertube_follow_2026_03",
+"N": 1746,
+"E": 49104,
+"props": [
+"host",
+"has_record",
+"categories",
+"languages",
+"totalUsers",
+"totalDailyActiveUsers",
+"totalWeeklyActiveUsers",
+"totalMonthlyActiveUsers",
+"totalLocalVideos",
+"totalVideos",
+"totalLocalPlaylists",
+"totalVideoComments",
+"totalLocalVideoComments",
+"totalLocalVideoViews",
+"serverVersion",
+"error",
+"_pos"
+]
+},
+{
+"coll": "fullerene_structures",
+"net": "C3840",
+"N": 3840,
+"E": 5760,
+"props": [
+"label",
+"_pos"
+]
+},
+{
+"coll": "fungal_networks",
+"net": "Pv_M_I_U_Hf_18d_3",
+"N": 1281,
+"E": 1712,
+"props": [
+"coordinates",
+"_pos"
+]
+},
+{
+"coll": "gerstein_regulatory",
+"net": "human",
+"N": 3090,
+"E": 6896,
+"props": [
+"name",
+"level",
+"_pos"
+]
+},
+{
+"coll": "hint_interactomes",
+"net": "yeast_binary",
+"N": 5429,
+"E": 26038,
+"props": [
+"name",
+"gene",
+"_pos"
+]
+},
+{
+"coll": "human_brains",
+"net": "HNU1_0025450_2_DTI_Talairach",
+"N": 1105,
+"E": 22091,
+"props": [
+"_graphml_vertex_id"
+]
+},
+{
+"coll": "human_connectomes_multiscale",
+"net": "hcp_41_layer0",
+"N": 1014,
+"E": 35161,
+"props": [
+"name",
+"x",
+"y",
+"z",
+"_pos"
+]
+},
+{
+"coll": "human_interactomes_ndex",
+"net": "wright2025_pips",
+"N": 5326,
+"E": 36843,
+"props": [
+"represents",
+"name",
+"entrez_id"
+]
+},
+{
+"coll": "humannet",
+"net": "v2_dp",
+"N": 9454,
+"E": 45958,
+"props": [
+"entrez_id",
+"name"
+]
+},
+{
+"coll": "iscas89_circuits",
+"net": "s15850.1",
+"N": 10383,
+"E": 14179,
+"props": [
+"name",
+"type",
+"primary_output",
+"_pos"
+]
+},
+{
+"coll": "itc99",
+"net": "b20_opt_C",
+"N": 12991,
+"E": 26969,
+"props": [
+"name",
+"type"
+]
+},
+{
+"coll": "kegg_metabolic",
+"net": "vch",
+"N": 1422,
+"E": 4051,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "kujala_public_transport",
+"net": "melbourne",
+"N": 19493,
+"E": 21737,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "malaria_genes",
+"net": "HVR_9",
+"N": 307,
+"E": 7579,
+"props": [
+"name",
+"CysPoLV",
+"UPS",
+"_pos"
+]
+},
+{
+"coll": "matpower",
+"net": "case6495rte",
+"N": 6495,
+"E": 9019,
+"props": [
+"bus_id",
+"bus_type",
+"pd",
+"qd",
+"gs",
+"bs",
+"area",
+"vm",
+"va",
+"base_kv",
+"zone",
+"vmax",
+"vmin",
+"n_gen",
+"gen_p",
+"gen_q",
+"gen_qmax",
+"gen_qmin",
+"gen_pmax",
+"gen_pmin",
+"_pos"
+]
+},
+{
+"coll": "obo_ontologies",
+"net": "go_2007",
+"N": 24405,
+"E": 38937,
+"props": [
+"term_id",
+"name",
+"namespace",
+"definition",
+"synonyms",
+"xrefs",
+"subsets",
+"_pos"
+]
+},
+{
+"coll": "openstreetmap",
+"net": "28-MS-tracts-street_networks:28093950500",
+"N": 1093,
+"E": 2388,
+"props": [
+"_graphml_vertex_id",
+"highway",
+"osmid",
+"ref",
+"x",
+"y"
+]
+},
+{
+"coll": "parlnet",
+"net": "it_ca2006",
+"N": 619,
+"E": 14362,
+"props": [
+"name",
+"sex",
+"born",
+"party",
+"partyname",
+"lr",
+"constituency",
+"nyears",
+"url",
+"n_au",
+"n_co",
+"n_bills",
+"_pos"
+]
+},
+{
+"coll": "peeringdb",
+"net": "2016_09_01",
+"N": 17748,
+"E": 43027,
+"props": [
+"kind",
+"name",
+"peeringdb_id",
+"asn",
+"aka",
+"info_type",
+"info_scope",
+"info_traffic",
+"info_ratio",
+"policy_general",
+"irr_as_set",
+"info_prefixes4",
+"info_prefixes6",
+"city",
+"country",
+"region_continent",
+"latitude",
+"longitude",
+"created"
+]
+},
+{
+"coll": "plant_hypocotyl",
+"net": "ara_laterne_1",
+"N": 2712,
+"E": 15617,
+"props": [
+"label",
+"cell_type",
+"_pos"
+]
+},
+{
+"coll": "rocketfuel",
+"net": "routers_2914",
+"N": 6523,
+"E": 9641,
+"props": [
+"uid",
+"name",
+"location",
+"location_from_dns",
+"backbone",
+"no_alias_response",
+"radius",
+"n_external",
+"_pos"
+]
+},
+{
+"coll": "rt_retweets",
+"net": "qatif",
+"N": 7537,
+"E": 8568,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "sep_hyperlinks",
+"net": "2010_spr",
+"N": 1173,
+"E": 9114,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "software_dependencies",
+"net": "slucene",
+"N": 3471,
+"E": 17512,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "tntp",
+"net": "austin",
+"N": 7388,
+"E": 18961,
+"props": [
+"is_zone"
+]
+},
+{
+"coll": "tree-of-life",
+"net": "395492",
+"N": 1121,
+"E": 4680,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "us_agencies",
+"net": "missouri",
+"N": 1161,
+"E": 9977,
+"props": [
+"vid",
+"url",
+"name",
+"year",
+"pages",
+"traffic",
+"_pos"
+]
+},
+{
+"coll": "us_congress",
+"net": "H105",
+"N": 449,
+"E": 66701,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "us_rollcall",
+"net": "H55",
+"N": 371,
+"E": 68348,
+"props": [
+"icpsr",
+"name",
+"state",
+"state_code",
+"district",
+"party_code",
+"_pos"
+]
+},
+{
+"coll": "virus_host_db",
+"net": "release_216",
+"N": 17254,
+"E": 17860,
+"props": [
+"tax_id",
+"is_virus",
+"name",
+"lineage",
+"refseq_ids",
+"kegg_genome",
+"kegg_disease",
+"disease",
+"_pos"
+]
+},
+{
+"coll": "austria_comorbidity",
+"net": "raw_icd_male_10-19_2013-2014",
+"N": 1080,
+"E": 1010,
+"props": [
+"name",
+"icd_code",
+"description",
+"short_description",
+"long_description",
+"patients",
+"_pos"
+]
+},
+{
+"coll": "biogrid",
+"net": "hepatitus_c_virus_v4.4.249",
+"N": 493,
+"E": 613,
+"props": [
+"name",
+"systematic_name",
+"biogrid_id",
+"entrez_id",
+"taxid",
+"organism",
+"is_virus"
+]
+},
+{
+"coll": "bioplex",
+"net": "293T_2015-12",
+"N": 2825,
+"E": 4140,
+"props": [
+"name",
+"symbol",
+"is_bait",
+"_pos"
+]
+},
+{
+"coll": "board_directors",
+"net": "net1m_2003-02-01",
+"N": 1090,
+"E": 3418,
+"props": [
+"vid",
+"name",
+"gender",
+"_pos"
+]
+},
+{
+"coll": "cptond_china_transit",
+"net": "laibin_bus",
+"N": 528,
+"E": 1106,
+"props": [
+"name",
+"name_en",
+"stop_id",
+"num_routes",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "ego_social",
+"net": "gplus_108404515213153345305",
+"N": 417,
+"E": 5628,
+"props": [
+"name",
+"feat",
+"circles",
+"_pos"
+]
+},
+{
+"coll": "faculty_hiring_us",
+"net": "field_information_science",
+"N": 333,
+"E": 1277,
+"props": [
+"id",
+"name",
+"ranked",
+"non_attrition",
+"attrition",
+"_pos"
+]
+},
+{
+"coll": "fedivertex",
+"net": "lemmy_intra_instance_2025_05",
+"N": 398,
+"E": 1123,
+"props": [
+"host",
+"has_record",
+"version",
+"users",
+"posts",
+"comments",
+"communities",
+"description_language",
+"users_active_day",
+"users_active_week",
+"users_active_month",
+"users_active_half_year",
+"captcha_enabled",
+"require_email_verification",
+"_pos"
+]
+},
+{
+"coll": "fungal_networks",
+"net": "Pv_M_I_U_N_21d_2",
+"N": 574,
+"E": 638,
+"props": [
+"coordinates",
+"_pos"
+]
+},
+{
+"coll": "human_brains",
+"net": "MRN1313_HD3_1_DTI_DS00350",
+"N": 349,
+"E": 3635,
+"props": [
+"_graphml_vertex_id"
+]
+},
+{
+"coll": "human_connectomes_multiscale",
+"net": "ul_08_layer1",
+"N": 462,
+"E": 14473,
+"props": [
+"name",
+"x",
+"y",
+"z",
+"_pos"
+]
+},
+{
+"coll": "human_interactomes_ndex",
+"net": "wright2025_phosphositeplus",
+"N": 2985,
+"E": 7345,
+"props": [
+"represents",
+"name",
+"entrez_id"
+]
+},
+{
+"coll": "iscas89_circuits",
+"net": "s820",
+"N": 312,
+"E": 762,
+"props": [
+"name",
+"type",
+"primary_output",
+"_pos"
+]
+},
+{
+"coll": "itc99",
+"net": "b07",
+"N": 441,
+"E": 806,
+"props": [
+"name",
+"type"
+]
+},
+{
+"coll": "kegg_metabolic",
+"net": "cpa",
+"N": 659,
+"E": 1580,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "kujala_public_transport",
+"net": "belfast",
+"N": 1917,
+"E": 2181,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "matpower",
+"net": "case_ACTIVSg500",
+"N": 500,
+"E": 597,
+"props": [
+"bus_id",
+"bus_type",
+"pd",
+"qd",
+"gs",
+"bs",
+"area",
+"vm",
+"va",
+"base_kv",
+"zone",
+"vmax",
+"vmin",
+"name",
+"n_gen",
+"gen_p",
+"gen_q",
+"gen_qmax",
+"gen_qmin",
+"gen_pmax",
+"gen_pmin",
+"_pos"
+]
+},
+{
+"coll": "obo_ontologies",
+"net": "hpo_2019",
+"N": 14586,
+"E": 18416,
+"props": [
+"term_id",
+"name",
+"definition",
+"synonyms",
+"xrefs",
+"subsets",
+"_pos"
+]
+},
+{
+"coll": "openstreetmap",
+"net": "18-IN-tracts-street_networks:18097342200",
+"N": 322,
+"E": 775,
+"props": [
+"_graphml_vertex_id",
+"highway",
+"osmid",
+"ref",
+"x",
+"y"
+]
+},
+{
+"coll": "parlnet",
+"net": "se2014",
+"N": 368,
+"E": 2748,
+"props": [
+"name",
+"sex",
+"born",
+"party",
+"partyname",
+"lr",
+"constituency",
+"nyears",
+"url",
+"n_au",
+"n_co",
+"n_bills",
+"_pos"
+]
+},
+{
+"coll": "peeringdb",
+"net": "2011_04_01",
+"N": 4271,
+"E": 17143,
+"props": [
+"kind",
+"name",
+"peeringdb_id",
+"asn",
+"aka",
+"info_type",
+"info_scope",
+"info_traffic",
+"info_ratio",
+"policy_general",
+"irr_as_set",
+"info_prefixes4",
+"info_prefixes6",
+"city",
+"country",
+"region_continent",
+"latitude",
+"longitude",
+"created"
+]
+},
+{
+"coll": "plant_hypocotyl",
+"net": "ara_monopteros_1",
+"N": 749,
+"E": 4099,
+"props": [
+"label",
+"cell_type",
+"_pos"
+]
+},
+{
+"coll": "rt_retweets",
+"net": "obama",
+"N": 3212,
+"E": 3427,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "sep_hyperlinks",
+"net": "2003_spr",
+"N": 408,
+"E": 1407,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "tree-of-life",
+"net": "93062",
+"N": 408,
+"E": 861,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "us_agencies",
+"net": "vermont",
+"N": 469,
+"E": 2675,
+"props": [
+"vid",
+"url",
+"name",
+"year",
+"pages",
+"traffic",
+"_pos"
+]
+},
+{
+"coll": "us_congress",
+"net": "H95",
+"N": 444,
+"E": 21133,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "virus_host_db",
+"net": "release_80",
+"N": 11614,
+"E": 10847,
+"props": [
+"tax_id",
+"is_virus",
+"name",
+"lineage",
+"refseq_ids",
+"kegg_genome",
+"kegg_disease",
+"disease",
+"_pos"
+]
+},
+{
+"coll": "austria_comorbidity",
+"net": "raw_icd_male_60-69_2009-2010",
+"N": 1080,
+"E": 15175,
+"props": [
+"name",
+"icd_code",
+"description",
+"short_description",
+"long_description",
+"patients",
+"_pos"
+]
+},
+{
+"coll": "biogrid",
+"net": "arabidopsis_v3.5.188",
+"N": 10367,
+"E": 55814,
+"props": [
+"name",
+"systematic_name",
+"biogrid_id",
+"entrez_id"
+]
+},
+{
+"coll": "bioplex",
+"net": "2.0_293T_directed",
+"N": 10961,
+"E": 59584,
+"props": [
+"name",
+"symbol",
+"is_bait",
+"_pos"
+]
+},
+{
+"coll": "board_directors",
+"net": "net1m_2007-12-01",
+"N": 1521,
+"E": 4371,
+"props": [
+"vid",
+"name",
+"gender",
+"_pos"
+]
+},
+{
+"coll": "cptond_china_transit",
+"net": "baoding_bus",
+"N": 6223,
+"E": 13825,
+"props": [
+"name",
+"name_en",
+"stop_id",
+"num_routes",
+"latitude",
+"longitude",
+"_pos"
+]
+},
+{
+"coll": "ego_social",
+"net": "gplus_115121555137256496805",
+"N": 1374,
+"E": 61732,
+"props": [
+"name",
+"feat",
+"circles",
+"_pos"
+]
+},
+{
+"coll": "faculty_hiring_us",
+"net": "domain_engineering",
+"N": 1102,
+"E": 12658,
+"props": [
+"id",
+"name",
+"ranked",
+"non_attrition",
+"attrition",
+"_pos"
+]
+},
+{
+"coll": "fedivertex",
+"net": "lemmy_federation_with_blocks_2025_10",
+"N": 312,
+"E": 64273,
+"props": [
+"host",
+"has_record",
+"version",
+"users",
+"posts",
+"comments",
+"communities",
+"description_language",
+"users_active_day",
+"users_active_week",
+"users_active_month",
+"users_active_half_year",
+"captcha_enabled",
+"require_email_verification",
+"_pos"
+]
+},
+{
+"coll": "fungal_networks",
+"net": "Pv_M_I_U_Hf_48d_2",
+"N": 1609,
+"E": 2229,
+"props": [
+"coordinates",
+"_pos"
+]
+},
+{
+"coll": "human_brains",
+"net": "MRN1313_EQS_1_DTI_DS03231",
+"N": 3230,
+"E": 46090,
+"props": [
+"_graphml_vertex_id"
+]
+},
+{
+"coll": "human_connectomes_multiscale",
+"net": "hcp_38_layer0",
+"N": 1014,
+"E": 40209,
+"props": [
+"name",
+"x",
+"y",
+"z",
+"_pos"
+]
+},
+{
+"coll": "human_interactomes_ndex",
+"net": "wright2025_huri",
+"N": 9001,
+"E": 62720,
+"props": [
+"represents",
+"name",
+"entrez_id"
+]
+},
+{
+"coll": "iscas89_circuits",
+"net": "s38417",
+"N": 23843,
+"E": 33664,
+"props": [
+"name",
+"type",
+"primary_output",
+"_pos"
+]
+},
+{
+"coll": "itc99",
+"net": "b21",
+"N": 20571,
+"E": 39505,
+"props": [
+"name",
+"type"
+]
+},
+{
+"coll": "kegg_metabolic",
+"net": "rso",
+"N": 1642,
+"E": 4720,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "kujala_public_transport",
+"net": "grenoble_walk",
+"N": 2231,
+"E": 35348,
+"props": [
+"stop_id",
+"name",
+"lat",
+"lon",
+"_pos"
+]
+},
+{
+"coll": "matpower",
+"net": "case9241pegase",
+"N": 9241,
+"E": 16049,
+"props": [
+"bus_id",
+"bus_type",
+"pd",
+"qd",
+"gs",
+"bs",
+"area",
+"vm",
+"va",
+"base_kv",
+"zone",
+"vmax",
+"vmin",
+"n_gen",
+"gen_p",
+"gen_q",
+"gen_qmax",
+"gen_qmin",
+"gen_pmax",
+"gen_pmin",
+"_pos"
+]
+},
+{
+"coll": "obo_ontologies",
+"net": "mondo_2020",
+"N": 22333,
+"E": 40652,
+"props": [
+"term_id",
+"name",
+"definition",
+"synonyms",
+"xrefs",
+"subsets",
+"is_external",
+"is_obsolete",
+"_pos"
+]
+},
+{
+"coll": "openstreetmap",
+"net": "20-KS-counties-street_networks:20053_Ellsworth_County",
+"N": 2599,
+"E": 7012,
+"props": [
+"_graphml_vertex_id",
+"highway",
+"osmid",
+"ref",
+"x",
+"y"
+]
+},
+{
+"coll": "parlnet",
+"net": "it_ca1996",
+"N": 636,
+"E": 22300,
+"props": [
+"name",
+"sex",
+"born",
+"party",
+"partyname",
+"lr",
+"constituency",
+"nyears",
+"url",
+"n_au",
+"n_co",
+"n_bills",
+"_pos"
+]
+},
+{
+"coll": "peeringdb",
+"net": "2017_11_01",
+"N": 22896,
+"E": 53303,
+"props": [
+"kind",
+"name",
+"peeringdb_id",
+"asn",
+"aka",
+"info_type",
+"info_scope",
+"info_traffic",
+"info_ratio",
+"policy_general",
+"irr_as_set",
+"info_prefixes4",
+"info_prefixes6",
+"city",
+"country",
+"region_continent",
+"latitude",
+"longitude",
+"created"
+]
+},
+{
+"coll": "plant_hypocotyl",
+"net": "foxglove_2",
+"N": 3005,
+"E": 17043,
+"props": [
+"label",
+"cell_type",
+"_pos"
+]
+},
+{
+"coll": "rt_retweets",
+"net": "barackobama",
+"N": 9631,
+"E": 9826,
+"props": [
+"_pos"
+]
+},
+{
+"coll": "sep_hyperlinks",
+"net": "2013_spr",
+"N": 1354,
+"E": 11854,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "tree-of-life",
+"net": "76869",
+"N": 1447,
+"E": 8045,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "us_agencies",
+"net": "southcarolina",
+"N": 1530,
+"E": 16399,
+"props": [
+"vid",
+"url",
+"name",
+"year",
+"pages",
+"traffic",
+"_pos"
+]
+},
+{
+"coll": "us_congress",
+"net": "H114",
+"N": 446,
+"E": 75180,
+"props": [
+"name",
+"_pos"
+]
+},
+{
+"coll": "virus_host_db",
+"net": "release_212",
+"N": 17564,
+"E": 18123,
+"props": [
+"tax_id",
+"is_virus",
+"name",
+"lineage",
+"refseq_ids",
+"kegg_genome",
+"kegg_disease",
+"disease",
+"_pos"
+]
+}
+]

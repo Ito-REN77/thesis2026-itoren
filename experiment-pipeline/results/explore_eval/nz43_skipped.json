@@ -1,0 +1,107 @@
+[
+[
+"collins_philosophers",
+"master_pupil",
+"外した（エッジ 218、グリッド 0²）"
+],
+[
+"gridkit",
+"north_america",
+"外した（エッジ 20242、グリッド 24267²）"
+],
+[
+"iscas89_circuits",
+"s38584",
+"外した（エッジ 34160、グリッド 8268²）"
+],
+[
+"isle_of_man_genealogy",
+"isle_of_man_genealogy",
+"作れなかった: ValueError"
+],
+[
+"national_public_transport",
+"ie_stops",
+"外した（エッジ 19865、グリッド 63658²）"
+],
+[
+"obo_ontologies",
+"go_2009",
+"CUBu が失敗した"
+],
+[
+"openstreetmap",
+"42-PA-urbanized_areas-street_networks:01495_Allentown_PA--NJ_Urbanized_Area",
+"外した（エッジ 62、グリッド 0²）"
+],
+[
+"peeringdb",
+"2018_08_01",
+"作れなかった: ValueError"
+],
+[
+"rhea_reactions",
+"hierarchy",
+"外した（エッジ 209、グリッド 0²）"
+],
+[
+"socnet_coauthors",
+"socnet_coauthors",
+"外した（エッジ 196、グリッド 0²）"
+],
+[
+"sp_south_african_households",
+"sp_south_african_households",
+"外した（エッジ 28、グリッド 0²）"
+],
+[
+"viabundus",
+"v2",
+"作れなかった: ValueError"
+],
+[
+"kujala_public_transport",
+"lisbon",
+"外した（エッジ 8815、グリッド 10973²）"
+],
+[
+"openstreetmap",
+"48-TX-tracts-street_networks:48085031310",
+"外した（エッジ 62、グリッド 0²）"
+],
+[
+"peeringdb",
+"2014_07_01",
+"作れなかった: ValueError"
+],
+[
+"viabundus",
+"v1_2",
+"作れなかった: ValueError"
+],
+[
+"kujala_public_transport",
+"canberra_v1.0",
+"外した（エッジ 3206、グリッド 9458²）"
+],
+[
+"peeringdb",
+"2012_07_01",
+"作れなかった: ValueError"
+],
+[
+"kujala_public_transport",
+"melbourne",
+"外した（エッジ 21434、グリッド 17028²）"
+],
+[
+"openstreetmap",
+"28-MS-tracts-street_networks:28093950500",
+"外した（エッジ 62、グリッド 0²）"
+],
+[
+"peeringdb",
+"2016_09_01",
+"作れなかった: ValueError"
+]
+]
